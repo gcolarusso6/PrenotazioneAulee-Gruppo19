@@ -1,0 +1,316 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<ClassDiagram name="ciao">
+  <ClassDiagramComponents>
+    <Class name="GestioneDocentiController" package="" visibility="public" xPosition="1847.0" yPosition="17.0">
+      <Fields>
+        <Field name="docenti" type="List&lt;Docente&gt;" visibility="private"/>
+        <Field name="conferma" type="Button" visibility="private"/>
+        <Field name="elimina" type="Button" visibility="private"/>
+        <Field name="modifica" type="Button" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="inserisciDocente" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="cancellaDocente" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="modificaDocente" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="getElencoOrdinato" returnType="List&lt;Docente&gt;" visibility="public"/>
+        <Method name="cercaDocente" returnType="String" visibility="public">
+          <Argument type="String" name="nome"/>
+          <Argument type="String" name="cognome"/>
+          <Argument type="String" name="email"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="AutenticazioneController" package="" visibility="public" xPosition="1185.0" yPosition="1030.0">
+      <Fields>
+        <Field name="login" type="Button" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="autentica" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="FormEsternoController" package="" visibility="public" xPosition="1044.0" yPosition="168.0">
+      <Fields>
+        <Field name="visualizza_richieste" type="Button" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="vediRichieste" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="CreaPreneotazioniController" package="" visibility="public" xPosition="164.0" yPosition="709.0">
+      <Fields>
+        <Field name="cercaAule" type="Button" visibility="private"/>
+        <Field name="conferma_Aula" type="Button" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="creaPrenotazioni" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="cercaAuleDisponibili" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="haPrenotazioniFuture" returnType="Docente" visibility="public">
+          <Argument type="Docente" name="docente"/>
+        </Method>
+        <Method name="confermaAula" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="PrenotazioniDaRiallocareController" package="" visibility="public" xPosition="1367.0" yPosition="59.0">
+      <Fields>
+        <Field name="rialloca" type="Button" visibility="private"/>
+        <Field name="prenotazioniDaRiallocare" type="List&lt;Prenotazione&gt;" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="getPrenotazioniDaRiallocare" returnType="List&lt;Prenotazione&gt;" visibility="public"/>
+        <Method name="riallocaPrenotazione" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="CalendarioDocentiController" package="" visibility="public" xPosition="723.0" yPosition="1356.0">
+      <Fields>
+        <Field name="vedi_calendario" type="Button" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="vediCalendarioDocente" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="VisualizzaAuleController" package="" visibility="public" xPosition="1269.0" yPosition="589.0">
+      <Fields>
+        <Field name="calendar" type="Button" visibility="private"/>
+        <Field name="fast" type="Button" visibility="private"/>
+        <Field name="prenota_Aula" type="Button" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="isAulaLibera" returnType="Aula" visibility="public">
+          <Argument type="Aula" name="aula"/>
+        </Method>
+        <Method name="getCalendarioAula" returnType="Action" visibility="public">
+          <Argument type="Action" name="Event"/>
+        </Method>
+        <Method name="prenotaDaCalendario" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="Prenotazione" package="" visibility="public" xPosition="1558.0" yPosition="1290.0">
+      <Fields>
+        <Field name="id" type="String" visibility="private"/>
+        <Field name="aula" type="Aula" visibility="private"/>
+        <Field name="docente" type="Docente" visibility="private"/>
+        <Field name="denominazione" type="String" visibility="private"/>
+        <Field name="capienzaMinima" type="int" visibility="private"/>
+        <Field name="data" type="LocalDate" visibility="private"/>
+        <Field name="oraInizio" type="LocalTime" visibility="private"/>
+        <Field name="oraFine" type="LocalTime" visibility="private"/>
+        <Field name="daRiallocare" type="boolean" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public"/>
+      </Constructors>
+      <Methods>
+        <Method name="compareTo" returnType="Prenotazione" visibility="public">
+          <Argument type="Prenotazione" name="altra"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="Aula" package="" visibility="public" xPosition="1973.0" yPosition="1045.0">
+      <Fields>
+        <Field name="codice" type="String" visibility="private"/>
+        <Field name="nome" type="String" visibility="private"/>
+        <Field name="edificio" type="String" visibility="private"/>
+        <Field name="piano" type="String" visibility="private"/>
+        <Field name="capienza" type="int" visibility="private"/>
+        <Field name="attiva" type="boolean" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public"/>
+      </Constructors>
+      <Methods>
+        <Method name="soddisfaCapienza" returnType="int" visibility="public">
+          <Argument type="int" name="capMin"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="Docente" package="" visibility="public" xPosition="2493.0" yPosition="59.0">
+      <Fields>
+        <Field name="nome" type="String" visibility="private"/>
+        <Field name="cognome" type="String" visibility="private"/>
+        <Field name="email" type="String" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public"/>
+      </Constructors>
+      <Methods>
+        <Method name="compareTo" returnType="Docente" visibility="public">
+          <Argument type="Docente" name="altro"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Class name="PrenotazioneRicorrente" package="" visibility="public" xPosition="2625.0" yPosition="1209.0">
+      <Fields>
+        <Field name="idSerie" type="String" visibility="private"/>
+        <Field name="dataFine" type="LocalDate" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public"/>
+      </Constructors>
+      <Methods/>
+    </Class>
+    <Class name="LeMiePrenotazioniController" package="" visibility="public" xPosition="2105.0" yPosition="404.0">
+      <Fields>
+        <Field name="prenotazioni" type="List&lt;Prenotazione&gt;" visibility="private"/>
+        <Field name="modifica" type="Button" visibility="private"/>
+        <Field name="cancella" type="Button" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="modificaPrenotazione" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="cancellaPrenotazione" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+      </Methods>
+    </Class>
+    <Interface name="ArchivioStorage" package="" visibility="public" xPosition="2087.0" yPosition="676.0">
+      <Methods>
+        <Method name="salva" returnType="List&lt;T&gt;" visibility="public">
+          <Argument type="List&lt;T&gt;" name="dati"/>
+        </Method>
+        <Method name="carica" returnType="List&lt;T&gt;" visibility="public"/>
+      </Methods>
+    </Interface>
+    <Class name="FileBinarioStorage" package="" visibility="public" xPosition="1983.0" yPosition="837.0">
+      <Fields>
+        <Field name="nomeFile" type="String" visibility="private"/>
+      </Fields>
+      <Constructors>
+        <Constructor visibility="public">
+          <Argument type="String" name="nomeFile"/>
+        </Constructor>
+      </Constructors>
+      <Methods>
+        <Method name="salva" returnType="List&lt;T&gt;" visibility="public">
+          <Argument type="List&lt;T&gt;" name="dati"/>
+        </Method>
+        <Method name="carica" returnType="List&lt;T&gt;" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="GestioneAuleController" package="" visibility="public" xPosition="690.0" yPosition="881.0">
+      <Fields>
+        <Field name="aule" type="List&lt;Aula&gt;" visibility="private"/>
+        <Field name="rimuovi" type="Button" visibility="private"/>
+        <Field name="modifica" type="Button" visibility="private"/>
+        <Field name="aggiungi" type="Button" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="inserisciAula" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="rimuoviAula" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="modificaAula" returnType="ActionEvent" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="filtraAule" returnType="int" visibility="public">
+          <Argument type="String" name="codice"/>
+          <Argument type="String" name="nome"/>
+          <Argument type="int" name="capMin"/>
+        </Method>
+        <Method name="getElencoAule" returnType="List&lt;Aule&gt;" visibility="public"/>
+      </Methods>
+    </Class>
+    <Class name="HomePageController" package="" visibility="public" xPosition="53.0" yPosition="17.0">
+      <Fields>
+        <Field name="creaPrenotazione" type="Button" visibility="private"/>
+        <Field name="visualizzaAule" type="Button" visibility="private"/>
+        <Field name="gestioneAule" type="Button" visibility="private"/>
+        <Field name="gestioneDocenti" type="Button" visibility="private"/>
+        <Field name="calendarioDocenti" type="Button" visibility="private"/>
+        <Field name="leMiePrenotazioni" type="Button" visibility="private"/>
+        <Field name="formEsterno" type="Button" visibility="private"/>
+        <Field name="prenotazioniDaRiallocare" type="Button" visibility="private"/>
+      </Fields>
+      <Constructors/>
+      <Methods>
+        <Method name="viewCreaPrenotazione" returnType="void" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="viewVisualizzaAule" returnType="void" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="viewGestioneAule" returnType="void" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="viewGestioneDocenti" returnType="void" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="viewCalendarioDocenti" returnType="void" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="viewLeMiePrenotazioni" returnType="void" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="viewFormEsterno" returnType="void" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+        <Method name="viewPrenotazioniDaRiallocare" returnType="void" visibility="public">
+          <Argument type="ActionEvent" name="event"/>
+        </Method>
+      </Methods>
+    </Class>
+  </ClassDiagramComponents>
+  <ClassDiagramRelations>
+    <IsRelation name="is" source="PrenotazioneRicorrente" target="Prenotazione"/>
+    <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="FileBinarioStorage" target="ArchivioStorage"/>
+    <UseRelation name="" source="HomePageController" target="LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="CreaPreneotazioniController" target="LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="  " source="GestioneAuleController" target="Aula" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+    <UseRelation name="" source="HomePageController" target="GestioneDocentiController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="" source="GestioneDocentiController" target="Docente" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+    <HasRelation name="  " source="CreaPreneotazioniController" target="Prenotazione" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <HasRelation name="  " source="GestioneAuleController" target="ArchivioStorage" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="HomePageController" target="CalendarioDocentiController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="VisualizzaAuleController" target="LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="0..*"/>
+    <UseRelation name="" source="CreaPreneotazioniController" target="GestioneAuleController" sourceCardinality="1..1" targetCardinality="0..*"/>
+    <UseRelation name="" source="CalendarioDocentiController" target="GestioneDocentiController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="HomePageController" target="GestioneAuleController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="PrenotazioniDaRiallocareController" target="CreaPreneotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="  " source="AutenticazioneController" target="ArchivioStorage" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <HasRelation name="  " source="LeMiePrenotazioniController" target="Prenotazione" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+    <UseRelation name="" source="PrenotazioniDaRiallocareController" target="LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="VisualizzaAuleController" target="GestioneAuleController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="VisualizzaAuleController" target="CreaPreneotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="HomePageController" target="FormEsternoController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="  " source="GestioneDocentiController" target="ArchivioStorage" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="CreaPreneotazioniController" target="CalendarioDocentiController" sourceCardinality="0..*" targetCardinality="1..1"/>
+    <UseRelation name="" source="HomePageController" target="VisualizzaAuleController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="HomePageController" target="CreaPreneotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="HomePageController" target="PrenotazioniDaRiallocareController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="LeMiePrenotazioniController" target="PrenotazioniDaRiallocareController" sourceCardinality="1..1" targetCardinality="1..1"/>
+  </ClassDiagramRelations>
+</ClassDiagram>
