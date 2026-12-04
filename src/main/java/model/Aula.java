@@ -5,11 +5,13 @@
  */
 package model;
 
+import java.io.Serializable;
+
 /**
  *
  * @author nicol
  */
-public class Aula {
+public class Aula implements Serializable {
     private String codice;
     private String nome;
     private String edificio;

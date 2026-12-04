@@ -1,0 +1,145 @@
+/*
+ * To change this license header, choose License Headers in Project Properties.
+ * To change this template file, choose Tools | Templates
+ * and open the template in the editor.
+ */
+package model;
+
+import java.io.Serializable;
+import java.time.LocalDate;
+import java.time.LocalTime;
+
+/**
+ *
+ * @author nicol
+ */
+public class Prenotazione implements Comparable<Prenotazione>, Serializable{
+    private String id;
+    private Aula aula;
+    private Docente docente;
+    private TipoAttivitaEnum tipoAttivita;
+    private String denominazione;
+    private int capienzaMinima;
+    private LocalDate data;
+    private LocalTime oraInizio;
+    private LocalTime oraFine;
+    private boolean daRiallocare;
+    
+    public Prenotazione(String id, Aula aula, Docente docente, TipoAttivitaEnum tipoAttivita, String denominazione, int capienzaMinima, LocalDate data, LocalTime oraInizio, LocalTime oraFine, boolean daRiallocare){
+        this.id=id;
+        this.docente=docente;
+        this.aula=aula;
+        this.tipoAttivita=tipoAttivita;
+        this.denominazione=denominazione;
+        this.capienzaMinima=capienzaMinima;
+        this.data=data;
+        this.oraInizio=oraInizio;
+        this.oraFine=oraFine;
+        this.daRiallocare=daRiallocare;
+    }
+
+    public Aula getAula() {
+        return aula;
+    }
+
+    public void setAula(Aula aula) {
+        this.aula = aula;
+    }
+
+    public Docente getDocente() {
+        return docente;
+    }
+
+    public void setDocente(Docente docente) {
+        this.docente = docente;
+    }
+    
+    public String getId() {
+        return id;
+    }
+
+    public void setId(String id) {
+        this.id = id;
+    }
+
+    public TipoAttivitaEnum getTipoAttivita() {
+        return tipoAttivita;
+    }
+
+    public void setTipoAttivita(TipoAttivitaEnum tipoAttivita) {
+        this.tipoAttivita = tipoAttivita;
+    }
+
+    public String getDenominazione() {
+        return denominazione;
+    }
+
+    public void setDenominazione(String denominazione) {
+        this.denominazione = denominazione;
+    }
+
+    public int getCapienzaMinima() {
+        return capienzaMinima;
+    }
+
+    public void setCapienzaMinima(int capienzaMinima) {
+        this.capienzaMinima = capienzaMinima;
+    }
+
+    public LocalDate getData() {
+        return data;
+    }
+
+    public void setData(LocalDate data) {
+        this.data = data;
+    }
+
+    public LocalTime getOraInizio() {
+        return oraInizio;
+    }
+
+    public void setOraInizio(LocalTime oraInizio) {
+        this.oraInizio = oraInizio;
+    }
+
+    public LocalTime getOraFine() {
+        return oraFine;
+    }
+
+    public void setOraFine(LocalTime oraFine) {
+        this.oraFine = oraFine;
+    }
+
+    public boolean isDaRiallocare() {
+        return daRiallocare;
+    }
+
+    public void setDaRiallocare(boolean daRiallocare) {
+        this.daRiallocare = daRiallocare;
+    }
+    
+    @Override
+    public int compareTo(Prenotazione altra){
+        if (this.data.equals(altra.data))
+            return this.oraInizio.compareTo(altra.oraInizio);
+        else
+            return this.data.compareTo(altra.data);
+    }
+    @Override
+    public String toString(){
+        return " ID: " + id + " Docente: " + docente.toString() + " Aula: " + aula.toString() + " Tipo Attività: " + tipoAttivita.toString() + " Denominazione: " + denominazione 
+                + " Capienza Minima: " + capienzaMinima + " Data: " + data + " Ora Inizio: " + oraInizio + " Ora Fine: " + oraFine + '\n';
+    }
+    @Override
+    public boolean equals(Object ob){
+        if(ob==null)
+            return false;
+        if(this==ob)
+            return true;
+        if ( ! (this.getClass().getName().equals(ob.getClass().getName())))
+            return false;
+        Prenotazione o = (Prenotazione) ob;
+        return this.id.equals(o.id);
+    }
+    
+}
