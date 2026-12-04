@@ -15,11 +15,6 @@
    <top>
       <HBox alignment="CENTER" prefHeight="64.0" prefWidth="900.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
-            <Label prefHeight="30.0" prefWidth="166.0" text="Gestione Aule">
-               <font>
-                  <Font name="Georgia" size="24.0" />
-               </font>
-            </Label>
             <Label text="Filtra per: ">
                <font>
                   <Font size="14.0" />
@@ -29,6 +24,7 @@
             <TextField promptText="Nome" />
             <TextField promptText="Capienza" />
             <Button mnemonicParsing="false" text="Applica Filtri" />
+            <Button mnemonicParsing="false" text="Reset" />
          </children>
          <BorderPane.margin>
             <Insets />
@@ -36,7 +32,7 @@
       </HBox>
    </top>
    <center>
-      <TableView prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <TableView prefHeight="536.0" prefWidth="722.0" BorderPane.alignment="CENTER">
         <columns>
           <TableColumn prefWidth="75.0" text="Codice" />
           <TableColumn prefWidth="75.0" text="Nome" />
@@ -49,9 +45,14 @@
       </TableView>
    </center>
    <left>
-      <VBox alignment="TOP_CENTER" prefHeight="536.0" prefWidth="174.0" spacing="12.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" prefHeight="536.0" prefWidth="194.0" spacing="12.0" BorderPane.alignment="CENTER">
          <children>
-            <Label contentDisplay="CENTER" text="Inserire dati &#10;Aula" textAlignment="CENTER">
+            <Label prefHeight="30.0" prefWidth="166.0" text="Gestione Aule">
+               <font>
+                  <Font name="Georgia" size="24.0" />
+               </font>
+            </Label>
+            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="25.0" prefWidth="147.0" text="Inserire dati Aula" textAlignment="CENTER">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>

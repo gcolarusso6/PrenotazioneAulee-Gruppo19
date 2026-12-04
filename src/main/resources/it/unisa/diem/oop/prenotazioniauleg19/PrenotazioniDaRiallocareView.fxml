@@ -3,6 +3,7 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
@@ -12,23 +13,24 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <top>
       <HBox alignment="CENTER" prefHeight="64.0" prefWidth="900.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
-            <Label prefHeight="30.0" prefWidth="305.0" text="DaRiallocare">
+            <Label prefHeight="30.0" prefWidth="187.0" text="   DaRiallocare">
                <font>
                   <Font name="Georgia" size="24.0" />
                </font>
             </Label>
+            <Label prefHeight="52.0" prefWidth="119.0" text="Label" HBox.hgrow="ALWAYS" />
             <Label text="Filtra per: ">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <ComboBox prefWidth="150.0" promptText="Aula Originaria" />
+            <ComboBox prefWidth="150.0" promptText="Aula originaria" />
             <ComboBox prefWidth="150.0" promptText="Docente" />
-            <Button mnemonicParsing="false" text="Applica Filtri" />
+            <Button mnemonicParsing="false" text="Azzera Filtri" />
          </children>
          <BorderPane.margin>
             <Insets />
@@ -52,25 +54,23 @@
       </TableView>
    </center>
    <left>
-      <VBox alignment="TOP_CENTER" prefHeight="536.0" prefWidth="182.0" spacing="5.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" prefHeight="520.0" prefWidth="212.0" spacing="6.7" BorderPane.alignment="CENTER">
          <children>
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="40.0" prefWidth="150.0" text="Pannello  Riallocazioni" textAlignment="CENTER">
+            <Label alignment="CENTER" prefHeight="20.0" prefWidth="182.0" text="Pannello  Riallocazioni" textAlignment="CENTER">
                <font>
-                  <Font name="System Bold" size="14.0" />
+                  <Font name="System Bold" size="16.0" />
                </font>
             </Label>
-            <Label text="Codice Prenotazione &#10;da Riallocare:" textAlignment="CENTER">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField />
-            <Label text="Data:">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField />
+            <HBox alignment="CENTER" prefHeight="22.0" prefWidth="182.0" spacing="10.0">
+               <children>
+                  <Label alignment="CENTER" prefHeight="20.0" prefWidth="35.0" text="Data:" HBox.hgrow="ALWAYS">
+                     <font>
+                        <Font size="14.0" />
+                     </font>
+                  </Label>
+                  <DatePicker prefHeight="26.0" prefWidth="118.0" />
+               </children>
+            </HBox>
             <HBox alignment="CENTER" prefHeight="0.0" prefWidth="191.0">
                <children>
                   <Label text="Ora inizio: ">
@@ -91,47 +91,37 @@
                   <TextField prefHeight="26.0" prefWidth="68.0" />
                </children>
             </HBox>
+            <Label text="Codice Prenotazione: ">
+               <font>
+                  <Font size="14.0" />
+               </font>
+            </Label>
+            <TextField />
             <Label text="Capienza Minima:">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
             <TextField />
-            <Label text="Aula:">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField />
-            <Label text="Docente:">
-               <font>
-                  <Font size="14.0" />
-               </font>
-            </Label>
-            <TextField />
+            <ComboBox fx:id="filtroAula1" prefWidth="170.0" promptText="Aula" />
+            <ComboBox fx:id="filtroDocente1" prefHeight="26.0" prefWidth="171.0" promptText="Docente" />
+            <ComboBox fx:id="filtroAula11" prefWidth="170.0" promptText="Tipo Attivita'" />
             <Label text="Attività: ">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
             <TextField />
-            <HBox prefHeight="53.0" prefWidth="152.0" spacing="10.0">
+            <HBox prefHeight="2.0" prefWidth="152.0" spacing="10.0">
                <children>
-                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="Rialloca&#10;Prenotazione" textAlignment="CENTER">
-                     <font>
-                        <Font size="13.0" />
-                     </font>
-                  </Button>
-                  <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" text="Cancella&#10;Prenotazione" textAlignment="CENTER">
-                     <font>
-                        <Font size="13.0" />
-                     </font>
-                  </Button>
+                  <Button fx:id="bottoneModifica" maxWidth="Infinity" mnemonicParsing="false" prefHeight="26.0" prefWidth="236.0" text="Rialloca Prenotazione" />
                </children>
             </HBox>
+            <Button fx:id="bottoneEliminaSingola" maxWidth="Infinity" mnemonicParsing="false" text="Cancella Prenotazione" />
+            <Button fx:id="bottoneEliminaFuture" maxWidth="Infinity" mnemonicParsing="false" text="Elimina occorrenze future" />
          </children>
          <padding>
-            <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
+            <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />
          </padding>
       </VBox>
    </left>
