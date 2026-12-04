@@ -18,7 +18,7 @@ public enum TipoAttivitaEnum {
     RICEVIMENTO("Ricevimento Studenti"),
     SEDUTA_LAUREA("Seduta di Laurea"),
     CONVEGNO("Convegno"),
-    ALTRO("Altro");
+    ALTRO("Altro");             // ad ogni parametro ho associato una sua etichetta
 
     private final String etichetta;
 
