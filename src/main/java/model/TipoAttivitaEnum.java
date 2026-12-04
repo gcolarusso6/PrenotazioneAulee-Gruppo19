@@ -15,7 +15,7 @@ public enum TipoAttivitaEnum {
     SEMINARIO("Seminario"),
     ESERCITAZIONE("Esercitazione"),
     LABORATORIO("Laboratorio"),
-    RICEVIMENTO("Ricevimento Studenti"),
+    RICEVIMENTO("Ricevimento"),
     SEDUTA_LAUREA("Seduta di Laurea"),
     CONVEGNO("Convegno"),
     ALTRO("Altro");             // ad ogni parametro ho associato una sua etichetta
