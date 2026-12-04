@@ -121,6 +121,8 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
     public boolean siSovrappone(Prenotazione altra) {
     if (altra == null)
         return false;
+    if (!(this.aula.equals(altra.aula)))
+        return false;
     if (!this.data.equals(altra.data))
         return false;
     return this.oraInizio.isBefore(altra.oraFine) && this.oraFine.isAfter(altra.oraInizio);
