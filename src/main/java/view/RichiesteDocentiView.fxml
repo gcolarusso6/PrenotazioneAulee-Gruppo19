@@ -3,7 +3,6 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
@@ -39,7 +38,7 @@
                         <Insets />
                      </HBox.margin>
                   </Label>
-                  <TextField editable="false" prefHeight="26.0" prefWidth="214.0" text="INSERIRE LINK" />
+                  <Label text="Label per link fisso da copiare e inviare a docenti" />
                </children>
                <VBox.margin>
                   <Insets top="70.0" />
