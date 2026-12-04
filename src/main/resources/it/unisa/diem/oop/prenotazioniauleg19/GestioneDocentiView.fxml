@@ -15,16 +15,12 @@
    <top>
       <HBox alignment="CENTER" prefHeight="64.0" prefWidth="900.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
-            <Label prefHeight="30.0" prefWidth="215.0" text="Gestione Docenti">
-               <font>
-                  <Font name="Georgia" size="24.0" />
-               </font>
-            </Label>
             <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="62.0" text="Filtra per: " />
             <TextField prefHeight="26.0" prefWidth="140.0" promptText="Cognome" />
             <TextField prefHeight="26.0" prefWidth="140.0" promptText="Nome" />
             <TextField prefHeight="26.0" prefWidth="140.0" promptText="Email" />
             <Button mnemonicParsing="false" text="Applica Filtri" />
+            <Button mnemonicParsing="false" text="Azzera Filtri" />
          </children>
          <BorderPane.margin>
             <Insets />
@@ -44,9 +40,14 @@
       </TableView>
    </center>
    <left>
-      <VBox alignment="TOP_CENTER" prefHeight="536.0" prefWidth="174.0" spacing="12.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" prefHeight="536.0" prefWidth="222.0" spacing="12.0" BorderPane.alignment="CENTER">
          <children>
-            <Label contentDisplay="CENTER" text="Inserire dati &#10;Docente" textAlignment="CENTER">
+            <Label prefHeight="30.0" prefWidth="215.0" text="Gestione Docenti">
+               <font>
+                  <Font name="Georgia" size="24.0" />
+               </font>
+            </Label>
+            <Label contentDisplay="CENTER" prefHeight="20.0" prefWidth="141.0" text="Inserire dati Docente" textAlignment="CENTER">
                <font>
                   <Font name="System Bold" size="14.0" />
                </font>

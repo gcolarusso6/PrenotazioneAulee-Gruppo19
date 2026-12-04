@@ -14,14 +14,14 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/27.0.1.1" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
    <top>
-      <HBox prefHeight="100.0" prefWidth="200.0" spacing="10.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="49.0" prefWidth="900.0" spacing="10.0" BorderPane.alignment="CENTER">
          <padding>
-            <Insets bottom="12.0" left="15.0" right="15.0" top="50.0" />
+            <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
          </padding>
          <children>
-            <Label text="Ricerca aule:">
+            <Label prefHeight="19.0" prefWidth="86.0" text="Ricerca aule:">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
@@ -30,8 +30,8 @@
             <TextField prefWidth="85.0" promptText="Inizio (09:00)" />
             <TextField prefWidth="85.0" promptText="Fine (11:00)" />
             <TextField prefWidth="115.0" promptText="Capienza min." />
-            <Button mnemonicParsing="false" text="Cerca Aule" />
-            <Button mnemonicParsing="false" text="Reset" />
+            <Button mnemonicParsing="false" text="Applica filtri" />
+            <Button mnemonicParsing="false" text="Azzera Filtri" />
          </children>
       </HBox>
    </top>
@@ -59,7 +59,7 @@
             <DatePicker disable="true" maxWidth="1.7976931348623157E308" promptText="Data fine serie" />
             <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" text="Conferma Prenotazione" />
             <Label wrapText="true" />
-            <Label text="Label" />
+            <Label prefHeight="102.0" prefWidth="210.0" text="Label" VBox.vgrow="ALWAYS" />
          </children>
       </VBox>
    </left>
