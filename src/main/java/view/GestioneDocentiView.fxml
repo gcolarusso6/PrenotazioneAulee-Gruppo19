@@ -15,12 +15,24 @@
    <top>
       <HBox alignment="CENTER" prefHeight="64.0" prefWidth="900.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
-            <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="62.0" text="Filtra per: " />
-            <TextField prefHeight="26.0" prefWidth="140.0" promptText="Cognome" />
-            <TextField prefHeight="26.0" prefWidth="140.0" promptText="Nome" />
-            <TextField prefHeight="26.0" prefWidth="140.0" promptText="Email" />
-            <Button mnemonicParsing="false" text="Applica Filtri" />
-            <Button mnemonicParsing="false" text="Azzera Filtri" />
+            <Label alignment="CENTER" prefHeight="54.0" prefWidth="292.0" text="Gestione Docenti">
+               <font>
+                  <Font name="Georgia Pro" size="27.0" />
+               </font>
+               <HBox.margin>
+                  <Insets />
+               </HBox.margin>
+            </Label>
+            <HBox alignment="CENTER" prefHeight="64.0" prefWidth="732.0" spacing="10.0">
+               <children>
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="62.0" text="Filtra per: " />
+                  <TextField prefHeight="26.0" prefWidth="140.0" promptText="Cognome" />
+                  <TextField prefHeight="26.0" prefWidth="140.0" promptText="Nome" />
+                  <TextField prefHeight="26.0" prefWidth="140.0" promptText="Email" />
+                  <Button mnemonicParsing="false" text="Applica" />
+                  <Button mnemonicParsing="false" text="Azzera" />
+               </children>
+            </HBox>
          </children>
          <BorderPane.margin>
             <Insets />
@@ -42,11 +54,6 @@
    <left>
       <VBox alignment="TOP_CENTER" prefHeight="536.0" prefWidth="222.0" spacing="12.0" BorderPane.alignment="CENTER">
          <children>
-            <Label prefHeight="30.0" prefWidth="215.0" text="Gestione Docenti">
-               <font>
-                  <Font name="Georgia" size="24.0" />
-               </font>
-            </Label>
             <Label contentDisplay="CENTER" prefHeight="20.0" prefWidth="141.0" text="Inserire dati Docente" textAlignment="CENTER">
                <font>
                   <Font name="System Bold" size="14.0" />
@@ -70,22 +77,26 @@
                </font>
             </Label>
             <TextField />
-            <Button mnemonicParsing="false" text="Aggiungi Docente">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Button>
-            <Button mnemonicParsing="false" text="Modifica Dati Docente">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Button>
-            <Button mnemonicParsing="false" text="Elimina Docente">
-               <font>
-                  <Font size="13.0" />
-               </font>
-            </Button>
-            <Label alignment="CENTER" prefHeight="114.0" prefWidth="138.0" text="Label" />
+            <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="16.0">
+               <children>
+                  <Button mnemonicParsing="false" text="Aggiungi Docente">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
+                  <Button mnemonicParsing="false" text="Modifica Dati Docente">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
+                  <Button mnemonicParsing="false" text="Elimina Docente">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
+               </children>
+            </VBox>
+            <Label alignment="CENTER" prefHeight="32.0" prefWidth="198.0" text="L" />
          </children>
          <padding>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
