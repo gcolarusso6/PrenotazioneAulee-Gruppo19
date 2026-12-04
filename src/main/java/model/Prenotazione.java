@@ -118,6 +118,14 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
         this.daRiallocare = daRiallocare;
     }
     
+    public boolean siSovrappone(Prenotazione altra) {
+    if (altra == null)
+        return false;
+    if (!this.data.equals(altra.data))
+        return false;
+    return this.oraInizio.isBefore(altra.oraFine) && this.oraFine.isAfter(altra.oraInizio);
+}
+
     @Override
     public int compareTo(Prenotazione altra){
         if (this.data.equals(altra.data))
@@ -136,7 +144,7 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
             return false;
         if(this==ob)
             return true;
-        if ( ! (this.getClass().getName().equals(ob.getClass().getName())))
+        if (!(ob instanceof Prenotazione))
             return false;
         Prenotazione o = (Prenotazione) ob;
         return this.id.equals(o.id);
