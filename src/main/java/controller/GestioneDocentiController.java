@@ -80,7 +80,6 @@ public class GestioneDocentiController {
     private TableView<Docente> table;
     private ObservableList<Docente> list = FXCollections.observableArrayList();
     private ObservableList<Docente> listFiltrata = FXCollections.observableArrayList(); 
-    //FXCollections.sort(list);
     
     
     private void mostraErrore(String testo) {
@@ -109,6 +108,7 @@ public class GestioneDocentiController {
         return;
     }
         list.add(d);
+        FXCollections.sort(list);
         resetFiltri(null);
         cognomeText.clear();
         nomeText.clear();
@@ -170,6 +170,7 @@ public class GestioneDocentiController {
     @FXML
     public void initialize(){
         list.addAll(storage.carica());
+        FXCollections.sort(list);         // elenco ordinato secondo la compareTo di Docente
         table.setItems(list);
         nomeClm.setCellValueFactory(new PropertyValueFactory("nome"));
         cognomeClm.setCellValueFactory(new PropertyValueFactory("cognome"));

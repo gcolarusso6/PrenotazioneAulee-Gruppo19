@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="GestioneDocentiController">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GestioneDocentiController">
    <top>
       <HBox alignment="CENTER" prefHeight="64.0" prefWidth="900.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
@@ -23,9 +23,9 @@
                   <Insets />
                </HBox.margin>
             </Label>
-            <HBox alignment="CENTER" prefHeight="64.0" prefWidth="732.0" spacing="10.0">
+            <HBox alignment="CENTER" prefHeight="64.0" prefWidth="732.0" spacing="4.0">
                <children>
-                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="62.0" text="Filtra per: " />
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="91.0" text="Filtra per: " />
                   <TextField fx:id="cognomeFiltro" prefHeight="26.0" prefWidth="140.0" promptText="Cognome" />
                   <TextField fx:id="nomeFiltro" prefHeight="26.0" prefWidth="140.0" promptText="Nome" />
                   <TextField fx:id="emailFiltro" prefHeight="26.0" prefWidth="140.0" promptText="Email" />
