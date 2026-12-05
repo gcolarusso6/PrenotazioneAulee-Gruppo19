@@ -24,6 +24,7 @@ public class Aula implements Serializable {
         this.nome=nome;
         this.edificio=edificio;
         this.piano=piano;
+        this.capienza=capienza;
         this.attiva=attiva;
     }
     public String getCodice(){

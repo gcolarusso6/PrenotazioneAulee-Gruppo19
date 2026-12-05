@@ -121,8 +121,9 @@ private void mostraErrore(String testo) {
 }
     @FXML
     void aggiungiAula(ActionEvent event) {
+        int capienza=0;
     try {
-        int capienza = Integer.parseInt(capienzaText.getText());
+        capienza = Integer.parseInt(capienzaText.getText());
         if (capienza <= 0) {
             mostraErrore("La capienza deve essere maggiore di 0!");
             return;
@@ -137,10 +138,10 @@ private void mostraErrore(String testo) {
             return;
         }
     }
-        Aula c = new Aula(codiceText.getText(), nomeText.getText(), edificioText.getText(), pianoText.getText(), Integer.parseInt(capienzaText.getText()), checkAttiva.isSelected());
+        Aula c = new Aula(codiceText.getText(), nomeText.getText(), edificioText.getText(), pianoText.getText(), capienza , checkAttiva.isSelected());
         list.add(c);
         
-        applicaFiltri(null);
+        reset(null);
         codiceText.clear();
         nomeText.clear();
         pianoText.clear();
@@ -199,7 +200,8 @@ private void mostraErrore(String testo) {
         edificioText.setText(s.getEdificio());
         checkAttiva.setSelected(s.isAttiva());
         list.remove(s);
-        applicaFiltri(null);
+        //applicaFiltri(null);
+        reset(null);
         storage.salva(list);
         //listaFiltrata.remove(s);
     }
@@ -219,7 +221,8 @@ private void mostraErrore(String testo) {
     void rimuoviAula(ActionEvent event) {
         Aula s = table.getSelectionModel().getSelectedItem();
         list.remove(s);
-        applicaFiltri(null);
+        reset(null);
+        //applicaFiltri(null);
         storage.salva(list);
     }
     
