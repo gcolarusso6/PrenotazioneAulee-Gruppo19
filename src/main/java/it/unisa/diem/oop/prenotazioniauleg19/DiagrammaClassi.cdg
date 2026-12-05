@@ -21,7 +21,7 @@
           <Argument type="ActionEvent" name="event"/>
         </Method>
         <Method name="getElencoOrdinato" returnType="List&lt;Docente&gt;" visibility="public"/>
-        <Method name="cercaDocente" returnType="List&lt;Docente&gt;" visibility="public">
+        <Method name="cercaDocente" returnType="String" visibility="public">
           <Argument type="String" name="nome"/>
           <Argument type="String" name="cognome"/>
           <Argument type="String" name="email"/>
@@ -39,7 +39,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="FormEsternoController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="722.0" yPosition="7.0">
+    <Class name="RichiesteDocentiController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="722.0" yPosition="7.0">
       <Fields>
         <Field name="visualizza_richieste" type="Button" visibility="private"/>
       </Fields>
@@ -63,7 +63,7 @@
         <Method name="cercaAuleDisponibili" returnType="ActionEvent" visibility="public">
           <Argument type="ActionEvent" name="event"/>
         </Method>
-        <Method name="haPrenotazioniFuture" returnType="boolean" visibility="public">
+        <Method name="haPrenotazioniFuture" returnType="Docente" visibility="public">
           <Argument type="Docente" name="docente"/>
         </Method>
         <Method name="confermaAula" returnType="ActionEvent" visibility="public">
@@ -103,7 +103,7 @@
       </Fields>
       <Constructors/>
       <Methods>
-        <Method name="isAulaLibera" returnType="boolean" visibility="public">
+        <Method name="isAulaLibera" returnType="Aula" visibility="public">
           <Argument type="Aula" name="aula"/>
         </Method>
         <Method name="getCalendarioAula" returnType="Action" visibility="public">
@@ -114,23 +114,24 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Prenotazione" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="1416.0" yPosition="502.0">
+    <Class name="Prenotazione" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="1453.0" yPosition="509.0">
       <Fields>
         <Field name="id" type="String" visibility="private"/>
         <Field name="aula" type="Aula" visibility="private"/>
         <Field name="docente" type="Docente" visibility="private"/>
-        <Field name="denominazione" type="String" visibility="private"/>
+        <Field name="attivita" type="String" visibility="private"/>
         <Field name="capienzaMinima" type="int" visibility="private"/>
         <Field name="data" type="LocalDate" visibility="private"/>
         <Field name="oraInizio" type="LocalTime" visibility="private"/>
         <Field name="oraFine" type="LocalTime" visibility="private"/>
         <Field name="daRiallocare" type="boolean" visibility="private"/>
+        <Field name="tipoAttivita" type="Enum" visibility="private"/>
       </Fields>
       <Constructors>
         <Constructor visibility="public"/>
       </Constructors>
       <Methods>
-        <Method name="compareTo" returnType="int" visibility="public">
+        <Method name="compareTo" returnType="Prenotazione" visibility="public">
           <Argument type="Prenotazione" name="altra"/>
         </Method>
       </Methods>
@@ -163,7 +164,7 @@
         <Constructor visibility="public"/>
       </Constructors>
       <Methods>
-        <Method name="compareTo" returnType="int" visibility="public">
+        <Method name="compareTo" returnType="Docente" visibility="public">
           <Argument type="Docente" name="altro"/>
         </Method>
       </Methods>
@@ -249,28 +250,28 @@
       </Fields>
       <Constructors/>
       <Methods>
-        <Method name="viewCreaPrenotazione" returnType="void" visibility="public">
+        <Method name="viewCreaPrenotazione" returnType="ActionEvent" visibility="public">
           <Argument type="ActionEvent" name="event"/>
         </Method>
-        <Method name="viewVisualizzaAule" returnType="void" visibility="public">
+        <Method name="viewVisualizzaAule" returnType="ActionEvent" visibility="public">
           <Argument type="ActionEvent" name="event"/>
         </Method>
-        <Method name="viewGestioneAule" returnType="void" visibility="public">
+        <Method name="viewGestioneAule" returnType="ActionEvent" visibility="public">
           <Argument type="ActionEvent" name="event"/>
         </Method>
-        <Method name="viewGestioneDocenti" returnType="void" visibility="public">
+        <Method name="viewGestioneDocenti" returnType="ActionEvent" visibility="public">
           <Argument type="ActionEvent" name="event"/>
         </Method>
-        <Method name="viewCalendarioDocenti" returnType="void" visibility="public">
+        <Method name="viewCalendarioDocenti" returnType="ActionEvent" visibility="public">
           <Argument type="ActionEvent" name="event"/>
         </Method>
-        <Method name="viewLeMiePrenotazioni" returnType="void" visibility="public">
+        <Method name="viewLeMiePrenotazioni" returnType="ActionEvent" visibility="public">
           <Argument type="ActionEvent" name="event"/>
         </Method>
-        <Method name="viewFormEsterno" returnType="void" visibility="public">
+        <Method name="viewFormEsterno" returnType="ActionEvent" visibility="public">
           <Argument type="ActionEvent" name="event"/>
         </Method>
-        <Method name="viewPrenotazioniDaRiallocare" returnType="void" visibility="public">
+        <Method name="viewPrenotazioniDaRiallocare" returnType="ActionEvent" visibility="public">
           <Argument type="ActionEvent" name="event"/>
         </Method>
       </Methods>
@@ -285,32 +286,32 @@
     </Interface>
   </ClassDiagramComponents>
   <ClassDiagramRelations>
-    <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.Prenotazione" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
-    <IsRelation name="is" source="it.unisa.diem.oop.prenotazioniAuleG19.model.PrenotazioneRicorrente" target="it.unisa.diem.oop.prenotazioniAuleG19.model.Prenotazione"/>
+    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.CalendarioDocentiController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneDocentiController" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.VisualizzaAuleController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneAuleController" sourceCardinality="1..1" targetCardinality="0..*"/>
+    <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneAuleController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.Aula" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
     <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.LeMiePrenotazioniController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.PrenotazioniDaRiallocareController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.VisualizzaAuleController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="0..*"/>
     <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneAuleController" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneDocentiController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.Docente" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
-    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.PrenotazioniDaRiallocareController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.VisualizzaAuleController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.VisualizzaAuleController" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.VisualizzaAuleController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneAuleController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <IsRelation name="is" source="it.unisa.diem.oop.prenotazioniAuleG19.model.PrenotazioneRicorrente" target="it.unisa.diem.oop.prenotazioniAuleG19.model.Prenotazione"/>
+    <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.LeMiePrenotazioniController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.Prenotazione" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+    <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneDocentiController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.ArchivioStorage" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.PrenotazioniDaRiallocareController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.PrenotazioniDaRiallocareController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.AutenticazioneController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.ArchivioStorage" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
+    <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.Prenotazione" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
     <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneAuleController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.ArchivioStorage" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.CalendarioDocentiController" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
     <ImplementsRelation name="&lt;&lt;implements&gt;&gt;" source="it.unisa.diem.oop.prenotazioniAuleG19.model.FileBinarioStorage" target="it.unisa.diem.oop.prenotazioniAuleG19.model.ArchivioStorage"/>
-    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.VisualizzaAuleController" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.PrenotazioniDaRiallocareController" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.AutenticazioneController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.ArchivioStorage" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.FormEsternoController" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneDocentiController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.ArchivioStorage" type="Default" sourceCardinality="0..1" targetCardinality="1..1"/>
-    <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.LeMiePrenotazioniController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.Prenotazione" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneAuleController" sourceCardinality="1..1" targetCardinality="0..*"/>
     <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.CalendarioDocentiController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneDocentiController" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.PrenotazioniDaRiallocareController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.VisualizzaAuleController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="0..*"/>
-    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.LeMiePrenotazioniController" sourceCardinality="1..1" targetCardinality="1..1"/>
-    <HasRelation name="  " source="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneAuleController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.Aula" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+    <HasRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.GestioneDocentiController" target="it.unisa.diem.oop.prenotazioniAuleG19.model.Docente" type="Default" sourceCardinality="0..1" targetCardinality="0..*" collectionType="List"/>
+    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.RichiesteDocentiController" sourceCardinality="1..1" targetCardinality="1..1"/>
+    <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.HomePageController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.PrenotazioniDaRiallocareController" sourceCardinality="1..1" targetCardinality="1..1"/>
     <UseRelation name="" source="it.unisa.diem.oop.prenotazioniAuleG19.controller.CreaPreneotazioniController" target="it.unisa.diem.oop.prenotazioniAuleG19.controller.CalendarioDocentiController" sourceCardinality="0..*" targetCardinality="1..1"/>
   </ClassDiagramRelations>
 </ClassDiagram>

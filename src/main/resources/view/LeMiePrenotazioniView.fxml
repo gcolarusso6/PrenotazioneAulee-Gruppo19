@@ -13,7 +13,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.LeMiePrenotazioniController">
 
     <top>
         <HBox alignment="CENTER_LEFT" prefHeight="80.0" spacing="20.0">
@@ -24,42 +24,43 @@
 
             <Label prefWidth="260.0" text="Le mie Prenotazioni">
                 <font>
-                    <Font name="Georgia" size="24.0" />
+                    <Font name="Georgia" size="28.0" />
                 </font>
             </Label>
 
             <Label text="Filtra per:" />
 
-            <ComboBox fx:id="filtroAula" prefWidth="170.0" promptText="Aula" />
+            <ComboBox fx:id="filtroAula" prefHeight="26.0" prefWidth="93.0" promptText="Aula" />
 
-            <ComboBox fx:id="filtroDocente" prefWidth="190.0" promptText="Docente" />
+            <ComboBox fx:id="filtroDocente" prefHeight="26.0" prefWidth="103.0" promptText="Docente" />
+         <ComboBox fx:id="filtroAttività" prefHeight="26.0" prefWidth="114.0" promptText="Tipo Attivita'" />
 
-            <Button mnemonicParsing="false" text="Azzera filtri" />
+            <Button fx:id="reset" mnemonicParsing="false" onAction="#resetFiltri" text="Azzera filtri" />
 
         </HBox>
     </top>
 
     <center>
-        <TableView fx:id="tabellaPrenotazioni" prefHeight="520.0" prefWidth="900.0">
+        <TableView fx:id="table" prefHeight="520.0" prefWidth="900.0">
 
             <columns>
-            <TableColumn prefWidth="75.0" text="Codice" />
+            <TableColumn fx:id="codiceClm" prefWidth="75.0" text="Codice" />
 
-                <TableColumn fx:id="colonnaData" prefWidth="75.0" text="Data" />
+                <TableColumn fx:id="dataClm" prefWidth="75.0" text="Data" />
 
-                <TableColumn fx:id="colonnaOraInizio" prefWidth="69.0" text="Ora inizio" />
+                <TableColumn fx:id="inizioClm" prefWidth="69.0" text="Ora inizio" />
 
-                <TableColumn fx:id="colonnaOraFine" prefWidth="60.0" text="Ora fine" />
+                <TableColumn fx:id="fineClm" prefWidth="60.0" text="Ora fine" />
 
-                <TableColumn fx:id="colonnaAula" prefWidth="75.0" text="Aula" />
+                <TableColumn fx:id="aulaClm" prefWidth="75.0" text="Aula" />
 
-                <TableColumn fx:id="colonnaDocente" prefWidth="75.0" text="Docente" />
+                <TableColumn fx:id="docenteClm" prefWidth="75.0" text="Docente" />
 
-                <TableColumn fx:id="colonnaTipoAttivita" prefWidth="75.0" text="Tipo attività" />
+                <TableColumn fx:id="tipoClm" prefWidth="75.0" text="Tipo attività" />
 
-                <TableColumn fx:id="colonnaAttivita" prefWidth="75.0" text="Attività" />
+                <TableColumn fx:id="attivitaClm" prefWidth="75.0" text="Attività" />
 
-                <TableColumn fx:id="colonnaCapienza" prefWidth="75.0" text="Capienza" />
+                <TableColumn fx:id="capienzaClm" prefWidth="75.0" text="Capienza" />
 
             </columns>
          <columnResizePolicy>
@@ -86,7 +87,7 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <DatePicker prefHeight="26.0" prefWidth="118.0" />
+                  <DatePicker fx:id="data" prefHeight="26.0" prefWidth="118.0" />
                </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="0.0" prefWidth="191.0">
@@ -96,7 +97,7 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <TextField prefHeight="26.0" prefWidth="68.0" />
+                  <TextField fx:id="oraInizioText" prefHeight="26.0" prefWidth="68.0" />
                </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="26.0" prefWidth="155.0">
@@ -106,7 +107,7 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <TextField prefHeight="26.0" prefWidth="68.0" />
+                  <TextField fx:id="oraFineText" prefHeight="26.0" prefWidth="68.0" />
                </children>
             </HBox>
             <Label text="Codice Prenotazione: ">
@@ -114,32 +115,32 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="codiceText" />
             <Label text="Capienza Minima:">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
-            <ComboBox fx:id="filtroAula1" prefWidth="170.0" promptText="Aula" />
-            <ComboBox fx:id="filtroDocente1" prefHeight="26.0" prefWidth="171.0" promptText="Docente" />
-            <ComboBox fx:id="filtroAula11" prefWidth="170.0" promptText="Tipo Attivita'" />
+            <TextField fx:id="capMinText" />
+            <ComboBox fx:id="aulaPick" prefWidth="170.0" promptText="Aula" />
+            <ComboBox fx:id="docentePick" prefHeight="26.0" prefWidth="171.0" promptText="Docente" />
+            <ComboBox fx:id="tipoAttPick" prefWidth="170.0" promptText="Tipo Attivita'" />
             <Label text="Attività: ">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="attivitaText" />
             <HBox prefHeight="2.0" prefWidth="152.0" spacing="10.0">
                <children>
          
-                     <Button fx:id="bottoneModifica" maxWidth="Infinity" mnemonicParsing="false" prefHeight="26.0" prefWidth="236.0" text="Modifica prenotazione" />
+                     <Button fx:id="custom" maxWidth="Infinity" mnemonicParsing="false" onAction="#modifica" prefHeight="26.0" prefWidth="236.0" text="Modifica Prenotazione" />
                </children>
             </HBox>
    
-               <Button fx:id="bottoneEliminaSingola" maxWidth="Infinity" mnemonicParsing="false" text="Elimina prenotazione" />
+               <Button fx:id="delete" maxWidth="Infinity" mnemonicParsing="false" onAction="#rimuovi" text="Elimina Prenotazione" />
    
-               <Button fx:id="bottoneEliminaFuture" maxWidth="Infinity" mnemonicParsing="false" text="Elimina occorrenze future" />
+               <Button fx:id="eliminaFuture" maxWidth="Infinity" mnemonicParsing="false" onAction="#eliminaFuture" text="Elimina Ricorrenza" />
          </children>
          <padding>
             <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />

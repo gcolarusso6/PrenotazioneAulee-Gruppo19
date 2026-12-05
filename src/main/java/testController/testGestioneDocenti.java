@@ -10,8 +10,7 @@ public class testGestioneDocenti extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/oop/prenotazioniauleg19/GestioneDocentiView.fxml"));
-        Parent root = loader.load();
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/GestioneDocentiView.fxml"));        Parent root = loader.load();
 
         Scene scene = new Scene(root);
         stage.setTitle("Test Gestione Docenti");

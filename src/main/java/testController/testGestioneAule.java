@@ -17,7 +17,7 @@ public class testGestioneAule extends Application {
     @Override
     public void start(Stage stage) throws Exception {
         // Percorso esatto basato sul tuo screenshot!
-        FXMLLoader loader = new FXMLLoader(getClass().getResource("/it/unisa/diem/oop/prenotazioniauleg19/GestioneAuleView.fxml"));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/GestioneAuleView.fxml"));
         Parent root = loader.load();
 
         Scene scene = new Scene(root);
