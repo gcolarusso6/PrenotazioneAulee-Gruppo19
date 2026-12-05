@@ -99,7 +99,7 @@ public class GestioneDocentiController {
     @FXML
     void aggiungi(ActionEvent event) {
         
-        if (!emailText.getText().matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}")){  // verifica che sia un email
+        if (!emailText.getText().matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}")){  // verifica che sia un email (sequenza di caratteri + @ + sequenza di caratteri e dominio)
             mostraErrore("Email non Valida!");
             return;
         }
