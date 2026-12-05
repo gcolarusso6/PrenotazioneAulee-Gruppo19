@@ -20,11 +20,15 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import model.ArchivioStorage;
+import model.FileBinarioStorage;
 /**
  *
  * @author nicol
  */
 public class GestioneAuleController {
+    private ArchivioStorage<Aula> storage = new FileBinarioStorage<>("aule.dat");
+
 
     @FXML
     private Button add;
@@ -135,6 +139,7 @@ private void mostraErrore(String testo) {
     }
         Aula c = new Aula(codiceText.getText(), nomeText.getText(), edificioText.getText(), pianoText.getText(), Integer.parseInt(capienzaText.getText()), checkAttiva.isSelected());
         list.add(c);
+        
         applicaFiltri(null);
         codiceText.clear();
         nomeText.clear();
@@ -142,6 +147,7 @@ private void mostraErrore(String testo) {
         capienzaText.clear();
         edificioText.clear();
         checkAttiva.setSelected(false);
+        storage.salva(list);
     }
 
     @FXML
@@ -194,6 +200,7 @@ private void mostraErrore(String testo) {
         checkAttiva.setSelected(s.isAttiva());
         list.remove(s);
         applicaFiltri(null);
+        storage.salva(list);
         //listaFiltrata.remove(s);
     }
 
@@ -213,10 +220,12 @@ private void mostraErrore(String testo) {
         Aula s = table.getSelectionModel().getSelectedItem();
         list.remove(s);
         applicaFiltri(null);
+        storage.salva(list);
     }
     
     @FXML
     public void initialize() {
+        list.addAll(storage.carica());
         table.setItems(list);
         nomeClm.setCellValueFactory(new PropertyValueFactory("nome"));
         codiceClm.setCellValueFactory(new PropertyValueFactory("codice"));
