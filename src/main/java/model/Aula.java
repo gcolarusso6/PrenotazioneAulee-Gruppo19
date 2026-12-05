@@ -24,6 +24,7 @@ public class Aula implements Serializable {
         this.nome=nome;
         this.edificio=edificio;
         this.piano=piano;
+        this.capienza=capienza;
         this.attiva=attiva;
     }
     public String getCodice(){
@@ -61,6 +62,22 @@ public class Aula implements Serializable {
     }
     public void setAttiva(boolean attiva){
         this.attiva=attiva;
+    }
+    @Override
+    public boolean equals(Object ob){
+        if(ob==null)
+            return false;
+        if (this==ob)
+            return true;
+        if (!(this.getClass().getName().equals(ob.getClass().getName())))
+            return false;
+        Aula o = (Aula) ob;
+        return this.codice.equals(o.codice);
+    }
+    @Override
+    public String toString(){
+        String testo = Boolean.toString(attiva);
+        return " Codice: " + codice + " Nome: " + nome + " Edificio: " + edificio + " Piano: " + piano + " Capienza: " + capienza + " Stato: " + testo + '\n';
     }
     
 }

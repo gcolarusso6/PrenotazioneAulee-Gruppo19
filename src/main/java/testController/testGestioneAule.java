@@ -3,13 +3,8 @@
  * To change this template file, choose Tools | Templates
  * and open the template in the editor.
  */
-package Controller;
 
-/**
- *
- * @author giuse
- */
-package it.unisa.diem.oop.views;
+package testController;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
@@ -17,13 +12,17 @@ import javafx.scene.Parent;
 import javafx.scene.Scene;
 import javafx.stage.Stage;
 
-public class TestRichiesteDocenti extends Application {
+public class testGestioneAule extends Application {
 
     @Override
     public void start(Stage stage) throws Exception {
-        Parent root = FXMLLoader.load(getClass().getResource("/view/RichiesteDocentiView.fxml"));
-        stage.setTitle("Test Richieste Docenti");
-        stage.setScene(new Scene(root));
+        // Percorso esatto basato sul tuo screenshot!
+        FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/GestioneAuleView.fxml"));
+        Parent root = loader.load();
+
+        Scene scene = new Scene(root);
+        stage.setTitle("Test Gestione Aule");
+        stage.setScene(scene);
         stage.show();
     }
 

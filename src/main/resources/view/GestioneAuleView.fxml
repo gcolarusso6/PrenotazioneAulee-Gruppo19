@@ -12,7 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GestioneAuleController">
    <top>
       <HBox alignment="CENTER" prefHeight="64.0" prefWidth="900.0" spacing="17.0" BorderPane.alignment="CENTER">
          <children>
@@ -26,13 +26,13 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField prefHeight="26.0" prefWidth="68.0" promptText="Codice" />
-            <TextField prefHeight="26.0" prefWidth="71.0" promptText="Nome" />
-            <TextField prefHeight="26.0" prefWidth="70.0" promptText="Edificio" />
-            <TextField prefHeight="26.0" prefWidth="78.0" promptText="Piano" />
-            <TextField prefHeight="26.0" prefWidth="69.0" promptText="Capienza" />
-            <Button mnemonicParsing="false" text="Applica Filtri" />
-            <Button mnemonicParsing="false" text="Reset" />
+            <TextField fx:id="codiceFiltro" prefHeight="26.0" prefWidth="68.0" promptText="Codice" />
+            <TextField fx:id="nomeFiltro" prefHeight="26.0" prefWidth="71.0" promptText="Nome" />
+            <TextField fx:id="edificioFiltro" prefHeight="26.0" prefWidth="70.0" promptText="Edificio" />
+            <TextField fx:id="pianoFiltro" prefHeight="26.0" prefWidth="78.0" promptText="Piano" />
+            <TextField fx:id="capienzaFiltro" prefHeight="26.0" prefWidth="69.0" promptText="Capienza" />
+            <Button fx:id="applica" mnemonicParsing="false" onAction="#applicaFiltri" text="Applica Filtri" />
+            <Button fx:id="reset" mnemonicParsing="false" onAction="#reset" text="Reset" />
          </children>
          <BorderPane.margin>
             <Insets />
@@ -40,14 +40,14 @@
       </HBox>
    </top>
    <center>
-      <TableView prefHeight="536.0" prefWidth="703.0" BorderPane.alignment="CENTER">
+      <TableView fx:id="table" prefHeight="536.0" prefWidth="703.0" BorderPane.alignment="CENTER">
         <columns>
-            <TableColumn prefWidth="75.0" text="Codice" />
-          <TableColumn prefWidth="75.0" text="Nome" />
-          <TableColumn prefWidth="75.0" text="Edificio" />
-            <TableColumn prefWidth="75.0" text="Piano" />
-            <TableColumn prefWidth="75.0" text="Capienza" />
-            <TableColumn prefWidth="75.0" text="Stato" />
+            <TableColumn fx:id="codiceClm" prefWidth="75.0" text="Codice" />
+          <TableColumn fx:id="nomeClm" prefWidth="75.0" text="Nome" />
+          <TableColumn fx:id="edificioClm" prefWidth="75.0" text="Edificio" />
+            <TableColumn fx:id="pianoClm" prefWidth="75.0" text="Piano" />
+            <TableColumn fx:id="capienzaClm" prefWidth="75.0" text="Capienza" />
+            <TableColumn fx:id="statoClm" prefWidth="75.0" text="Stato" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -67,51 +67,51 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="codiceText" />
             <Label text="Nome: ">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="nomeText" />
             <Label text="Capienza: ">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="capienzaText" />
             <Label layoutX="84.0" layoutY="99.0" text="Piano:">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField layoutX="25.0" layoutY="131.0" />
+            <TextField fx:id="pianoText" layoutX="25.0" layoutY="131.0" />
             <Label layoutX="88.0" layoutY="308.0" text="Edificio:">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField layoutX="25.0" layoutY="340.0" />
-            <CheckBox mnemonicParsing="false" text="Disattiva Aula">
+            <TextField fx:id="edificioText" layoutX="25.0" layoutY="340.0" />
+            <CheckBox fx:id="checkAttiva" mnemonicParsing="false" text="Disattiva Aula">
                <font>
                   <Font size="16.0" />
                </font>
             </CheckBox>
             <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="8.0">
                <children>
-                  <Button mnemonicParsing="false" text="Add">
+                  <Button fx:id="add" mnemonicParsing="false" onAction="#aggiungiAula" text="Add">
                      <font>
                         <Font size="13.0" />
                      </font>
                   </Button>
                   <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="25.0">
                      <children>
-                        <Button mnemonicParsing="false" text="Custom">
+                        <Button fx:id="custom" mnemonicParsing="false" onAction="#modificaAula" text="Custom">
                            <font>
                               <Font size="13.0" />
                            </font>
                         </Button>
-                        <Button mnemonicParsing="false" text="Delete">
+                        <Button fx:id="delete" mnemonicParsing="false" onAction="#rimuoviAula" text="Delete">
                            <font>
                               <Font size="13.0" />
                            </font>
@@ -120,7 +120,7 @@
                   </HBox>
                </children>
             </VBox>
-            <Label alignment="CENTER" prefHeight="18.0" prefWidth="166.0" text="L" />
+            <Label fx:id="errore" alignment="CENTER" contentDisplay="CENTER" prefHeight="80.0" prefWidth="300.0" wrapText="true" />
          </children>
          <padding>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />

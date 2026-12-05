@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GestioneDocentiController">
    <top>
       <HBox alignment="CENTER" prefHeight="64.0" prefWidth="900.0" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
@@ -23,14 +23,14 @@
                   <Insets />
                </HBox.margin>
             </Label>
-            <HBox alignment="CENTER" prefHeight="64.0" prefWidth="732.0" spacing="10.0">
+            <HBox alignment="CENTER" prefHeight="64.0" prefWidth="732.0" spacing="4.0">
                <children>
-                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="62.0" text="Filtra per: " />
-                  <TextField prefHeight="26.0" prefWidth="140.0" promptText="Cognome" />
-                  <TextField prefHeight="26.0" prefWidth="140.0" promptText="Nome" />
-                  <TextField prefHeight="26.0" prefWidth="140.0" promptText="Email" />
-                  <Button mnemonicParsing="false" text="Applica" />
-                  <Button mnemonicParsing="false" text="Azzera" />
+                  <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="91.0" text="Filtra per: " />
+                  <TextField fx:id="cognomeFiltro" prefHeight="26.0" prefWidth="140.0" promptText="Cognome" />
+                  <TextField fx:id="nomeFiltro" prefHeight="26.0" prefWidth="140.0" promptText="Nome" />
+                  <TextField fx:id="emailFiltro" prefHeight="26.0" prefWidth="140.0" promptText="Email" />
+                  <Button fx:id="applica" mnemonicParsing="false" onAction="#applicaFiltri" text="Applica" />
+                  <Button fx:id="reset" mnemonicParsing="false" onAction="#resetFiltri" text="Azzera" />
                </children>
             </HBox>
          </children>
@@ -40,11 +40,11 @@
       </HBox>
    </top>
    <center>
-      <TableView prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
+      <TableView fx:id="table" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
         <columns>
-          <TableColumn prefWidth="75.0" text="Cognome" />
-          <TableColumn prefWidth="75.0" text="Nome" />
-            <TableColumn prefWidth="75.0" text="Email" />
+          <TableColumn fx:id="cognomeClm" prefWidth="75.0" text="Cognome" />
+          <TableColumn fx:id="nomeClm" prefWidth="75.0" text="Nome" />
+            <TableColumn fx:id="emailClm" prefWidth="75.0" text="Email" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -64,39 +64,39 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="cognomeText" />
             <Label text="Nome: ">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="nomeText" />
             <Label text="Email: ">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField />
+            <TextField fx:id="emailText" />
             <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="16.0">
                <children>
-                  <Button mnemonicParsing="false" text="Aggiungi Docente">
+                  <Button fx:id="add" mnemonicParsing="false" onAction="#aggiungi" text="Aggiungi Docente">
                      <font>
                         <Font size="13.0" />
                      </font>
                   </Button>
-                  <Button mnemonicParsing="false" text="Modifica Dati Docente">
+                  <Button fx:id="custom" mnemonicParsing="false" onAction="#modifica" text="Modifica Dati Docente">
                      <font>
                         <Font size="13.0" />
                      </font>
                   </Button>
-                  <Button mnemonicParsing="false" text="Elimina Docente">
+                  <Button fx:id="delete" mnemonicParsing="false" onAction="#rimuovi" text="Elimina Docente">
                      <font>
                         <Font size="13.0" />
                      </font>
                   </Button>
                </children>
             </VBox>
-            <Label alignment="CENTER" prefHeight="32.0" prefWidth="198.0" text="L" />
+            <Label fx:id="errore" alignment="CENTER" prefHeight="32.0" prefWidth="198.0" wrapText="true" />
          </children>
          <padding>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />
