@@ -75,9 +75,8 @@ public class Aula implements Serializable {
         return this.codice.equals(o.codice);
     }
     @Override
-    public String toString(){
-        String testo = Boolean.toString(attiva);
-        return " Codice: " + codice + " Nome: " + nome + " Edificio: " + edificio + " Piano: " + piano + " Capienza: " + capienza + " Stato: " + testo + '\n';
+    public String toString() {
+        return nome + "\n" + codice + " (" + capienza + " posti)";
     }
-    
+
 }
