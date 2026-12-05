@@ -188,7 +188,7 @@ public class LeMiePrenotazioniController {
         Aula aulaScelta = aulaPick.getValue();
         Docente docenteScelto = docentePick.getValue();
         TipoAttivitaEnum tipoScelto = tipoAttPick.getValue();
-        String attivita = attivitaText.getText().trim();
+        String denominazione = attivitaText.getText().trim();
         
         if (dataScelta.isBefore(LocalDate.now())) {
             mostraErrore("Data Non Valida");
@@ -213,15 +213,67 @@ public class LeMiePrenotazioniController {
             mostraErrore("L'aula selezionata è disattiva!");
             return;
         }
-
+        if (!(aulaScelta.soddisfaCapienza(capienzaMinima))) {
+            mostraErrore("Capienza Aula insufficiente!");
+            return;
+        }
         
+        Prenotazione nuova;
+        if (recuperoIdSerie != null) {
+        nuova = new PrenotazioneRicorrente(id, aulaScelta, docenteScelto, tipoScelto, denominazione, capienzaMinima, dataScelta, oraInizio, oraFine,false, recuperoIdSerie, recuperoFineRicorrenza);
+        } else
+            nuova = new Prenotazione(id, aulaScelta, docenteScelto, tipoScelto, denominazione, capienzaMinima, dataScelta, oraInizio, oraFine,false);
+        
+        
+        
+        if (!(verifica(nuova)))
+            return;
+        prenotazioni.add(nuova);
+        recuperoIdSerie = null;
+        recuperoFineRicorrenza = null;
+        data.setValue(null);
+        oraInizioBox.setValue(null);
+        oraFineBox.setValue(null);
+        idText.clear();
+        capMinText.clear();
+        aulaPick.setValue(null);
+        docentePick.setValue(null);
+        tipoAttPick.setValue(null);
+        attivitaText.clear();
+        resetFiltri(null);
+        prenotazioniFiltrate.clear();
+        storage.salva(prenotazioni); 
+    }
+        
+    private boolean verifica(Prenotazione nuova){
+        if (prenotazioni.contains(nuova)) {
+                mostraErrore("ID prenotazione già esistente!");
+                return false;
+        }
+        for (Prenotazione p : prenotazioni) {
+            boolean stessoGiorno = p.getData().equals(nuova.getData());
+            boolean orariSovrapposti = nuova.getOraInizio().isBefore(p.getOraFine()) && nuova.getOraFine().isAfter(p.getOraInizio());
+            if (stessoGiorno && orariSovrapposti){
+                if (p.getAula().equals(nuova.getAula())) {
+                    mostraErrore("Aula Già Occupata");
+                    return false;
+                }
+                if (p.getDocente().equals(nuova.getDocente())){
+                    mostraErrore("Docente Impegnato!");
+                    return false;
+                }
+            } 
+        }
+        return true;
     }
     @FXML
     public void rimuovi(ActionEvent event){
         Prenotazione s = table.getSelectionModel().getSelectedItem();
-        prenotazioniFiltrate.clear();
+        
+        
         prenotazioni.remove(s);
         resetFiltri(null);
+        prenotazioniFiltrate.clear();
         storage.salva(prenotazioni);
     }
    @FXML
@@ -269,14 +321,6 @@ public class LeMiePrenotazioniController {
     }
 
     
-    
-   
-    
-    
-    
-    
-    
-    
     @FXML
     public void initialize(){
         prenotazioni.addAll(storage.carica());
@@ -310,7 +354,7 @@ public class LeMiePrenotazioniController {
         docenteClm.setCellValueFactory(new PropertyValueFactory("docente"));
         tipoClm.setCellValueFactory(new PropertyValueFactory("tipoAttivita"));
         attivitaClm.setCellValueFactory(new PropertyValueFactory("denominazione"));
-        capienzaClm.setCellValueFactory(new PropertyValueFactory("capienza"));
+        capienzaClm.setCellValueFactory(new PropertyValueFactory("capienzaMinima"));
         
         BooleanBinding ex = data.valueProperty().isNull()
         .or(oraInizioBox.valueProperty().isNull())
