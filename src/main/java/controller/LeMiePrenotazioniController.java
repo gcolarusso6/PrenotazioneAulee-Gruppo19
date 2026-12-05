@@ -7,6 +7,7 @@ package controller;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import javafx.animation.PauseTransition;
 import javafx.beans.binding.BooleanBinding;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -20,6 +21,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.util.Duration;
 import model.*;
 
 /**
@@ -100,6 +102,8 @@ public class LeMiePrenotazioniController {
 
     @FXML
     private Button reset;
+    @FXML
+    private Button conferma;
 
     @FXML
     private TableView<Prenotazione> table;
@@ -111,7 +115,20 @@ public class LeMiePrenotazioniController {
     private TableColumn<Prenotazione, TipoAttivitaEnum> tipoClm;
     private ObservableList<Prenotazione> prenotazioni = FXCollections.observableArrayList();
     private ObservableList<Prenotazione> prenotazioniFiltrate = FXCollections.observableArrayList();
+    private PauseTransition pausaErrore;
+    private void mostraErrore(String testo) {
 
+    if (pausaErrore != null) {             //cancello se un'altro timer è in esecuzione
+        pausaErrore.stop();
+    }
+
+    errore.setStyle("-fx-text-fill: red;");   //testo in Rosso
+    errore.setText(testo);        
+
+    pausaErrore = new PauseTransition(Duration.seconds(2));   
+    pausaErrore.setOnFinished(event -> errore.setText(""));     // dura 2 secondi e poi torna vuoto
+    pausaErrore.play();
+}
     @FXML
     void resetFiltri(ActionEvent event) {
         filtroAula.setValue(null);
@@ -124,18 +141,14 @@ public class LeMiePrenotazioniController {
     void filtraAula(ActionEvent event) {
     aggiornaFiltri();
     }
-
     @FXML
     void filtraDocente(ActionEvent event) {
     aggiornaFiltri();
     }
-
     @FXML
     void filtraAttivita(ActionEvent event) {
     aggiornaFiltri();
     }
-
-
     private void aggiornaFiltri() {
     Aula aulaScelta = filtroAula.getValue();
     Docente docenteScelto = filtroDocente.getValue();
@@ -160,7 +173,41 @@ public class LeMiePrenotazioniController {
 
     table.setItems(prenotazioniFiltrate);
 }
-
+    @FXML
+    public void conferma(ActionEvent event){
+        
+    }
+    @FXML
+    public void rimuovi(ActionEvent event){
+        Prenotazione s = table.getSelectionModel().getSelectedItem();
+        prenotazioniFiltrate.clear();
+        prenotazioni.remove(s);
+        resetFiltri(null);
+        storage.salva(prenotazioni);
+    }
+   @FXML
+    public void modifica(ActionEvent event){
+        Prenotazione s = table.getSelectionModel().getSelectedItem();
+        data.setValue(s.getData());
+        idText.setText(s.getId());
+        capMinText.setText(Integer.toString(s.getCapienzaMinima()));
+        aulaPick.setValue(s.getAula());
+        docentePick.setValue(s.getDocente());
+        tipoAttPick.setValue(s.getTipoAttivita());
+        attivitaText.setText(s.getDenominazione());
+        oraInizioBox.setValue(s.getOraInizio());
+        oraFineBox.setValue(s.getOraFine());
+        prenotazioniFiltrate.clear();
+        resetFiltri(null);
+        prenotazioni.remove(s);
+        storage.salva(prenotazioni);
+    } 
+    
+    
+   
+    
+    
+    
     
     
     
@@ -179,7 +226,15 @@ public class LeMiePrenotazioniController {
         ObservableList<Docente> listaDocenti = FXCollections.observableArrayList(storageDocenti.carica());
         docentePick.setItems(listaDocenti);
         filtroDocente.setItems(listaDocenti);
-        
+        ObservableList<TipoAttivitaEnum> tipi = FXCollections.observableArrayList(TipoAttivitaEnum.values());
+        tipoAttPick.setItems(tipi);
+        filtroAttività.setItems(tipi);
+
+        for (int ora = 8; ora <= 20; ora++) {
+        oraInizioBox.getItems().add(LocalTime.of(ora, 00));
+        oraFineBox.getItems().add(LocalTime.of(ora, 00));
+        }
+
         table.setItems(prenotazioni);
         codiceClm.setCellValueFactory(new PropertyValueFactory("id"));
         dataClm.setCellValueFactory(new PropertyValueFactory("data"));
@@ -201,11 +256,7 @@ public class LeMiePrenotazioniController {
         } else {
         eliminaFuture.setDisable(true);
         }
-        });
-        
-        
-        
-        
+        }); 
     }
 }
 
