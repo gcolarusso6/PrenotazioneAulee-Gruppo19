@@ -30,13 +30,39 @@ public class AutenticazioneController {
     @FXML
     private Label messaggio;
     
+    /**
+     * @brief Verifica le credenziali inserite dall'operatore.
+     *
+     * Controlla che i campi non siano vuoti e confronta
+     * le credenziali inserite con quelle previste.
+     *
+     * @param event evento generato dalla pressione del pulsante Accedi.
+     */
     @FXML
     void autentica(ActionEvent event) {
-
+        String user = username.getText();
+        String pass = password.getText();
+        
+        if (user.trim().isEmpty() || pass.isEmpty()) {
+            messaggio.setText("Inserire username e password.");
+            return;
+        }
+        
+        if (user.equals("segreteria") && pass.equals("12345")) {
+            messaggio.setText("Autenticazione effettuata con successo!");
+            
+        } else {
+            messaggio.setText("Username o password errati.");
+        }
     }
     
+    /**
+     * @brief Inizializza la schermata di autenticazione.
+     *
+     * Pulisce l'etichetta dei messaggi al caricamento della schermata.
+     */
     @FXML
     public void initialize() {
-
+        messaggio.setText("");
     }
 }

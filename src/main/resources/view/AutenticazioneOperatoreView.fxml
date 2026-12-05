@@ -1,4 +1,3 @@
-
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import javafx.geometry.Insets?>
@@ -13,11 +12,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<SplitPane dividerPositions="0.533422459893048"
-           maxHeight="-Infinity"
-           maxWidth="-Infinity"
-           minHeight="-Infinity"
-           minWidth="-Infinity"
+<SplitPane dividerPositions="0.5334"
            prefHeight="400.0"
            prefWidth="600.0"
            xmlns:fx="http://javafx.com/fxml/1"
@@ -25,57 +20,50 @@
            fx:controller="controller.AutenticazioneController">
 
     <items>
+
         <VBox alignment="CENTER"
               maxWidth="360.0"
-              prefHeight="398.0"
-              prefWidth="317.0"
               spacing="12.0">
 
             <padding>
                 <Insets bottom="24.0"
                         left="24.0"
                         right="24.0"
-                        top="24.0" />
+                        top="24.0"/>
             </padding>
 
             <children>
 
                 <Label text="Autenticazione Operatore">
                     <font>
-                        <Font name="Nirmala Text Bold" size="20.0" />
-                    </font>
-                </Label>
-
-                <Label>
-                    <font>
-                        <Font size="13.0" />
+                        <Font name="Nirmala Text Bold" size="20.0"/>
                     </font>
                 </Label>
 
                 <TextField fx:id="username"
-                           promptText="username" />
+                           promptText="Username"/>
 
                 <PasswordField fx:id="password"
-                               promptText="password" />
+                               promptText="Password"/>
 
                 <Button fx:id="login"
                         maxWidth="1.7976931348623157E308"
                         mnemonicParsing="false"
                         text="Accedi"
-                        onAction="#autentica" />
+                        onAction="#autentica"/>
 
                 <Label fx:id="messaggio"
-                       wrapText="true" />
+                       wrapText="true"/>
 
             </children>
         </VBox>
 
+        
         <AnchorPane minHeight="0.0"
-                    minWidth="0.0"
-                    prefHeight="398.0"
-                    prefWidth="217.0">
+                    minWidth="0.0">
 
             <children>
+
                 <ImageView fitHeight="234.0"
                            fitWidth="243.0"
                            layoutX="26.0"
@@ -84,12 +72,15 @@
                            preserveRatio="true">
 
                     <image>
-                        <Image url="@../../../../../immagini/logo.png" />
+                        <Image url="@/immagini/logo.png"/>
                     </image>
 
                 </ImageView>
+
             </children>
 
         </AnchorPane>
+
     </items>
+
 </SplitPane>
