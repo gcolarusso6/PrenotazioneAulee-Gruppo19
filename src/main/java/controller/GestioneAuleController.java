@@ -132,13 +132,11 @@ private void mostraErrore(String testo) {
         mostraErrore("Capienza Non Valida");
         return;
     }
-    for (Aula a : list) {
-        if (a.getCodice().equalsIgnoreCase(codiceText.getText())) { 
+        Aula c = new Aula(codiceText.getText(), nomeText.getText(), edificioText.getText(), pianoText.getText(), capienza , checkAttiva.isSelected());
+        if (list.contains(c)){
             mostraErrore("Codice Aula già esistente");
             return;
         }
-    }
-        Aula c = new Aula(codiceText.getText(), nomeText.getText(), edificioText.getText(), pianoText.getText(), capienza , checkAttiva.isSelected());
         list.add(c);
         
         reset(null);

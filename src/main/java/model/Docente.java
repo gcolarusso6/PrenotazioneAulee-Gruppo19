@@ -40,6 +40,17 @@ public class Docente implements Comparable<Docente>, Serializable {
         this.email=email;
     }
     @Override
+    public boolean equals(Object ob){
+        if(ob==null)
+            return false;
+        if (this==ob)
+            return true;
+        if (!(this.getClass().getName().equals(ob.getClass().getName())))
+            return false;
+        Docente o = (Docente) ob;
+        return this.email.equals(o.email);
+    }
+    @Override
     public int compareTo(Docente altro){
         if (this.cognome.equals(altro.cognome))
             return this.nome.compareTo(altro.nome);
