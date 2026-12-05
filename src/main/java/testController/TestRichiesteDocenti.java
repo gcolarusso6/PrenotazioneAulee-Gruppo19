@@ -9,7 +9,6 @@ package testController;
  *
  * @author giuse
  */
-package it.unisa.diem.oop.views;
 
 import javafx.application.Application;
 import javafx.fxml.FXMLLoader;
