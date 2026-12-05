@@ -120,10 +120,7 @@
                   </HBox>
                </children>
             </VBox>
-            <Label fx:id="errore" alignment="CENTER" prefHeight="18.0" prefWidth="166.0">
-               <font>
-                  <Font size="10.0" />
-               </font></Label>
+            <Label fx:id="errore" alignment="CENTER" contentDisplay="CENTER" prefHeight="18.0" prefWidth="166.0" wrapText="true" />
          </children>
          <padding>
             <Insets bottom="15.0" left="15.0" right="15.0" top="15.0" />

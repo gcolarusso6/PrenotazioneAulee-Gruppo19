@@ -129,12 +129,12 @@ private void mostraErrore(String testo) {
             return;
         }
     } catch (NumberFormatException e) {
-        mostraErrore("Inserisci un valore valido per la capienza!");
+        mostraErrore("Capienza Non Valida");
         return;
     }
     for (Aula a : list) {
         if (a.getCodice().equalsIgnoreCase(codiceText.getText())) { 
-            mostraErrore("Esiste già un'aula con questo codice!");
+            mostraErrore("Codice Aula già esistente");
             return;
         }
     }
