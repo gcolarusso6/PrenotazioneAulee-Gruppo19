@@ -97,7 +97,7 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="oraInizioText" prefHeight="26.0" prefWidth="68.0" />
+                  <ComboBox fx:id="oraInizioBox" prefHeight="26.0" prefWidth="90.0" />
                </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="26.0" prefWidth="155.0">
@@ -107,15 +107,15 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="oraFineText" prefHeight="26.0" prefWidth="68.0" />
+                  <ComboBox fx:id="oraFineBox" prefHeight="26.0" prefWidth="79.0" />
                </children>
             </HBox>
-            <Label text="Codice Prenotazione: ">
+            <Label text="ID Prenotazione: ">
                <font>
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField fx:id="codiceText" />
+            <TextField fx:id="idText" />
             <Label text="Capienza Minima:">
                <font>
                   <Font size="14.0" />
@@ -131,16 +131,17 @@
                </font>
             </Label>
             <TextField fx:id="attivitaText" />
-            <HBox prefHeight="2.0" prefWidth="152.0" spacing="10.0">
+            <HBox alignment="CENTER" prefHeight="2.0" prefWidth="152.0" spacing="8.0">
                <children>
          
-                     <Button fx:id="custom" maxWidth="Infinity" mnemonicParsing="false" onAction="#modifica" prefHeight="26.0" prefWidth="236.0" text="Modifica Prenotazione" />
+                     <Button fx:id="custom" maxWidth="Infinity" mnemonicParsing="false" onAction="#modifica" prefHeight="26.0" prefWidth="66.0" text="Modifica" />
+         
+                     <Button fx:id="delete" maxWidth="Infinity" mnemonicParsing="false" onAction="#rimuovi" text="Elimina" />
                </children>
             </HBox>
    
-               <Button fx:id="delete" maxWidth="Infinity" mnemonicParsing="false" onAction="#rimuovi" text="Elimina Prenotazione" />
-   
-               <Button fx:id="eliminaFuture" maxWidth="Infinity" mnemonicParsing="false" onAction="#eliminaFuture" text="Elimina Ricorrenza" />
+                     <Button fx:id="eliminaFuture" maxWidth="Infinity" mnemonicParsing="false" onAction="#eliminaFuture" prefHeight="26.0" prefWidth="177.0" text="Elimina Ricorrenza" />
+            <Label fx:id="errore" prefHeight="34.0" prefWidth="146.0" text="Label di errore" />
          </children>
          <padding>
             <Insets bottom="10.0" left="15.0" right="15.0" top="10.0" />

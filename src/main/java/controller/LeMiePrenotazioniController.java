@@ -5,15 +5,18 @@
  */
 package controller;
 
+import java.time.LocalDate;
+import java.time.LocalTime;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import model.Aula;
+import model.*;
 
 /**
  *
@@ -22,28 +25,29 @@ import model.Aula;
 public class LeMiePrenotazioniController {
     
     @FXML
-    private TableColumn<?, ?> attivitaClm;
+    private TableColumn<Prenotazione, String> attivitaClm;
 
     @FXML
     private TextField attivitaText;
+    @FXML
+    private Label errore;
+    @FXML
+    private TableColumn<Prenotazione, Aula> aulaClm;
 
     @FXML
-    private TableColumn<?, ?> aulaClm;
-
-    @FXML
-    private ComboBox<?> aulaPick;
+    private ComboBox<Aula> aulaPick;
 
     @FXML
     private TextField capMinText;
 
     @FXML
-    private TableColumn<?, ?> capienzaClm;
+    private TableColumn<Prenotazione, Integer> capienzaClm;
 
     @FXML
-    private TableColumn<?, ?> codiceClm;
+    private TableColumn<Prenotazione, String> codiceClm;
 
     @FXML
-    private TextField codiceText;
+    private TextField idText;
 
     @FXML
     private Button custom;
@@ -52,52 +56,52 @@ public class LeMiePrenotazioniController {
     private DatePicker data;
 
     @FXML
-    private TableColumn<?, ?> dataClm;
+    private TableColumn<Prenotazione, LocalDate> dataClm;
 
     @FXML
     private Button delete;
 
     @FXML
-    private TableColumn<?, ?> docenteClm;
+    private TableColumn<Prenotazione, Docente> docenteClm;
 
     @FXML
-    private ComboBox<?> docentePick;
+    private ComboBox<Docente> docentePick;
 
     @FXML
     private Button eliminaFuture;
 
     @FXML
-    private ComboBox<?> filtroAttività;
+    private ComboBox<TipoAttivitaEnum> filtroAttività;
 
     @FXML
-    private ComboBox<?> filtroAula;
+    private ComboBox<Aula> filtroAula;
 
     @FXML
-    private ComboBox<?> filtroDocente;
+    private ComboBox<Docente> filtroDocente;
 
     @FXML
-    private TableColumn<?, ?> fineClm;
+    private TableColumn<Prenotazione, LocalTime> fineClm;
 
     @FXML
-    private TableColumn<?, ?> inizioClm;
+    private TableColumn<Prenotazione, LocalTime> inizioClm;
 
     @FXML
-    private TextField oraFineText;
+    private ComboBox<LocalTime> oraFineBox;
 
     @FXML
-    private TextField oraInizioText;
+    private ComboBox<LocalTime> oraInizioBox;
 
     @FXML
     private Button reset;
 
     @FXML
-    private TableView<?> table;
+    private TableView<Prenotazione> table;
 
     @FXML
-    private ComboBox<?> tipoAttPick;
+    private ComboBox<TipoAttivitaEnum> tipoAttPick;
 
     @FXML
-    private TableColumn<?, ?> tipoClm;
+    private TableColumn<Prenotazione, TipoAttivitaEnum> tipoClm;
 
     @FXML
     void resetFiltri(ActionEvent event) {
