@@ -132,7 +132,7 @@ private void mostraErrore(String testo) {
         mostraErrore("Capienza Non Valida");
         return;
     }
-        Aula c = new Aula(codiceText.getText(), nomeText.getText(), edificioText.getText(), pianoText.getText(), capienza , checkAttiva.isSelected());
+        Aula c = new Aula(codiceText.getText(), nomeText.getText(), edificioText.getText(), pianoText.getText(), capienza , !(checkAttiva.isSelected()));
         if (list.contains(c)){
             mostraErrore("Codice Aula già esistente");
             return;
@@ -196,7 +196,7 @@ private void mostraErrore(String testo) {
         pianoText.setText(s.getPiano());
         capienzaText.setText(Integer.toString(s.getCapienza()));
         edificioText.setText(s.getEdificio());
-        checkAttiva.setSelected(s.isAttiva());
+        checkAttiva.setSelected(!(s.isAttiva()));
         list.remove(s);
         //applicaFiltri(null);
         reset(null);
@@ -236,7 +236,7 @@ private void mostraErrore(String testo) {
         //statoClm.setCellValueFactory(new PropertyValueFactory("attiva"));
         statoClm.setCellValueFactory(r -> {
         boolean att = r.getValue().isAttiva();
-        return new SimpleStringProperty(att ? "Disattiva" : "Attiva");
+        return new SimpleStringProperty(att ? "Attiva" : "Disattiva");
         });
 
         BooleanBinding ex = nomeText.textProperty().isEmpty()

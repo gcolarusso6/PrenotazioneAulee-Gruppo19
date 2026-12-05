@@ -7,6 +7,8 @@ package controller;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 import javafx.animation.PauseTransition;
 import javafx.beans.binding.BooleanBinding;
 import javafx.collections.FXCollections;
@@ -115,6 +117,10 @@ public class LeMiePrenotazioniController {
     private TableColumn<Prenotazione, TipoAttivitaEnum> tipoClm;
     private ObservableList<Prenotazione> prenotazioni = FXCollections.observableArrayList();
     private ObservableList<Prenotazione> prenotazioniFiltrate = FXCollections.observableArrayList();
+    
+    private String recuperoIdSerie;
+    private LocalDate recuperoFineRicorrenza;    // recupero nel caso di modifiche di variabili in Prenotazione Ricorrente che non possono essere modificate 
+    
     private PauseTransition pausaErrore;
     private void mostraErrore(String testo) {
 
@@ -175,6 +181,39 @@ public class LeMiePrenotazioniController {
 }
     @FXML
     public void conferma(ActionEvent event){
+        LocalDate dataScelta = data.getValue();
+        LocalTime oraInizio = oraInizioBox.getValue();
+        LocalTime oraFine = oraFineBox.getValue();
+        String id = idText.getText().trim();
+        Aula aulaScelta = aulaPick.getValue();
+        Docente docenteScelto = docentePick.getValue();
+        TipoAttivitaEnum tipoScelto = tipoAttPick.getValue();
+        String attivita = attivitaText.getText().trim();
+        
+        if (dataScelta.isBefore(LocalDate.now())) {
+            mostraErrore("Data Non Valida");
+            return;
+        }
+        if (!oraFine.isAfter(oraInizio)) {
+            mostraErrore("Orario Non Valido");
+            return;
+        }
+        int capienzaMinima = 0;
+        try {
+            capienzaMinima = Integer.parseInt(capMinText.getText().trim());
+            if (capienzaMinima <= 0) {
+                mostraErrore("Capienza deve essere > 0!");
+                return;
+            }
+        } catch (NumberFormatException e) {
+            mostraErrore("Capienza Non Valida");
+            return;
+        }
+        if (!aulaScelta.isAttiva()) {
+            mostraErrore("L'aula selezionata è disattiva!");
+            return;
+        }
+
         
     }
     @FXML
@@ -197,11 +236,38 @@ public class LeMiePrenotazioniController {
         attivitaText.setText(s.getDenominazione());
         oraInizioBox.setValue(s.getOraInizio());
         oraFineBox.setValue(s.getOraFine());
+        if (s instanceof PrenotazioneRicorrente) {
+        PrenotazioneRicorrente curr = (PrenotazioneRicorrente) s;
+        recuperoIdSerie = curr.getIdSerie();
+        recuperoFineRicorrenza = curr.getDataFine();
+        } else {
+        recuperoIdSerie = null;
+        recuperoFineRicorrenza = null;
+        }
         prenotazioniFiltrate.clear();
-        resetFiltri(null);
         prenotazioni.remove(s);
+        resetFiltri(null);
         storage.salva(prenotazioni);
-    } 
+    }
+    @FXML
+    public void eliminaFuture(ActionEvent event) {
+    PrenotazioneRicorrente s = (PrenotazioneRicorrente) table.getSelectionModel().getSelectedItem();
+    String idSel = s.getIdSerie();
+
+    List<Prenotazione> daRimuovere = new ArrayList<>();
+
+        for (Prenotazione c : prenotazioni) {
+            if (c instanceof PrenotazioneRicorrente) {
+                PrenotazioneRicorrente curr = (PrenotazioneRicorrente) c;
+                if (curr.getIdSerie().equals(idSel))
+                    daRimuovere.add(c);
+            }
+        }
+        prenotazioni.removeAll(daRimuovere);
+        resetFiltri(null);
+        storage.salva(prenotazioni);
+    }
+
     
     
    
@@ -244,6 +310,19 @@ public class LeMiePrenotazioniController {
         docenteClm.setCellValueFactory(new PropertyValueFactory("docente"));
         tipoClm.setCellValueFactory(new PropertyValueFactory("tipoAttivita"));
         attivitaClm.setCellValueFactory(new PropertyValueFactory("denominazione"));
+        capienzaClm.setCellValueFactory(new PropertyValueFactory("capienza"));
+        
+        BooleanBinding ex = data.valueProperty().isNull()
+        .or(oraInizioBox.valueProperty().isNull())
+        .or(oraFineBox.valueProperty().isNull())
+        .or(idText.textProperty().isEmpty())
+        .or(capMinText.textProperty().isEmpty())
+        .or(aulaPick.valueProperty().isNull())
+        .or(docentePick.valueProperty().isNull())
+        .or(tipoAttPick.valueProperty().isNull())
+        .or(attivitaText.textProperty().isEmpty());
+
+        conferma.disableProperty().bind(ex);
 
         
         custom.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
