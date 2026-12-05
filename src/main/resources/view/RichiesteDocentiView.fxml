@@ -3,12 +3,13 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1">
+<StackPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="300.0" prefWidth="500.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Controller.RichiesteDocentiViewController">
    <children>
       <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="5.0">
          <padding>
@@ -23,7 +24,7 @@
                   <Insets bottom="50.0" />
                </padding>
             </Label>
-            <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" prefHeight="37.0" prefWidth="278.0" text="Apri Risposte Docenti nel Browser ↗">
+            <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#ApriRisposte" prefHeight="37.0" prefWidth="278.0" text="Apri Risposte Docenti nel Browser ↗">
                <font>
                   <Font name="System Italic" size="16.0" />
                </font>
@@ -38,7 +39,7 @@
                         <Insets />
                      </HBox.margin>
                   </Label>
-                  <Label text="Label per link fisso da copiare e inviare a docenti" />
+                  <TextField editable="false" prefHeight="26.0" prefWidth="218.0" text="https://forms.gle/Jox27JguJ1sWifQm7" />
                </children>
                <VBox.margin>
                   <Insets top="70.0" />
@@ -51,7 +52,7 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <Button mnemonicParsing="false" text="Vai a Creazione Prenotazione →">
+                  <Button mnemonicParsing="false" onAction="#ApriCreazionePrenotazione" text="Vai a Creazione Prenotazione →">
                      <font>
                         <Font size="14.0" />
                      </font>
