@@ -5,12 +5,14 @@
  */
 package controller;
 
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.util.Duration;
 
 /**
  *
@@ -28,7 +30,8 @@ public class AutenticazioneController {
     private PasswordField password;
 
     @FXML
-    private Label messaggio;
+    private Label errore;
+    private PauseTransition pausaErrore;
     
     /**
      * @brief Verifica le credenziali inserite dall'operatore.
@@ -44,17 +47,36 @@ public class AutenticazioneController {
         String pass = password.getText();
         
         if (user.trim().isEmpty() || pass.isEmpty()) {
-            messaggio.setText("Inserire username e password.");
+            mostraErrore("Inserire username e password.");
             return;
         }
         
         if (user.equals("segreteria") && pass.equals("12345")) {
-            messaggio.setText("Autenticazione effettuata con successo!");
+            errore.setText("Autenticazione effettuata con successo!");
             
         } else {
-            messaggio.setText("Username o password errati.");
+            mostraErrore("Username o password errati.");
         }
     }
+    /**
+     * @brief Visualizza temporaneamente un messaggio di errore in rosso nell'apposita etichetta.
+     * @param[in] testo Il messaggio di errore da mostrare all'utente.
+     * @pre Il componente grafico errore deve essere inizializzato e configurato in SceneBuilder.
+     * @post Il testo viene mostrato in rosso per 2 secondi e successivamente cancellato.
+     */
+        private void mostraErrore(String testo) {
+
+            if (pausaErrore != null) {             //cancello se un'altro timer è in esecuzione
+                pausaErrore.stop();
+            }
+
+            errore.setStyle("-fx-text-fill: red;");   //testo in Rosso
+            errore.setText(testo);        
+
+            pausaErrore = new PauseTransition(Duration.seconds(2));   
+            pausaErrore.setOnFinished(event -> errore.setText(""));     // dura 2 secondi e poi torna vuoto
+            pausaErrore.play();
+}
     
     /**
      * @brief Inizializza la schermata di autenticazione.
@@ -63,6 +85,6 @@ public class AutenticazioneController {
      */
     @FXML
     public void initialize() {
-        messaggio.setText("");
+        errore.setText("");
     }
 }

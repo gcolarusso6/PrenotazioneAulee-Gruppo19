@@ -12,67 +12,44 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<SplitPane dividerPositions="0.5334"
-           prefHeight="400.0"
-           prefWidth="600.0"
-           xmlns:fx="http://javafx.com/fxml/1"
-           xmlns="http://javafx.com/javafx/26"
-           fx:controller="controller.AutenticazioneController">
+<SplitPane dividerPositions="0.5334" prefHeight="400.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.AutenticazioneController">
 
     <items>
 
-        <VBox alignment="CENTER"
-              maxWidth="360.0"
-              spacing="12.0">
+        <VBox alignment="CENTER" maxWidth="360.0" spacing="12.0">
 
             <padding>
-                <Insets bottom="24.0"
-                        left="24.0"
-                        right="24.0"
-                        top="24.0"/>
+                <Insets bottom="24.0" left="24.0" right="24.0" top="24.0" />
             </padding>
 
             <children>
 
                 <Label text="Autenticazione Operatore">
                     <font>
-                        <Font name="Nirmala Text Bold" size="20.0"/>
+                        <Font name="Nirmala Text Bold" size="20.0" />
                     </font>
                 </Label>
 
-                <TextField fx:id="username"
-                           promptText="Username"/>
+                <TextField fx:id="username" promptText="Username" />
 
-                <PasswordField fx:id="password"
-                               promptText="Password"/>
+                <PasswordField fx:id="password" promptText="Password" />
 
-                <Button fx:id="login"
-                        maxWidth="1.7976931348623157E308"
-                        mnemonicParsing="false"
-                        text="Accedi"
-                        onAction="#autentica"/>
+                <Button fx:id="login" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#autentica" text="Accedi" />
 
-                <Label fx:id="messaggio"
-                       wrapText="true"/>
+                <Label fx:id="errore" wrapText="true" />
 
             </children>
         </VBox>
 
         
-        <AnchorPane minHeight="0.0"
-                    minWidth="0.0">
+        <AnchorPane minHeight="0.0" minWidth="0.0">
 
             <children>
 
-                <ImageView fitHeight="234.0"
-                           fitWidth="243.0"
-                           layoutX="26.0"
-                           layoutY="82.0"
-                           pickOnBounds="true"
-                           preserveRatio="true">
+                <ImageView fitHeight="234.0" fitWidth="243.0" layoutX="26.0" layoutY="82.0" pickOnBounds="true" preserveRatio="true">
 
                     <image>
-                        <Image url="@/immagini/logo.png"/>
+                        <Image url="@/immagini/logo.png" />
                     </image>
 
                 </ImageView>
