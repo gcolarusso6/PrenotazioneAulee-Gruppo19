@@ -76,7 +76,7 @@ public class Aula implements Serializable {
     }
     @Override
     public String toString() {
-        return nome + "\n" + codice + " (" + capienza + " posti)";
+        return nome + "\n" + "codice: " + codice + "\n(" + capienza + " posti)\n";
     }
 
 }
