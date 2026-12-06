@@ -30,6 +30,11 @@ import model.*;
  *
  * @author nicol
  */
+
+/**
+ * @file LeMiePrenotazioniController.java
+ * @brief Controller JavaFX per la gestione delle prenotazioni singole e ricorrenti (modifica, eliminazione e filtraggio).
+ */
 public class LeMiePrenotazioniController {
     private ArchivioStorage<Prenotazione> storage = new FileBinarioStorage<>("prenotazioni.dat");
     private ArchivioStorage<Aula> storageAule = new FileBinarioStorage<>("aule.dat");
@@ -122,6 +127,14 @@ public class LeMiePrenotazioniController {
     private LocalDate recuperoFineRicorrenza;    // recupero nel caso di modifiche di variabili in Prenotazione Ricorrente che non possono essere modificate 
     
     private PauseTransition pausaErrore;
+    
+    
+    /**
+     * @brief Visualizza temporaneamente un messaggio di errore in rosso nell'apposita etichetta.
+     * @param[in] testo del messaggio di errore da mostrare all'utente.
+     * @pre Il componente grafico errore deve essere inizializzato correttamente in SceneBuilder.
+     * @post Il testo viene mostrato in rosso per 2 secondi e successivamente cancellato.
+     */
     private void mostraErrore(String testo) {
 
     if (pausaErrore != null) {             //cancello se un'altro timer è in esecuzione
@@ -135,6 +148,13 @@ public class LeMiePrenotazioniController {
     pausaErrore.setOnFinished(event -> errore.setText(""));     // dura 2 secondi e poi torna vuoto
     pausaErrore.play();
 }
+    
+    
+    /**
+     * @brief Azzera le selezioni dei filtri di ricerca e ripristina la visualizzazione completa delle prenotazioni.
+     * @param[in] Evento generato dal click sul pulsante Reset (null se invocato internamente).
+     * @post I menu dei filtri sono deselezionati e la tabella mostra tutte le prenotazioni.
+     */
     @FXML
     void resetFiltri(ActionEvent event) {
         filtroAula.setValue(null);
@@ -143,18 +163,35 @@ public class LeMiePrenotazioniController {
         prenotazioniFiltrate.clear();
         table.setItems(prenotazioni);
     }
+    /**
+     * @brief Gestisce la selezione di un'aula nel menu a discesa di filtraggio.
+     * @see aggiornaFiltri()
+     */
     @FXML
     void filtraAula(ActionEvent event) {
     aggiornaFiltri();
     }
+    /**
+     * @brief Gestisce la selezione di un docente nel menu a discesa di filtraggio.
+     * @see aggiornaFiltri()
+     */
     @FXML
     void filtraDocente(ActionEvent event) {
     aggiornaFiltri();
     }
+    /**
+     * @brief Gestisce la selezione di un tipo di Attività nel menu a discesa di filtraggio.
+     * @see aggiornaFiltri()
+     */
     @FXML
     void filtraAttivita(ActionEvent event) {
     aggiornaFiltri();
     }
+    /**
+     * @brief Filtra le prenotazioni nella tabella combinando aula, docente e tipo di attività selezionati.
+     * @pre Le ComboBox devono essere inizializzate.
+     * @post La tabella visualizza solo le prenotazioni corrispondenti ai filtri attivi (oppure tutte se nessun filtro è selezionato).
+     */
     private void aggiornaFiltri() {
     Aula aulaScelta = filtroAula.getValue();
     Docente docenteScelto = filtroDocente.getValue();
@@ -179,6 +216,14 @@ public class LeMiePrenotazioniController {
 
     table.setItems(prenotazioniFiltrate);
 }
+    
+    /**
+     * @brief Valida tutti i dati inseriti nel form, verifica l'assenza di conflitti e registra la nuova prenotazione (singola o ricorrente).
+     * @see verifica(Prenotazione nuova) per ulteriori controlli di validità
+     * @param[in] Evento generato dal click sul pulsante Conferma.
+     * @pre Tutti i campi obbligatori del form devono essere compilati.
+     * @post Se tutti i controlli di validità e assenza di conflitti hanno esito positivo, la prenotazione viene aggiunta alla lista, salvata su file e il form viene svuotato.
+     */
     @FXML
     public void conferma(ActionEvent event){
         LocalDate dataScelta = data.getValue();
@@ -244,6 +289,14 @@ public class LeMiePrenotazioniController {
         prenotazioniFiltrate.clear();
         storage.salva(prenotazioni); 
     }
+    
+    
+    /**
+     * @brief Controlla che la prenotazione modificata abbia ID univoco e non generi sovrapposizioni orarie per aula o docente.
+     * @param[in] La prenotazione modificata da verificare rispetto a quelle già esistenti in archivio.
+     * @post Nessuna modifica apportata; in caso di conflitto viene mostrato un messaggio di errore.
+     * @return true se la prenotazione è univoca e non presenta sovrapposizioni, false altrimenti.
+     */
         
     private boolean verifica(Prenotazione nuova){
         if (prenotazioni.contains(nuova)) {
@@ -266,6 +319,12 @@ public class LeMiePrenotazioniController {
         }
         return true;
     }
+    /**
+     * @brief Elimina la singola prenotazione selezionata nella tabella e aggiorna il salvataggio su file.
+     * @param[in] Evento generato dal click sul pulsante Elimina.
+     * @pre Deve essere selezionata una prenotazione nella tabella.
+     * @post La prenotazione selezionata viene rimossa dalla lista e il file binario viene aggiornato.
+     */
     @FXML
     public void rimuovi(ActionEvent event){
         Prenotazione s = table.getSelectionModel().getSelectedItem();
@@ -276,6 +335,14 @@ public class LeMiePrenotazioniController {
         prenotazioniFiltrate.clear();
         storage.salva(prenotazioni);
     }
+    
+    /**
+     * @brief Carica i dati della prenotazione selezionata nel form per la modifica e la rimuove temporaneamente dalla lista.
+     * @param[in] Evento generato dal click sul pulsante Modifica.
+     * @pre Deve essere selezionata una prenotazione nella tabella.
+     * @post I campi del form sono popolati con i dati della prenotazione (salvando eventuali attrbuti di ricorrenza per cui non ci sono addetti TextFiled),
+     * la riga viene rimossa e il file viene aggiornato.
+     */
    @FXML
     public void modifica(ActionEvent event){
         Prenotazione s = table.getSelectionModel().getSelectedItem();
@@ -301,6 +368,13 @@ public class LeMiePrenotazioniController {
         resetFiltri(null);
         storage.salva(prenotazioni);
     }
+    
+    /**
+     * @brief Elimina tutte le occorrenze appartenenti alla stessa serie ricorrente della prenotazione selezionata.
+     * @param[in] Evento generato dal click sul pulsante Elimina Ricorrenze Future.
+     * @pre Deve essere selezionata una PrenotazioneRicorrente nella tabella.
+     * @post Tutte le prenotazioni con lo stesso idSerie vengono rimosse dalla lista e il file viene aggiornato.
+     */
     @FXML
     public void eliminaFuture(ActionEvent event) {
     PrenotazioneRicorrente s = (PrenotazioneRicorrente) table.getSelectionModel().getSelectedItem();
@@ -320,7 +394,11 @@ public class LeMiePrenotazioniController {
         storage.salva(prenotazioni);
     }
 
-    
+    /**
+     * @brief Inizializza il controller rimuovendo le prenotazioni scadute, popolando le ComboBox e la tabella e configurando listener(per il pulsante eliminaFuture) e binding.
+     * @pre I componenti FXML devono essere stati iniettati e gestiti correttamente su SceneBuilder.
+     * @post Le prenotazioni antecedenti alla data odierna sono rimosse, i menu a discesa e la tabella sono popolati e i pulsanti vincolati.
+     */
     @FXML
     public void initialize(){
         prenotazioni.addAll(storage.carica());

@@ -26,6 +26,11 @@ import model.FileBinarioStorage;
  *
  * @author nicol
  */
+
+/**
+ * @file GestioneAuleController.java
+ * @brief Controller JavaFX per la gestione delle aule (inserimento, modifica, eliminazione e filtraggio).
+ */
 public class GestioneAuleController {
     private ArchivioStorage<Aula> storage = new FileBinarioStorage<>("aule.dat");
 
@@ -106,6 +111,13 @@ public class GestioneAuleController {
 
     private PauseTransition pausaErrore;
 
+    
+    /**
+     * @brief Visualizza temporaneamente un messaggio di errore in rosso nell'apposita etichetta.
+     * @param[in] il testo del messaggio di errore da mostrare all'utente.
+     * @pre Il componente deve essere inizializzato e gestito in SceneBuilder.
+     * @post Il testo viene mostrato in rosso per 2 secondi e successivamente cancellato.
+     */
 private void mostraErrore(String testo) {
 
     if (pausaErrore != null) {             //cancello se un'altro timer è in esecuzione
@@ -119,6 +131,13 @@ private void mostraErrore(String testo) {
     pausaErrore.setOnFinished(event -> errore.setText(""));     // dura 2 secondi e poi torna vuoto
     pausaErrore.play();
 }
+
+    /**
+     * @brief Valida i dati inseriti, aggiunge una nuova aula alla lista e aggiorna il salvataggio su file.
+     * @param[in] Evento generato dal click sul pulsante Aggiungi.
+     * @pre I campi di input devono essere non vuoti.
+     * @post Se la capienza è un intero positivo e il codice aula non è duplicato, l'aula viene aggiunta alla lista, salvata su file e i campi vengono svuotati.
+     */
     @FXML
     void aggiungiAula(ActionEvent event) {
         int capienza=0;
@@ -148,6 +167,14 @@ private void mostraErrore(String testo) {
         checkAttiva.setSelected(false);
         storage.salva(list);
     }
+    
+    
+    /**
+     * @brief Filtra le aule nella tabella in base agli attributi inseriti nei campi di ricerca.
+     * @param[in] Evento generato dal click sul pulsante Applica Filtri.
+     * @pre La lista principale delle aule deve essere inizializzata.
+     * @post La tabella visualizza solo le aule che soddisfano tutti i criteri di filtro inseriti (oppure l'intera lista se i filtri sono vuoti o non validi).
+     */
 
     @FXML
     void applicaFiltri(ActionEvent event) {
@@ -187,6 +214,14 @@ private void mostraErrore(String testo) {
     }
     table.setItems(listFiltrata);
     }
+    
+    
+    /**
+     * @brief Prepara la modifica dell'aula selezionata caricandone i dati nei campi di input e rimuovendola temporaneamente dalla lista.
+     * @param[in] Evento generato dal click sul pulsante Modifica.
+     * @pre Deve essere selezionata un'aula nella tabella.
+     * @post I campi di input contengono i dati dell'aula selezionata, l'aula viene rimossa dalla lista e l'archivio su file viene aggiornato.
+     */
 
     @FXML
     void modificaAula(ActionEvent event) {
@@ -204,6 +239,11 @@ private void mostraErrore(String testo) {
         //listaFiltrata.remove(s);
     }
 
+     /**
+     * @brief Azzera tutti i campi di filtro e ripristina la visualizzazione completa delle aule nella tabella.
+     * @param[in] Evento generato dal click sul pulsante Reset (viene usato null se vogliamo attivarlo internamente).
+     * @post I campi filtro sono svuotati e la tabella mostra tutte le aule presenti.
+     */
     @FXML
     void reset(ActionEvent event) {
         table.setItems(list);
@@ -215,6 +255,13 @@ private void mostraErrore(String testo) {
         capienzaFiltro.clear();
     }
 
+    
+    /**
+     * @brief Elimina definitivamente l'aula selezionata nella tabella e aggiorna l'archivio.
+     * @param[in] Evento generato dal click sul pulsante Elimina.
+     * @pre Deve essere selezionata un'aula nella tabella.
+     * @post L'aula selezionata è rimossa dalla lista e la lista aggiornata è salvata su file.
+     */
     @FXML
     void rimuoviAula(ActionEvent event) {
         Aula s = table.getSelectionModel().getSelectedItem();
@@ -223,6 +270,12 @@ private void mostraErrore(String testo) {
         //applicaFiltri(null);
         storage.salva(list);
     }
+    
+    /**
+     * @brief Inizializza il controller caricando le aule salvate, configurando le colonne della tabella e i binding dei pulsanti.
+     * @pre I componenti FXML devono essere stati iniettati e gestiti correttamente in SceneBuilder.
+     * @post La tabella è popolata con le aule caricate da storage e i pulsanti sono vincolati allo stato dei campi e della selezione.
+     */
     
     @FXML
     public void initialize() {
