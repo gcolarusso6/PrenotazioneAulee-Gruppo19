@@ -28,6 +28,10 @@ import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.util.Duration;
 
+/**
+ * @file GestioneDocentiController.java
+ * @brief Controller JavaFX per la gestione dei docenti (inserimento, modifica, eliminazione, ordinamento e filtraggio).
+ */
 public class GestioneDocentiController {
     private ArchivioStorage<Docente> storage = new FileBinarioStorage<>("docenti.dat");
     @FXML
@@ -82,6 +86,13 @@ public class GestioneDocentiController {
     private ObservableList<Docente> listFiltrata = FXCollections.observableArrayList(); 
     
     
+    
+    /**
+     * @brief Visualizza temporaneamente un messaggio di errore in rosso nell'apposita etichetta.
+     * @param[in] testo Il messaggio di errore da mostrare all'utente.
+     * @pre Il componente grafico errore deve essere inizializzato e configurato in SceneBuilder.
+     * @post Il testo viene mostrato in rosso per 2 secondi e successivamente cancellato.
+     */
     private void mostraErrore(String testo) {
 
     if (pausaErrore != null) {             //cancello se un'altro timer è in esecuzione
@@ -95,6 +106,14 @@ public class GestioneDocentiController {
     pausaErrore.setOnFinished(event -> errore.setText(""));     // dura 2 secondi e poi torna vuoto
     pausaErrore.play();
 }
+    
+    
+    /**
+     * @brief Valida i dati inseriti, aggiunge un nuovo docente alla lista, la ordina e aggiorna il salvataggio su file.
+     * @param[in] Evento generato dal click sul pulsante Aggiungi.
+     * @pre I campi di inserimento devono essere non vuoti.
+     * @post Se l'email è valida e il docente non è già presente, viene aggiunto alla lista ordinata, salvato su file e i campi vengono svuotati.
+     */
     @FXML
     void aggiungi(ActionEvent event) {
         
@@ -116,6 +135,12 @@ public class GestioneDocentiController {
         storage.salva(list);
 }
 
+    /**
+     * @brief Filtra i docenti nella tabella in base a cognome, nome ed email inseriti nei campi di ricerca.
+     * @param[in] Evento generato dal click sul pulsante Applica Filtri.
+     * @pre La lista principale dei docenti deve essere inizializzata.
+     * @post La tabella visualizza solo i docenti che soddisfano tutti i criteri inseriti (oppure l'intera lista se i filtri sono vuoti).
+     */
     @FXML
     void applicaFiltri(ActionEvent event) {
         String cognome = cognomeFiltro.getText();
@@ -138,6 +163,14 @@ public class GestioneDocentiController {
     table.setItems(listFiltrata);
     }
 
+    
+    
+    /**
+     * @brief Modifica del docente selezionato caricandone i dati nei campi di input e rimuovendolo temporaneamente dalla lista.
+     * @param[in] Evento generato dal click sul pulsante Modifica.
+     * @pre Deve essere selezionato un docente nella tabella.
+     * @post I campi di input contengono i dati del docente selezionato, il docente viene rimosso dalla lista e l'archivio su file viene aggiornato.
+     */
     @FXML
     void modifica(ActionEvent event) {
         Docente s = table.getSelectionModel().getSelectedItem();
@@ -150,6 +183,11 @@ public class GestioneDocentiController {
         storage.salva(list);
     }
 
+    /**
+     * @brief Azzera tutti i campi di filtro e ripristina la visualizzazione completa di tutti i docenti presenti in lista.
+     * @param[in] event Evento generato dal click sul pulsante Reset (può essere null se invocato internamente).
+     * @post I campi filtro sono svuotati e la tabella mostra tutti gli elementi in lista.
+     */
     @FXML
     void resetFiltri(ActionEvent event) {
         table.setItems(list);
@@ -159,6 +197,12 @@ public class GestioneDocentiController {
         emailFiltro.clear();
     }
 
+    /**
+     * @brief Elimina definitivamente il docente selezionato nella tabella e aggiorna l'archivio.
+     * @param[in] Evento generato dal click sul pulsante Elimina.
+     * @pre Deve essere selezionato un docente nella tabella.
+     * @post Il docente selezionato è rimosso dalla lista, i filtri sono azzerati e la lista viene aggiornata sul file.
+     */
     @FXML
     void rimuovi(ActionEvent event) {
         Docente s = table.getSelectionModel().getSelectedItem();
@@ -167,6 +211,12 @@ public class GestioneDocentiController {
         //applicaFiltri(null);
         storage.salva(list);
     }
+    
+    /**
+     * @brief Inizializza il controller caricando i docenti salvati, ordinandoli e configurando le colonne e i binding dei pulsanti.
+     * @pre I componenti FXML devono essere stati trasferiti correttamente da SceneBuilder.
+     * @post La tabella è popolata con i docenti ordinati e i pulsanti sono vincolati allo stato dei campi e della selezione.
+     */
     @FXML
     public void initialize(){
         list.addAll(storage.carica());
