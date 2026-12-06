@@ -17,6 +17,7 @@ import javafx.scene.layout.Priority;
 
 import model.Docente;
 import model.Prenotazione;
+
 /**
  *
  * @author noemi
@@ -55,13 +56,13 @@ public class CalendarioDocentiController {
     void settimanaSuccessiva(ActionEvent event) {
 
     }
+
     /**
      * @brief Costruisce la griglia del calendario settimanale.
      *
      * Pulisce la griglia esistente, imposta colonne e righe, crea
      * le intestazioni dei giorni e genera le celle dalle 09:00 alle 17:00.
      */
-
     private void creaCalendario() {
 
         calendarioGrid.getChildren().clear();
@@ -141,12 +142,12 @@ public class CalendarioDocentiController {
             calendarioGrid.getRowConstraints().add(riga);
         }
     }
+
     /**
      * @brief Inizializza il controller del calendario docenti.
      *
      * Genera la griglia settimanale all'apertura della vista.
      */
-
     @FXML
     public void initialize() {
 
@@ -154,48 +155,3 @@ public class CalendarioDocentiController {
 
     }
 }
-
-import model.Docente;
-import model.Prenotazione;
-/**
- *
- * @author noemi
- */
-public class CalendarioDocentiController {
-    
-    @FXML 
-    private ComboBox<Docente> docenteCombo;
-    
-    @FXML
-    private Button settimanaPrecendeteBtn;
-    
-    @FXML
-    private Button settimanaSuccessivaBtn;
-    
-    @FXML
-    private Label settimanaLabel;
-    
-    @FXML
-    private Label statoLabel;
-    
-    @FXML
-    void selezionaDocente(ActionEvent event){
-        
-    }
-    
-    @FXML
-    void settimanaPrecendente(ActionEvent event){
-        
-    }
-    
-    @FXML
-    void settimanaSuccessiva(ActionEvent event){
-        
-    }
-    
-    @FXML
-    public void initialize(){
-        
-    }
-}
-
