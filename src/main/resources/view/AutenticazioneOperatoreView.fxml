@@ -49,7 +49,7 @@
                 <ImageView fitHeight="234.0" fitWidth="243.0" layoutX="26.0" layoutY="82.0" pickOnBounds="true" preserveRatio="true">
 
                     <image>
-                        <Image url="@/immagini/logo.png" />
+                        <Image url="@../immagini/logo.png" />
                     </image>
 
                 </ImageView>
