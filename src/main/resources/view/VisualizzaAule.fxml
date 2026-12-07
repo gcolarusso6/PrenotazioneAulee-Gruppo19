@@ -72,7 +72,7 @@
                               <Font name="Georgia Bold" size="19.0" />
                            </font>
                         </Button>
-                        <Label fx:id="errore" text="Label" />
+                        <Label fx:id="errore" prefHeight="18.0" prefWidth="289.0" />
                      </children>
                      <padding>
                         <Insets bottom="15.0" left="7.0" right="7.0" top="10.0" />
