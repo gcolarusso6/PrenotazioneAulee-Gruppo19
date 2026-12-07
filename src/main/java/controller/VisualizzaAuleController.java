@@ -7,6 +7,7 @@ package controller;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
+import javafx.animation.PauseTransition;
 import javafx.beans.property.SimpleStringProperty;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
@@ -15,10 +16,12 @@ import model.*;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Button;
+import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.util.Duration;
 
 /**
  * 
@@ -40,7 +43,8 @@ public class VisualizzaAuleController {
 
     @FXML
     private TextField capienzaFiltro;
-
+    @FXML
+    private Label errore;
     @FXML
     private TableColumn<Aula, String> codiceClm;
 
@@ -51,7 +55,7 @@ public class VisualizzaAuleController {
     private TextField edificioFiltro;
 
     @FXML
-    private Button last;
+    private Button prenota;
 
     @FXML
     private TableColumn<Aula, String> liveClm;
@@ -74,19 +78,74 @@ public class VisualizzaAuleController {
     private ObservableList<Aula> list = FXCollections.observableArrayList();
     private ObservableList<Prenotazione> listPrenotazioni = FXCollections.observableArrayList();
     private ObservableList<Aula> listFiltrata = FXCollections.observableArrayList();
+    private PauseTransition pausaErrore;
+        /**
+     * @brief Visualizza temporaneamente un messaggio di errore in rosso nell'apposita etichetta.
+     * @param[in] il testo del messaggio di errore da mostrare all'utente.
+     * @pre Il componente deve essere inizializzato e gestito in SceneBuilder.
+     * @post Il testo viene mostrato in rosso per 2 secondi e successivamente cancellato.
+     */
+    private void mostraErrore(String testo) {
+
+        if (pausaErrore != null) {             //cancello se un'altro timer è in esecuzione
+            pausaErrore.stop();
+        }
+
+        errore.setStyle("-fx-text-fill: red;");   //testo in Rosso
+        errore.setText(testo);        
+
+        pausaErrore = new PauseTransition(Duration.seconds(2));   
+        pausaErrore.setOnFinished(event -> errore.setText(""));     // dura 2 secondi e poi torna vuoto
+        pausaErrore.play();
+    }
+
 
     @FXML
     void applicaFiltri(ActionEvent event) {
+        String nome = nomeFiltro.getText();
+        String edificio=edificioFiltro.getText();
+        String capienza = capienzaFiltro.getText();
+        int capienzaMinima=0;
+    try{
+        capienzaMinima = capienza.isEmpty() ? 0 : Integer.parseInt(capienza);
+        if (capienzaMinima < 0) {
+            mostraErrore("La capienza deve essere maggiore o uguale a 0!");
+            return;
+        }
+    }
+    catch(NumberFormatException e){        // eccezione se nel campo di Capienza non metto un int
+        mostraErrore("Inserisci un valore valido per la capienza!");
+        return;
+    }
+    if (nome.isEmpty() && capienza.isEmpty() && edificio.isEmpty()) {
+        table.setItems(list);
+        return;
+    }
+    listFiltrata.clear();
 
+    for (Aula aula : list) {
+        boolean matchNome = nome.isEmpty() || aula.getNome().contains(nome);
+        boolean matchCapienza = capienza.isEmpty() || aula.getCapienza() >= capienzaMinima;
+        boolean matchEdificio = edificio.isEmpty() || aula.getEdificio().contains(edificio);
+
+        if (matchNome && matchCapienza && matchEdificio) {  // chi è idoneo al match lo metto nella nuova lista
+            listFiltrata.add(aula);
+        }
+    }
+    table.setItems(listFiltrata);
     }
 
     @FXML
     void azzeraFiltri(ActionEvent event) {
-
+        table.setItems(list);
+        listFiltrata.clear();
+        nomeFiltro.clear();
+        edificioFiltro.clear();
+        capienzaFiltro.clear();
     }
 
     @FXML
-    void lastMinute(ActionEvent event) {
+    void prenotaOra(ActionEvent event) {
 
     }
 
@@ -127,6 +186,6 @@ public class VisualizzaAuleController {
         return new SimpleStringProperty(att ? "Disponibile" : "Occupata");
         });
         
-        last.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());  // il bottone prenota ora attivo solo se viene selezionata un'aula
+        prenota.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());  // il bottone prenota ora attivo solo se viene selezionata un'aula
     }
 }

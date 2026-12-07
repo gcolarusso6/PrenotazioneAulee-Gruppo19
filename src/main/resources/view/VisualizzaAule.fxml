@@ -67,12 +67,12 @@
                               <Insets />
                            </VBox.margin>
                         </TableView>
-                        <Button fx:id="last" mnemonicParsing="false" onAction="#lastMinute" text="Prenota Ora">
+                        <Button fx:id="prenota" mnemonicParsing="false" onAction="#prenotaOra" text="Prenota Ora">
                            <font>
                               <Font name="Georgia Bold" size="19.0" />
                            </font>
                         </Button>
-                        <Label text="Label" />
+                        <Label fx:id="errore" text="Label" />
                      </children>
                      <padding>
                         <Insets bottom="15.0" left="7.0" right="7.0" top="10.0" />
