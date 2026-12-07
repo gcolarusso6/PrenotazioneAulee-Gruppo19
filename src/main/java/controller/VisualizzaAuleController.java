@@ -27,6 +27,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
@@ -40,7 +41,7 @@ public class VisualizzaAuleController {
     private ArchivioStorage<Aula> storage = new FileBinarioStorage<>("aule.dat");
     private ArchivioStorage<Prenotazione> storagePrenotazioni = new FileBinarioStorage<>("prenotazioni.dat");
     private static final String FXML_CREAZIONE = "/view/CreazionePrenotazioneView.fxml";
-    private LocalDate lunediCorrente = LocalDate.now().with(DayOfWeek.MONDAY);
+    private LocalDate lunediCorrente;
 
     
     @FXML
@@ -173,61 +174,57 @@ public class VisualizzaAuleController {
         mostraErrore("Errore caricamento vista");
     }
 }
+    @FXML
+    void rigaCliccata(MouseEvent event) {
+        aggiornaCalendario();
+    }
     
     private void aggiornaCalendario() {
-    Aula aulaScelta = table.getSelectionModel().getSelectedItem();
-    calendario.getChildren().clear(); // <-- sostituisci con l'fx:id del tuo GridPane
+        lunediCorrente = LocalDate.now().with(DayOfWeek.MONDAY);
+        Aula aulaScelta = table.getSelectionModel().getSelectedItem();
+        calendario.getChildren().clear();
 
-    if (aulaScelta == null) {
-        return;
-    }
+        if (aulaScelta == null) {
+            return;
+        }
 
-    String[] nomiGiorni = {"Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"};
+        String[] nomiGiorni = {"Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"};
 
-    for (int i = 0; i < 6; i++) {
-        LocalDate giorno = lunediCorrente.plusDays(i);
-
-        // Creo un riquadro verticale per il singolo giorno
-        VBox boxGiorno = new VBox(5);
-        boxGiorno.setStyle("-fx-border-color: #cccccc; -fx-background-color: white; -fx-padding: 8;");
+        for (int i = 0; i < 6; i++) {
+            LocalDate giorno = lunediCorrente.plusDays(i);
+            VBox boxGiorno = new VBox(5);
+            boxGiorno.setStyle("-fx-border-color: #cccccc; -fx-background-color: white; -fx-padding: 8;");
 
         // Intestazione del giorno (es. "Lunedì 07/12")
-        Label titolo = new Label(nomiGiorni[i] + " (" + giorno.getDayOfMonth() + "/" + giorno.getMonthValue() + ")");
-        titolo.setStyle("-fx-font-weight: bold; -fx-font-size: 13px;");
-        boxGiorno.getChildren().add(titolo);
+            Label titolo = new Label(nomiGiorni[i]+ " " + giorno.getDayOfMonth() + "/" + giorno.getMonthValue() + " ");
+            titolo.setStyle("-fx-font-weight: bold; -fx-font-size: 13px;");
+            boxGiorno.getChildren().add(titolo);
 
-        // Cerco tutte le prenotazioni dell'aula scelta in questo giorno
-        boolean haPrenotazioni = false;
-        for (Prenotazione p : listPrenotazioni) {
-            if (p.getAula().equals(aulaScelta) && p.getData().equals(giorno)) {
-                Label rigaPren = new Label(p.getOraInizio() + " - " + p.getOraFine() + " | " + p.getDenominazione());
-                rigaPren.setStyle("-fx-background-color: #ffeaa7; -fx-padding: 3; -fx-font-size: 11px;");
-                boxGiorno.getChildren().add(rigaPren);
-                haPrenotazioni = true;
+        // Cerco tutte le prenotazioni in questo giorno
+            for (Prenotazione p : listPrenotazioni) {
+                if (p.getAula().equals(aulaScelta) && p.getData().equals(giorno)) {
+                    Label pren = new Label(p.getOraInizio() + " - " + p.getOraFine() + " | " + p.getDenominazione());
+                    pren.setStyle("-fx-background-color: #ffeaa7; -fx-padding: 3; -fx-font-size: 11px;");
+                    boxGiorno.getChildren().add(pren);
+                }
             }
+        // Calcolo colonna e riga per la griglia GridPane 2x3
+            int col = i % 2;
+            int row = i / 2;
+            calendario.add(boxGiorno, col, row);
         }
-
-        if (!haPrenotazioni) {
-            Label libera = new Label("Nessuna prenotazione");
-            libera.setStyle("-fx-text-fill: gray; -fx-font-style: italic; -fx-font-size: 11px;");
-            boxGiorno.getChildren().add(libera);
-        }
-
-        // Calcolo colonna (0, 1, 2) e riga (0 sopra, 1 sotto) per la griglia 2x3
-        int col = i % 3;
-        int row = i / 3;
-        calendario.add(boxGiorno, col, row);
     }
-}
 
     @FXML
     void settPrec(ActionEvent event) {
-
+    lunediCorrente = lunediCorrente.minusWeeks(1);
+    aggiornaCalendario();
     }
 
     @FXML
     void settSucc(ActionEvent event) {
-
+        lunediCorrente = lunediCorrente.plusWeeks(1);
+        aggiornaCalendario();
     }
     
     private boolean isOccupataAdesso(Aula a) {
