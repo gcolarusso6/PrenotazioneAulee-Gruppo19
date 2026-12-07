@@ -182,8 +182,8 @@ public class VisualizzaAuleController {
         edificioClm.setCellValueFactory(new PropertyValueFactory("edificio"));
         capienzaClm.setCellValueFactory(new PropertyValueFactory("capienza"));
         liveClm.setCellValueFactory(r -> {
-        boolean att = isOccupataAdesso(r.getValue());  // verifico se la singola aula è occupata adesso
-        return new SimpleStringProperty(att ? "Disponibile" : "Occupata");
+        boolean occupata = isOccupataAdesso(r.getValue());  // verifico se la singola aula è occupata adesso
+        return new SimpleStringProperty(occupata ? "Occupata" : "Disponibile");
         });
         
         prenota.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());  // il bottone prenota ora attivo solo se viene selezionata un'aula
