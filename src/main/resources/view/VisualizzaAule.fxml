@@ -103,7 +103,7 @@
                         </HBox>
                         <ScrollPane prefHeight="494.0" prefWidth="471.0" VBox.vgrow="ALWAYS">
                            <content>
-                              <GridPane prefHeight="490.0" prefWidth="501.0">
+                              <GridPane fx:id="calendario" prefHeight="490.0" prefWidth="501.0">
                                 <columnConstraints>
                                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
                                   <ColumnConstraints hgrow="SOMETIMES" minWidth="10.0" prefWidth="100.0" />
