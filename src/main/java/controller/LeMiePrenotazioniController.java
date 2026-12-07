@@ -184,7 +184,7 @@ public class LeMiePrenotazioniController {
      * @see aggiornaFiltri()
      */
     @FXML
-    void filtraAttivita(ActionEvent event) {
+    void filtraAttività(ActionEvent event) {
     aggiornaFiltri();
     }
     /**
