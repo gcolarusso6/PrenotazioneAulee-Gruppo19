@@ -152,10 +152,12 @@ public class VisualizzaAuleController {
 
     @FXML
     void prenotaOra(ActionEvent event) {
+        Aula aulaScelta = table.getSelectionModel().getSelectedItem();
     try {
-        Parent root = FXMLLoader.load(getClass().getResource(FXML_CREAZIONE));
+        FXMLLoader loader = new FXMLLoader(getClass().getResource(FXML_CREAZIONE));
+        Parent root = loader.load();    // instanzio la VIEW
         CreazionePrenotazioneViewController controller = loader.getController();
-        controller.setAulaSelezionata(aulaScelta);
+        controller.setAulaScelta(aulaScelta);   // chiamo metodo al controller per selezionare l'Aula desiderata
 
         Scene scene = ((Node) event.getSource()).getScene();
         scene.setRoot(root);
