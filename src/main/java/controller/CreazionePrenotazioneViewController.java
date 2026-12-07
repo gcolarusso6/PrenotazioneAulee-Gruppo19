@@ -480,4 +480,12 @@ public class CreazionePrenotazioneViewController implements Initializable {
        }
        return true;
        }
-   }
+   
+   
+   // @brief inserisce l'aula che viene selezionata nella schermata VisualizzaAule
+   // @see VisualizzaAuleController
+    private void setAulaScelta(Aula a){
+        cbAula.setValue(a);
+    }
+    
+}

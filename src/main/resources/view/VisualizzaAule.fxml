@@ -20,7 +20,7 @@
 
 <BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.VisualizzaAuleController">
    <top>
-      <HBox alignment="CENTER" prefHeight="51.0" prefWidth="600.0" spacing="7.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="51.0" prefWidth="600.0" spacing="5.0" BorderPane.alignment="CENTER">
          <children>
             <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="42.0" prefWidth="326.0" text="Visualizzazione Aule">
                <font>
@@ -32,11 +32,11 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField fx:id="nomeFiltro" layoutX="540.0" layoutY="23.0" prefHeight="26.0" prefWidth="61.0" promptText="Nome..." />
+            <TextField fx:id="nomeFiltro" layoutX="540.0" layoutY="23.0" prefHeight="26.0" prefWidth="68.0" promptText="Nome..." />
             <TextField fx:id="edificioFiltro" layoutX="613.0" layoutY="23.0" prefHeight="26.0" prefWidth="81.0" promptText="Edificio..." />
-            <TextField fx:id="capienzaFiltro" prefHeight="26.0" prefWidth="117.0" promptText="Capienza Minima..." />
-            <Button fx:id="applica" mnemonicParsing="false" onAction="#applicaFiltri" text="Applica Filtri" />
-            <Button fx:id="azzera" mnemonicParsing="false" onAction="#azzeraFiltri" text="Azzera Filtri" />
+            <TextField fx:id="capienzaFiltro" prefHeight="26.0" prefWidth="143.0" promptText="Capienza Minima..." />
+            <Button fx:id="applica" mnemonicParsing="false" onAction="#applicaFiltri" text="Applica" />
+            <Button fx:id="azzera" mnemonicParsing="false" onAction="#azzeraFiltri" text="Azzera" />
          </children>
       </HBox>
    </top>
@@ -45,7 +45,7 @@
         <items>
           <AnchorPane minHeight="0.0" minWidth="0.0" prefHeight="547.0" prefWidth="440.0">
                <children>
-                  <VBox alignment="CENTER" layoutY="-2.0" prefHeight="554.0" prefWidth="390.0" spacing="15.0">
+                  <VBox alignment="CENTER" layoutY="-2.0" prefHeight="554.0" prefWidth="390.0" spacing="15.0" AnchorPane.bottomAnchor="0.0" AnchorPane.leftAnchor="0.0" AnchorPane.rightAnchor="0.0" AnchorPane.topAnchor="0.0">
                      <children>
                         <Label text="Lista Aule">
                            <font>
@@ -82,14 +82,14 @@
             </AnchorPane>
             <StackPane prefHeight="548.0" prefWidth="527.0">
                <children>
-                  <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" StackPane.alignment="CENTER">
+                  <VBox alignment="CENTER" prefWidth="100.0" StackPane.alignment="CENTER">
                      <children>
-                        <Label prefHeight="37.0" prefWidth="354.0" text="seleziona un'aula per visualizzare il calendario" VBox.vgrow="ALWAYS">
+                        <Label prefHeight="37.0" prefWidth="354.0" text="seleziona un'aula per visualizzare il calendario" VBox.vgrow="NEVER">
                            <font>
                               <Font name="Georgia Bold Italic" size="14.0" />
                            </font>
                         </Label>
-                        <HBox alignment="CENTER" prefHeight="32.0" prefWidth="502.0" spacing="70.0">
+                        <HBox alignment="CENTER" prefHeight="32.0" prefWidth="502.0" spacing="70.0" VBox.vgrow="NEVER">
                            <children>
                               <Button fx:id="settPrec" mnemonicParsing="false" onAction="#settPrec" text="&lt;-- Settimana Precedente" textAlignment="CENTER" />
                               <Button fx:id="settSucc" mnemonicParsing="false" onAction="#settSucc" text="Settimana Successiva --&gt;" textAlignment="CENTER" />
@@ -101,7 +101,7 @@
                               <Insets bottom="5.0" left="15.0" right="15.0" top="5.0" />
                            </padding>
                         </HBox>
-                        <ScrollPane prefHeight="494.0" prefWidth="471.0">
+                        <ScrollPane prefHeight="494.0" prefWidth="471.0" VBox.vgrow="ALWAYS">
                            <content>
                               <GridPane prefHeight="490.0" prefWidth="501.0">
                                 <columnConstraints>

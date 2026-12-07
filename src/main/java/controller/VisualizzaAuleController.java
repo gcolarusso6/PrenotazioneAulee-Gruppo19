@@ -5,6 +5,7 @@
  */
 package controller;
 
+import java.io.IOException;
 import java.time.LocalDate;
 import java.time.LocalTime;
 import javafx.animation.PauseTransition;
@@ -15,6 +16,10 @@ import model.*;
 
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
@@ -31,7 +36,8 @@ import javafx.util.Duration;
 public class VisualizzaAuleController {
     private ArchivioStorage<Aula> storage = new FileBinarioStorage<>("aule.dat");
     private ArchivioStorage<Prenotazione> storagePrenotazioni = new FileBinarioStorage<>("prenotazioni.dat");
-
+    private static final String FXML_CREAZIONE = "/view/CreazionePrenotazioneView.fxml";
+    
     @FXML
     private Button applica;
 
@@ -146,9 +152,18 @@ public class VisualizzaAuleController {
 
     @FXML
     void prenotaOra(ActionEvent event) {
+    try {
+        Parent root = FXMLLoader.load(getClass().getResource(FXML_CREAZIONE));
+        CreazionePrenotazioneViewController controller = loader.getController();
+        controller.setAulaSelezionata(aulaScelta);
 
+        Scene scene = ((Node) event.getSource()).getScene();
+        scene.setRoot(root);
+        scene.getWindow().sizeToScene();
+    } catch (IOException | NullPointerException e) {
+        mostraErrore("Errore caricamento vista");
     }
-
+}
     @FXML
     void settPrec(ActionEvent event) {
 
