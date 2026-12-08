@@ -12,19 +12,14 @@ import java.time.format.DateTimeFormatter;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.layout.ColumnConstraints;
 import javafx.scene.layout.GridPane;
-import javafx.scene.layout.Priority;
 import javafx.scene.layout.VBox;
 import model.ArchivioStorage;
-import model.Aula;
 import model.Docente;
 import model.FileBinarioStorage;
 import model.Prenotazione;
@@ -58,7 +53,7 @@ public class CalendarioDocentiController implements Initializable {
     private static final String[] GIORNI = {"Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"};
     
     /**
-     * Initializes the controller class.
+     * @brief Inizializza il controller caricando docenti e prenotazioni dai file binari.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -69,6 +64,9 @@ public class CalendarioDocentiController implements Initializable {
         aggiornaCalendario();
     }    
     
+    /**
+     * @brief Aggiorna l'intestazione settimanale e ricostruisce la griglia 3x2 con le prenotazioni del docente scelto.
+     */
     private void aggiornaCalendario() {
         //cambio testo alla label
         settimanaLabel.setText(lunediCorrente.format(DATA_FMT) + " - " + lunediCorrente.plusDays(5).format(DATA_FMT));
@@ -80,6 +78,7 @@ public class CalendarioDocentiController implements Initializable {
             return;
         }
 
+        //ciclo for per scorrere i giorni
         for (int i = 0; i < 6; i++) {
             LocalDate giorno = lunediCorrente.plusDays(i);
             VBox boxGiorno = new VBox(5);
@@ -88,7 +87,8 @@ public class CalendarioDocentiController implements Initializable {
             Label titolo = new Label(GIORNI[i] + " " + giorno.format(DATA_FMT));
             titolo.setStyle("-fx-font-weight: bold; -fx-font-size: 13px;");
             boxGiorno.getChildren().add(titolo);
-
+            
+            //scorro le prenotazioni per vedere se combacia docente e giornata
             for (Prenotazione p : prenotazioni) {
                 if (docenteScelto.equals(p.getDocente()) && giorno.equals(p.getData())) {
                     Label pren = new Label(p.getOraInizio() + "-" + p.getOraFine() + " | " + p.getDenominazione());
@@ -98,6 +98,7 @@ public class CalendarioDocentiController implements Initializable {
                 }
             }
 
+            //esempio: (lunedì, colonna, riga)
             calendarioGrid.add(boxGiorno, i % 3, i / 3);
         }
     }
