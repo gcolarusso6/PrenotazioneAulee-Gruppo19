@@ -5,9 +5,14 @@
  */
 package controller;
 
+import java.io.IOException;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
+import javafx.fxml.FXMLLoader;
+import javafx.scene.Node;
+import javafx.scene.Parent;
+import javafx.scene.Scene;
 import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
@@ -32,6 +37,7 @@ public class AutenticazioneController {
     @FXML
     private Label errore;
     private PauseTransition pausaErrore;
+    private static final String FXML_CREAZIONE = "/view/CreazionePrenotazioneView.fxml";
     
     /**
      * @brief Verifica le credenziali inserite dall'operatore.
@@ -52,7 +58,17 @@ public class AutenticazioneController {
         }
         
         if (user.equals("segreteria") && pass.equals("12345")) {
-            errore.setText("Autenticazione effettuata con successo!");
+            try {
+        // carico la pagina a cui voglio passare
+        Parent root = FXMLLoader.load(getClass().getResource(FXML_CREAZIONE));
+
+        //cast necessario per .getScene
+        Scene scene = ((Node) event.getSource()).getScene();
+        scene.setRoot(root);
+        scene.getWindow().sizeToScene();
+    } catch (IOException | NullPointerException e) {
+        mostraErrore("Errore caricamento vista, Impossibile aprire la schermata di HomePage:\n" + e.getMessage());
+    }
             
         } else {
             mostraErrore("Username o password errati.");

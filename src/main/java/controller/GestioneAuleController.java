@@ -288,7 +288,7 @@ private void mostraErrore(String testo) {
         capienzaClm.setCellValueFactory(new PropertyValueFactory("capienza"));
         //statoClm.setCellValueFactory(new PropertyValueFactory("attiva"));
         statoClm.setCellValueFactory(r -> {
-        boolean att = r.getValue().isAttiva();
+        boolean att = r.getValue().isAttiva();    // controllo se la singola Aula è attiva o meno
         return new SimpleStringProperty(att ? "Attiva" : "Disattiva");
         });
 

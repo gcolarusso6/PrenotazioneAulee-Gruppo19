@@ -184,7 +184,7 @@ public class LeMiePrenotazioniController {
      * @see aggiornaFiltri()
      */
     @FXML
-    void filtraAttivita(ActionEvent event) {
+    void filtraAttività(ActionEvent event) {
     aggiornaFiltri();
     }
     /**
@@ -274,6 +274,7 @@ public class LeMiePrenotazioniController {
         if (!(verifica(nuova)))
             return;
         prenotazioni.add(nuova);
+        FXCollections.sort(prenotazioni);
         recuperoIdSerie = null;
         recuperoFineRicorrenza = null;
         data.setValue(null);
@@ -422,7 +423,7 @@ public class LeMiePrenotazioniController {
         oraInizioBox.getItems().add(LocalTime.of(ora, 00));
         oraFineBox.getItems().add(LocalTime.of(ora, 00));
         }
-
+        FXCollections.sort(prenotazioni);
         table.setItems(prenotazioni);
         codiceClm.setCellValueFactory(new PropertyValueFactory("id"));
         dataClm.setCellValueFactory(new PropertyValueFactory("data"));
