@@ -1,0 +1,140 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
+<?import javafx.scene.layout.VBox?>
+
+<BorderPane prefHeight="700.0"
+            prefWidth="1100.0"
+            style="-fx-background-color: #F5F6FA;"
+            xmlns="http://javafx.com/javafx/11"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="controller.HomeController">
+
+    
+    <left>
+        <VBox alignment="TOP_CENTER"
+              prefHeight="700.0"
+              prefWidth="186.0"
+              spacing="12.0"
+              style="-fx-background-color: #E0E0E0;">
+
+            <padding>
+                <Insets bottom="20" left="15" right="15" top="25"/>
+            </padding>
+
+            
+            <Label text="BookBox"
+                   style="-fx-font-size: 27px;
+                          -fx-font-weight: bold;
+                          -fx-text-fill: #333333;"/>
+
+            <Label text="Gestione aule universitarie"
+                   style="-fx-font-size: 11px;
+                          -fx-text-fill: #666666;"/>
+
+            <Region prefHeight="15"/>
+
+            
+            <Button fx:id="homeBtn"
+                    mnemonicParsing="false"
+                    onAction="#mostraHome"
+                    prefHeight="25.0"
+                    prefWidth="165.0"
+                    text="Home"/>
+
+            <Button fx:id="creazionePrenotazioneBtn"
+                    mnemonicParsing="false"
+                    onAction="#mostraCreazionePrenotazione"
+                    prefHeight="25.0"
+                    prefWidth="165.0"
+                    text="Creazione Prenotazione"/>
+
+            <Button fx:id="visualizzazioneAuleBtn"
+                    mnemonicParsing="false"
+                    onAction="#mostraVisualizzazioneAule"
+                    prefHeight="25.0"
+                    prefWidth="165.0"
+                    text="Visualizzazione Aule"/>
+
+            <Button fx:id="calendarioDocenteBtn"
+                    mnemonicParsing="false"
+                    onAction="#mostraCalendarioDocenti"
+                    prefHeight="25.0"
+                    prefWidth="165.0"
+                    text="Calendario Docente"/>
+
+            <Button fx:id="miePrenotazioniBtn"
+                    mnemonicParsing="false"
+                    onAction="#mostraMiePrenotazioni"
+                    prefHeight="25.0"
+                    prefWidth="165.0"
+                    text="Le mie Prenotazioni"/>
+
+            
+            <Label text="DIREZIONE E MANAGEMENT"
+                   style="-fx-text-fill: #555555;
+                          -fx-font-size: 10px;
+                          -fx-font-weight: bold;"/>
+
+            <Button fx:id="gestioneAuleBtn"
+                    mnemonicParsing="false"
+                    onAction="#mostraGestioneAule"
+                    prefHeight="25.0"
+                    prefWidth="165.0"
+                    text="Gestione Aule"/>
+
+            <Button fx:id="gestioneDocentiBtn"
+                    mnemonicParsing="false"
+                    onAction="#mostraGestioneDocenti"
+                    prefHeight="25.0"
+                    prefWidth="165.0"
+                    text="Gestione Docenti"/>
+
+            
+            <Label text="PRENOTAZIONI IN SOSPESO"
+                   style="-fx-text-fill: #555555;
+                          -fx-font-size: 10px;
+                          -fx-font-weight: bold;"/>
+
+            <Button fx:id="daRiallocareBtn"
+                    mnemonicParsing="false"
+                    onAction="#mostraPrenotazioniDaRiallocare"
+                    prefHeight="25.0"
+                    prefWidth="165.0"
+                    text="Da Riallocare"/>
+
+            <Button fx:id="moduloEsternoBtn"
+                    mnemonicParsing="false"
+                    onAction="#apriModuloEsterno"
+                    prefHeight="25.0"
+                    prefWidth="165.0"
+                    text="Modulo Esterno"/>
+
+            <Region VBox.vgrow="ALWAYS"/>
+
+            
+            <Button maxWidth="Infinity"
+                    mnemonicParsing="false"
+                    onAction="#esci"
+                    style="-fx-background-color: #E0E0E0;
+                           -fx-text-fill: #8B3333;
+                           -fx-cursor: hand;"
+                    text="Esci"/>
+
+        </VBox>
+    </left>
+
+    
+    <center>
+        <StackPane fx:id="contentArea"
+                   prefHeight="635.0"
+                   prefWidth="910.0"
+                   style="-fx-background-color: #F5F6FA;"/>
+    </center>
+
+</BorderPane>
