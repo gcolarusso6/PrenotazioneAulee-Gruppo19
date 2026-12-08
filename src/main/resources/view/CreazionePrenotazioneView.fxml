@@ -29,9 +29,10 @@
             <DatePicker fx:id="dpFiltraData" prefWidth="145.0" promptText="Data (gg/mm/aaaa)" />
             <TextField fx:id="txtFiltraOraInizio" prefWidth="85.0" promptText="Inizio (09:00)" />
             <TextField fx:id="txtFiltraOraFine" prefWidth="85.0" promptText="Fine (11:00)" />
-            <TextField fx:id="txtFiltraCapienzaMinima" prefWidth="115.0" promptText="Capienza min." />
+            <TextField fx:id="txtFiltraCapienzaMinima" prefHeight="26.0" prefWidth="100.0" promptText="Capienza min." />
             <Button fx:id="btnApplicaFiltri" mnemonicParsing="false" onAction="#handleApplicaFiltri" text="Applica filtri" />
             <Button fx:id="btnAzzeraFiltri" mnemonicParsing="false" onAction="#handleAzzeraFiltri" text="Azzera Filtri" />
+            <ComboBox fx:id="cbAula" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Seleziona Aula" />
          </children>
       </HBox>
    </top>
@@ -57,7 +58,6 @@
                </padding>
             </HBox>
             <TextField fx:id="txtCapienzaMinima" promptText="Capienza Min." />
-            <ComboBox fx:id="cbAula" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Seleziona Aula" />
             <ComboBox fx:id="cbDocente" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Seleziona docente" />
             <ComboBox fx:id="cbAttivita" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Tipo di Attivita'" />
             <Label text="Denominazione attività:" />

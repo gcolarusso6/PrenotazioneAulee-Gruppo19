@@ -5,153 +5,144 @@
  */
 package controller;
 
+import java.net.URL;
+import java.time.DayOfWeek;
+import java.time.LocalDate;
+import java.time.format.DateTimeFormatter;
+import java.util.ArrayList;
+import java.util.List;
+import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
-import javafx.scene.control.Button;
+import javafx.fxml.Initializable;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
-import javafx.scene.layout.GridPane;
 import javafx.scene.layout.ColumnConstraints;
-import javafx.scene.layout.RowConstraints;
+import javafx.scene.layout.GridPane;
 import javafx.scene.layout.Priority;
-
+import javafx.scene.layout.VBox;
+import model.ArchivioStorage;
+import model.Aula;
 import model.Docente;
+import model.FileBinarioStorage;
 import model.Prenotazione;
 
 /**
+ * FXML Controller class
  *
- * @author noemi
+ * @author giuse
  */
-public class CalendarioDocentiController {
+public class CalendarioDocentiController implements Initializable {
 
     @FXML
-    private ComboBox<Docente> docenteCombo;
-
+    private Label lblAlert;
     @FXML
-    private Button settimanaPrecedenteBtn;
-
-    @FXML
-    private Button settimanaSuccessivaBtn;
-
+    private ComboBox<Docente> cbSelezionaDocente;
     @FXML
     private Label settimanaLabel;
-
-    @FXML
-    private Label statoLabel;
-
     @FXML
     private GridPane calendarioGrid;
+    
+    //carico dall'archivio
+    private final ArchivioStorage<Docente> storageDocenti = new FileBinarioStorage<>("docenti.dat");
+    private final ArchivioStorage<Prenotazione> storagePrenotazioni = new FileBinarioStorage<>("prenotazioni.dat");
 
-    @FXML
-    void selezionaDocente(ActionEvent event) {
+    private final List<Prenotazione> prenotazioni = new ArrayList<>();
+    
+    private LocalDate lunediCorrente = LocalDate.now().with(DayOfWeek.MONDAY);
 
-    }
-
-    @FXML
-    void settimanaPrecedente(ActionEvent event) {
-
-    }
-
-    @FXML
-    void settimanaSuccessiva(ActionEvent event) {
-
-    }
-
+    //formatto le ore e imposto una costante per i giorni della settiamana
+    private static final DateTimeFormatter DATA_FMT = DateTimeFormatter.ofPattern("dd/MM");
+    private static final String[] GIORNI = {"Lunedì", "Martedì", "Mercoledì", "Giovedì", "Venerdì", "Sabato"};
+    
     /**
-     * @brief Costruisce la griglia del calendario settimanale.
-     *
-     * Pulisce la griglia esistente, imposta colonne e righe, crea
-     * le intestazioni dei giorni e genera le celle dalle 09:00 alle 17:00.
+     * Initializes the controller class.
      */
-    private void creaCalendario() {
-
+    @Override
+    public void initialize(URL url, ResourceBundle rb) {
+        //imposto il comboBox direttamente da storageDocenti (senza passare per una lista)
+        cbSelezionaDocente.getItems().setAll(storageDocenti.carica());
+        //metto tutte le prenotazioni presenti nello storage nella lista
+        prenotazioni.addAll(storagePrenotazioni.carica());
+        aggiornaCalendario();
+    }    
+    
+    private void aggiornaCalendario() {
+        //cambio testo alla label
+        settimanaLabel.setText(lunediCorrente.format(DATA_FMT) + " - " + lunediCorrente.plusDays(5).format(DATA_FMT));
         calendarioGrid.getChildren().clear();
-        calendarioGrid.getColumnConstraints().clear();
-        calendarioGrid.getRowConstraints().clear();
 
-        String[] giorni = {
-            "Orario",
-            "Lunedì",
-            "Martedì",
-            "Mercoledì",
-            "Giovedì",
-            "Venerdì"
-        };
+        //docente dal cb
+        Docente docenteScelto = cbSelezionaDocente.getValue();
+        if (docenteScelto == null) {
+            return;
+        }
 
         for (int i = 0; i < 6; i++) {
+            LocalDate giorno = lunediCorrente.plusDays(i);
+            VBox boxGiorno = new VBox(5);
+            boxGiorno.setStyle("-fx-border-color: #cccccc; -fx-background-color: white; -fx-padding: 8;");
 
-            ColumnConstraints colonna = new ColumnConstraints();
+            Label titolo = new Label(GIORNI[i] + " " + giorno.format(DATA_FMT));
+            titolo.setStyle("-fx-font-weight: bold; -fx-font-size: 13px;");
+            boxGiorno.getChildren().add(titolo);
 
-            colonna.setPercentWidth(100.0 / 6);
-            colonna.setHgrow(Priority.ALWAYS);
-
-            calendarioGrid.getColumnConstraints().add(colonna);
-        }
-
-        for (int i = 0; i < giorni.length; i++) {
-
-            Label intestazione = new Label(giorni[i]);
-
-            intestazione.setMaxWidth(Double.MAX_VALUE);
-
-            intestazione.setStyle(
-                "-fx-font-weight: bold;" +
-                "-fx-padding: 10;" +
-                "-fx-alignment: center;" +
-                "-fx-background-color: lightgray;"
-            );
-
-            calendarioGrid.add(intestazione, i, 0);
-        }
-
-        for (int ora = 9; ora <= 17; ora++) {
-
-            int riga = ora - 8;
-
-            Label orario = new Label(
-                String.format("%02d:00", ora)
-            );
-
-            calendarioGrid.add(orario, 0, riga);
-
-            for (int colonna = 1; colonna <= 5; colonna++) {
-
-                Label cella = new Label("");
-
-                cella.setMaxSize(
-                    Double.MAX_VALUE,
-                    Double.MAX_VALUE
-                );
-
-                cella.setStyle(
-                    "-fx-border-color: lightgray;" +
-                    "-fx-padding: 15;"
-                );
-
-                calendarioGrid.add(cella, colonna, riga);
+            for (Prenotazione p : prenotazioni) {
+                if (docenteScelto.equals(p.getDocente()) && giorno.equals(p.getData())) {
+                    Label pren = new Label(p.getOraInizio() + "-" + p.getOraFine() + " | " + p.getDenominazione());
+                    pren.setStyle("-fx-background-color: #ffeaa7; -fx-padding: 3; -fx-font-size: 11px;");
+                    pren.setWrapText(true);
+                    boxGiorno.getChildren().add(pren);
+                }
             }
-        }
 
-        for (int i = 0; i < 10; i++) {
-
-            RowConstraints riga = new RowConstraints();
-
-            riga.setPercentHeight(10);
-            riga.setVgrow(Priority.ALWAYS);
-
-            calendarioGrid.getRowConstraints().add(riga);
+            calendarioGrid.add(boxGiorno, i % 3, i / 3);
         }
     }
 
     /**
-     * @brief Inizializza il controller del calendario docenti.
-     *
-     * Genera la griglia settimanale all'apertura della vista.
+     * @brief Gestisce la selezione del docente dalla ComboBox e aggiorna il calendario.
+     * @param event Evento generato dalla selezione nella ComboBox.
      */
     @FXML
-    public void initialize() {
-
-        creaCalendario();
-
+    private void selezionaDocente(ActionEvent event) {
+        if (cbSelezionaDocente.getValue() == null) {
+            mostraErrore("Seleziona un docente dal menu a tendina.");
+        } else {
+            lblAlert.setText("");
+        }
+        aggiornaCalendario();
     }
+
+    /**
+     * @brief Sposta la vista alla settimana precedente e aggiorna la griglia.
+     * @param event Evento generato dal click sul pulsante precedente.
+     */
+    @FXML
+    private void handleSettimanaPrecedente(ActionEvent event) {
+        lunediCorrente = lunediCorrente.minusWeeks(1);
+        aggiornaCalendario();
+    }
+
+    /**
+     * @brief Sposta la vista alla settimana successiva e aggiorna la griglia.
+     * @param event Evento generato dal click sul pulsante successivo.
+     */
+    @FXML
+    private void handleSettimanaSuccessiva(ActionEvent event) {
+        lunediCorrente = lunediCorrente.plusWeeks(1);
+        aggiornaCalendario();
+    }
+
+    /**
+     * @brief Mostra un messaggio di errore in rosso nella label di notifica.
+     * @param msg Testo del messaggio di errore da visualizzare.
+     */
+    private void mostraErrore(String msg) {
+        lblAlert.setStyle("-fx-text-fill: #c62828;");
+        lblAlert.setText(msg);
+    }
+    
 }
