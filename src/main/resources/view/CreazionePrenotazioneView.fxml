@@ -30,8 +30,8 @@
             <TextField fx:id="txtFiltraOraInizio" prefWidth="85.0" promptText="Inizio (09:00)" />
             <TextField fx:id="txtFiltraOraFine" prefWidth="85.0" promptText="Fine (11:00)" />
             <TextField fx:id="txtFiltraCapienzaMinima" prefHeight="26.0" prefWidth="100.0" promptText="Capienza min." />
-            <Button fx:id="btnApplicaFiltri" mnemonicParsing="false" onAction="#handleApplicaFiltri" text="Applica filtri" />
-            <Button fx:id="btnAzzeraFiltri" mnemonicParsing="false" onAction="#handleAzzeraFiltri" text="Azzera Filtri" />
+            <Button mnemonicParsing="false" onAction="#handleApplicaFiltri" text="Applica filtri" />
+            <Button mnemonicParsing="false" onAction="#handleAzzeraFiltri" text="Azzera Filtri" />
             <ComboBox fx:id="cbAula" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Seleziona Aula" />
          </children>
       </HBox>
@@ -50,8 +50,8 @@
             <DatePicker fx:id="dpData" prefHeight="26.0" prefWidth="304.0" promptText="Data (gg/mm/aaaa)" VBox.vgrow="ALWAYS" />
             <HBox alignment="CENTER" prefHeight="33.0" prefWidth="204.0" spacing="7.0">
                <children>
-                  <TextField fx:id="txtOraInizio" promptText="Inizio (09:00)" />
-                  <TextField fx:id="txtOraFine" promptText="Fine (11:00)" />
+                  <TextField promptText="Ora Inizio..." />
+                  <TextField promptText="Ora Fine..." />
                </children>
                <padding>
                   <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
@@ -65,8 +65,8 @@
             <CheckBox fx:id="chbRicorrenza" mnemonicParsing="false" text="Ricorrenza settimanale" />
             <Label text="Data fine ricorrenza:" />
             <DatePicker fx:id="dpFineRicorrenza" disable="true" maxWidth="1.7976931348623157E308" promptText="Data fine serie" />
-            <Button fx:id="btnConferma" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleConfermaPrenotazione" text="Conferma Prenotazione" />
-            <Label fx:id="lblAlert" alignment="CENTER" prefHeight="87.0" prefWidth="273.0" VBox.vgrow="ALWAYS" />
+            <Button maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#handleConfermaPrenotazione" text="Conferma Prenotazione" />
+            <Label fx:id="lblAlert" alignment="CENTER" prefHeight="87.0" prefWidth="273.0" wrapText="true" VBox.vgrow="ALWAYS" />
          </children>
       </VBox>
    </left>

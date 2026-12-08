@@ -14,12 +14,9 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
-import javafx.collections.FXCollections;
-import javafx.collections.ObservableList;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Button;
 import javafx.scene.control.CheckBox;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
@@ -28,7 +25,13 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
-import model.*;
+import model.ArchivioStorage;
+import model.Aula;
+import model.Docente;
+import model.FileBinarioStorage;
+import model.Prenotazione;
+import model.PrenotazioneRicorrente;
+import model.TipoAttivitaEnum;
 
 /**
  * FXML Controller class
@@ -45,10 +48,6 @@ public class CreazionePrenotazioneViewController implements Initializable {
     private TextField txtFiltraOraFine;
     @FXML
     private TextField txtFiltraCapienzaMinima;
-    @FXML
-    private Button btnApplicaFiltri;
-    @FXML
-    private Button btnAzzeraFiltri;
     @FXML
     private DatePicker dpData;
     @FXML
@@ -69,8 +68,6 @@ public class CreazionePrenotazioneViewController implements Initializable {
     private CheckBox chbRicorrenza;
     @FXML
     private DatePicker dpFineRicorrenza;
-    @FXML
-    private Button btnConferma;
     @FXML
     private Label lblAlert;
 
@@ -100,20 +97,15 @@ public class CreazionePrenotazioneViewController implements Initializable {
 
     private List<Aula> elencoAule = new ArrayList<>();
     private List<Prenotazione> prenotazioni = new ArrayList<>();
-    private final ObservableList<Aula> auleFiltrate = FXCollections.observableArrayList();
-    private final ObservableList<Prenotazione> prenotazioniTabella = FXCollections.observableArrayList();
     
 /// formatto in modo che accetti sia "9:00" che "09:00"
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("H:mm");
 
     /**
-     * @brief Inizializza la classe controller e i componenti dell'interfaccia grafica.
-     *
-     * Configura le colonne della TableView, collega la lista osservabile delle aule
-     * filtrate a tabella e ComboBox, inserisce i tipi di attività, imposta il binding
-     * e il listener per la ricorrenza settimanale e carica da file binario aule,
-     * prenotazioni e docenti.
-     */
+    * @brief Configura le colonne della TableView, imposta i tipi di attività, gestisce il
+    * binding e il listener per la ricorrenza settimanale, carica da file binario
+    * aule, prenotazioni e docenti e popola la tabella delle prenotazioni e le ComboBox.
+    */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
         /// popolamento della tabella
@@ -126,10 +118,7 @@ public class CreazionePrenotazioneViewController implements Initializable {
         colTipoAttivita.setCellValueFactory(new PropertyValueFactory<>("tipoAttivita"));
         colDenominazioneAttivita.setCellValueFactory(new PropertyValueFactory<>("denominazione"));
         
-        tvAule.setItems(prenotazioniTabella);
-        cbAula.setItems(auleFiltrate);
-
-        cbAttivita.setItems(FXCollections.observableArrayList(TipoAttivitaEnum.values()));
+        cbAttivita.getItems().setAll(TipoAttivitaEnum.values());
 
         /// se non checko "ricorrente", non si può impostare la data di fine ricorrenza
         dpFineRicorrenza.disableProperty().bind(chbRicorrenza.selectedProperty().not());
@@ -141,16 +130,12 @@ public class CreazionePrenotazioneViewController implements Initializable {
             }
         });
 
-        lblAlert.setText("");
-        lblAlert.setWrapText(true);
-
         /// caricamento dai file
         this.elencoAule = storageAule.carica();
         this.prenotazioni = storagePrenotazioni.carica();
         
-        prenotazioniTabella.setAll(this.prenotazioni);
-        
-        cbDocente.setItems(FXCollections.observableArrayList(storageDocenti.carica()));
+        tvAule.getItems().setAll(this.prenotazioni);
+        cbDocente.getItems().setAll(storageDocenti.carica());
         caricaAuleAttive();
     }
 
@@ -211,8 +196,8 @@ public class CreazionePrenotazioneViewController implements Initializable {
         }
 
         /// aggiorna le aule filtrate
-        auleFiltrate.setAll(risultato);
-        pulisciSelezioneAula();
+        cbAula.getItems().setAll(risultato);
+        cbAula.setValue(null);
 
         if (risultato.isEmpty()) {
             mostraErrore("Nessuna aula disponibile con i criteri selezionati.");
@@ -341,7 +326,7 @@ public class CreazionePrenotazioneViewController implements Initializable {
             return;
         }
 
-        prenotazioniTabella.setAll(prenotazioni);
+        tvAule.getItems().setAll(prenotazioni);
         
         pulisciForm();
         handleApplicaFiltri(null);
@@ -360,11 +345,11 @@ public class CreazionePrenotazioneViewController implements Initializable {
                 attive.add(a);
             }
         }
-        auleFiltrate.setAll(attive);
+        cbAula.getItems().setAll(attive);
     }
 
     /**
-     * @brief Controlla se l'aula ha già una prenotazione libera nella data e fascia oraria indicate.
+     * @brief Controlla se l'aula è libera nella data e fascia oraria indicate.
      * 
      * @param aula Aula di cui verificare la disponibilità.
      * @param data Data della prenotazione da controllare.
@@ -408,7 +393,7 @@ public class CreazionePrenotazioneViewController implements Initializable {
     /// metodi per pulire le varie sezioni (dopo averle usate)
 
     /**
-     * @brief Deseleziona l'aula correntemente scelta sia nella tabella sia nella ComboBox.
+     * @brief Deseleziona l'aula
      */
     private void pulisciSelezioneAula() {
         /// la rimuove dal filtro a lato
@@ -479,12 +464,13 @@ public class CreazionePrenotazioneViewController implements Initializable {
            }
        }
        return true;
-       }
+    }
    
-   
-   // @brief inserisce l'aula che viene selezionata nella schermata VisualizzaAule
-   // @see VisualizzaAuleController
-    public void setAulaScelta(Aula a){
+   /**
+   * @brief inserisce l'aula che viene selezionata nella schermata VisualizzaAule
+   * @see VisualizzaAuleController
+   **/
+   public void setAulaScelta(Aula a){
         cbAula.setValue(a);
     }
     
