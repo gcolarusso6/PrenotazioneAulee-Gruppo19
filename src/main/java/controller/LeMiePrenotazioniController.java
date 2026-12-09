@@ -204,14 +204,6 @@ public class LeMiePrenotazioniController {
         if(Prenotazione.controllaMatch(aulaScelta,docenteScelto,attivitaScelta,p))
             prenotazioniFiltrate.add(p);
     }
-            
-        /*boolean matchAula = (aulaScelta == null) || p.getAula().equals(aulaScelta);   ////////
-        boolean matchDocente = (docenteScelto == null) || p.getDocente().equals(docenteScelto);
-        boolean matchAttivita = (attivitaScelta == null) || p.getTipoAttivita().equals(attivitaScelta);
-
-        if (matchAula && matchDocente && matchAttivita) {
-            */
-
     table.setItems(prenotazioniFiltrate);
 }
     
