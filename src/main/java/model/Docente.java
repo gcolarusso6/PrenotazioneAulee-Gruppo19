@@ -42,7 +42,7 @@ public class Docente implements Comparable<Docente>, Serializable {
     public void setEmail(String email){
         this.email=email;
     }
-    
+    /*
     public static boolean controllaEmail(String mail){
         if (mail == null) return false;
         return mail.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$");
@@ -54,7 +54,7 @@ public class Docente implements Comparable<Docente>, Serializable {
         
         return (matchNome && matchCognome && matchEmail);
     }
-    
+    */
     @Override
     public boolean equals(Object ob){
         if(ob==null)
@@ -87,6 +87,7 @@ public class Docente implements Comparable<Docente>, Serializable {
      * @return true se l'email è valida, false altrimenti.
      */
     public static boolean controllaEmail(String mail){
+        if (mail == null) return false;
         return mail.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$");
     }
 
@@ -102,7 +103,7 @@ public class Docente implements Comparable<Docente>, Serializable {
         boolean matchNome = nome.isEmpty() || o.getNome().contains(nome);
         boolean matchCognome = cognome.isEmpty() || o.getCognome().contains(cognome);
         boolean matchEmail = email.isEmpty() || o.getEmail().contains(email);
-
+        
         return (matchNome && matchCognome && matchEmail);
     }
 
