@@ -89,13 +89,11 @@ public class CalendarioDocentiController implements Initializable {
             boxGiorno.getChildren().add(titolo);
             
             //scorro le prenotazioni per vedere se combacia docente e giornata
-            for (Prenotazione p : prenotazioni) {
-                if (docenteScelto.equals(p.getDocente()) && giorno.equals(p.getData())) {
-                    Label pren = new Label(p.getOraInizio() + "-" + p.getOraFine() + " | " + p.getDenominazione());
-                    pren.setStyle("-fx-background-color: #ffeaa7; -fx-padding: 3; -fx-font-size: 11px;");
-                    pren.setWrapText(true);
-                    boxGiorno.getChildren().add(pren);
-                }
+            for (Prenotazione p : Prenotazione.filtraPerDocenteEGiorno(prenotazioni, docenteScelto, giorno)) {
+                Label pren = new Label(p.getOraInizio() + "-" + p.getOraFine() + " | " + p.getDenominazione());
+                pren.setStyle("-fx-background-color: #ffeaa7; -fx-padding: 3; -fx-font-size: 11px;");
+                pren.setWrapText(true);
+                boxGiorno.getChildren().add(pren);            
             }
 
             //esempio: (lunedì, colonna, riga)

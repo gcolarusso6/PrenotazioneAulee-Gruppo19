@@ -79,6 +79,8 @@ public class Aula implements Serializable {
         return nome + "\n" + "codice: " + codice + "\n(" + capienza + " posti)\n";
     }
     
+    // --Funzioni da testare in JUnit--
+    
     public static int verificaCapienza(String capienza) throws NumberFormatException {
         int cap = Integer.parseInt(capienza);
 

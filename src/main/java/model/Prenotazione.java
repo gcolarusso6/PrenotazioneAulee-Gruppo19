@@ -8,6 +8,8 @@ package model;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -152,4 +154,38 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
         return this.id.equals(o.id);
     }
     
+    // --Funzioni da Testare in JUnit --
+
+    /**
+     * @brief Verifica se questa prenotazione appartiene al docente indicato nella data specificata.
+     * @param docente Docente da confrontare.
+     * @param giorno Data da confrontare.
+     * @return true se docente e data coincidono, false altrimenti.
+     */
+    public boolean corrispondeADocenteEData(Docente docente, LocalDate giorno) {
+        if (docente == null || giorno == null) {
+            return false;
+        }
+        return docente.equals(this.getDocente()) && giorno.equals(this.getData());
+    }
+
+    /**
+     * @brief Filtra una lista di prenotazioni restituendo solo quelle di un docente in una specifica data.
+     * @param prenotazioni Lista completa delle prenotazioni.
+     * @param docente Docente di interesse.
+     * @param giorno Data di riferimento.
+     * @return Lista filtrata delle prenotazioni (vuota se non presenti o se un parametro è null).
+     */
+    public static List<Prenotazione> filtraPerDocenteEGiorno(List<Prenotazione> prenotazioni, Docente docente, LocalDate giorno) {
+        List<Prenotazione> risultato = new ArrayList<>();
+        if (prenotazioni == null || docente == null || giorno == null) {
+            return risultato;
+        }
+        for (Prenotazione p : prenotazioni) {
+            if (p != null && p.corrispondeADocenteEData(docente, giorno)) {
+                risultato.add(p);
+            }
+        }
+        return risultato;
+    }
 }
