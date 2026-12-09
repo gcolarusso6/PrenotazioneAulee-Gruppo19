@@ -33,8 +33,6 @@ import model.FileBinarioStorage;
  */
 public class GestioneAuleController {
     private ArchivioStorage<Aula> storage = new FileBinarioStorage<>("aule.dat");
-
-
     @FXML
     private Button add;
 
@@ -140,18 +138,18 @@ private void mostraErrore(String testo) {
      */
     @FXML
     void aggiungiAula(ActionEvent event) {
-        int capienza=0;
-    try {
-        capienza = Integer.parseInt(capienzaText.getText());
-        if (capienza <= 0) {
+        int capo = Aula.verificaCapienza(capienzaText.getText());
+        try{
+        if(capo == -1){
             mostraErrore("La capienza deve essere maggiore di 0!");
             return;
         }
-    } catch (NumberFormatException e) {
-        mostraErrore("Capienza Non Valida");
-        return;
-    }
-        Aula c = new Aula(codiceText.getText(), nomeText.getText(), edificioText.getText(), pianoText.getText(), capienza , !(checkAttiva.isSelected()));
+        }
+         catch (NumberFormatException e) {
+            mostraErrore("Capienza Non Valida");
+            return;
+        }
+        Aula c = new Aula(codiceText.getText(), nomeText.getText(), edificioText.getText(), pianoText.getText(), capo, !(checkAttiva.isSelected()));
         if (list.contains(c)){
             mostraErrore("Codice Aula già esistente");
             return;
@@ -183,18 +181,17 @@ private void mostraErrore(String testo) {
         String edificio=edificioFiltro.getText();
         String piano=pianoFiltro.getText();
         String capienza = capienzaFiltro.getText();
-        int capienzaMinima=0;
-    try{
-        capienzaMinima = capienza.isEmpty() ? 0 : Integer.parseInt(capienza);
-        if (capienzaMinima < 0) {
-            mostraErrore("La capienza deve essere maggiore o uguale a 0!");
+        int capienzaMinima= Aula.verificaCapienzaMinima(capienzaText.getText());
+        try{
+            if (capienzaMinima==-1){
+            mostraErrore("La capienza deve essere positiva");
+            return;
+            }
+        }
+         catch (NumberFormatException e) {
+            mostraErrore("Capienza Non Valida");
             return;
         }
-    }
-    catch(NumberFormatException e){        // eccezione se nel campo di Capienza non metto un int
-        mostraErrore("Inserisci un valore valido per la capienza!");
-        return;
-    }
     if (codice.isEmpty() && nome.isEmpty() && capienza.isEmpty() && edificio.isEmpty() && piano.isEmpty()) {
         table.setItems(list);
         return;
@@ -202,18 +199,20 @@ private void mostraErrore(String testo) {
     listFiltrata.clear();
 
     for (Aula aula : list) {
-        boolean matchCodice = codice.isEmpty() || aula.getCodice().contains(codice);
+        if(Aula.match(codice,nome,edificio,piano,capienza,aula)){
+            listFiltrata.add(aula);
+        }
+        /*boolean matchCodice = codice.isEmpty() || aula.getCodice().contains(codice);
         boolean matchNome = nome.isEmpty() || aula.getNome().contains(nome);
         boolean matchCapienza = capienza.isEmpty() || aula.getCapienza() >= capienzaMinima;
         boolean matchPiano = piano.isEmpty() || aula.getPiano().contains(piano);
         boolean matchEdificio = edificio.isEmpty() || aula.getEdificio().contains(edificio);
 
         if (matchCodice && matchNome && matchCapienza && matchEdificio && matchPiano) {  // chi è idoneo al match lo metto nella nuova lista
-            listFiltrata.add(aula);
-        }
-    }
+        */
     table.setItems(listFiltrata);
     }
+}
     
     
     /**

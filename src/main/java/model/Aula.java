@@ -78,5 +78,33 @@ public class Aula implements Serializable {
     public String toString() {
         return nome + "\n" + "codice: " + codice + "\n(" + capienza + " posti)\n";
     }
+    
+    public static int verificaCapienza(String capienza) throws NumberFormatException {
+        int cap = Integer.parseInt(capienza);
 
+        if (cap <= 0)
+            return -1;
+
+        return cap;
+    }
+    public static int verificaCapienzaMinima(String capienza) throws NumberFormatException {
+        int cap = Integer.parseInt(capienza);
+
+        if (cap < 0)
+            return -1;
+
+        return cap;
+    }
+    public static boolean match(String codice, String nome, String piano, String edificio, String capienza, Aula altra){
+        boolean matchCodice = codice.isEmpty() || altra.getCodice().contains(codice);
+        boolean matchNome = nome.isEmpty() || altra.getNome().contains(nome);
+        boolean matchCapienza = capienza.isEmpty() || altra.getCapienza() >= Integer.parseInt(capienza);
+        boolean matchPiano = piano.isEmpty() || altra.getPiano().contains(piano);
+        boolean matchEdificio = edificio.isEmpty() || altra.getEdificio().contains(edificio);
+        if (matchCodice && matchNome && matchCapienza && matchEdificio && matchPiano) { 
+            return true;
+        }
+        else
+            return false;
+    }
 }
