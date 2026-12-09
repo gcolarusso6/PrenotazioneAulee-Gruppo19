@@ -195,7 +195,7 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
         if (!(aulaScelta.soddisfaCapienza(capo)))
             return "Capienza Aula insufficiente!";
         
-        return "giusto";   // se return ff è tutto corretto
+        return "giusto";   // se return giusto è tutto corretto
     }
     
     public static String controllaSovrapposizioni(Prenotazione nuova, Prenotazione p){
