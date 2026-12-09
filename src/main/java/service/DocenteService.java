@@ -20,5 +20,4 @@ public class DocenteService {
     public boolean controllaEmail(String text) {
         return text.matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}");
     }
-    
 }
