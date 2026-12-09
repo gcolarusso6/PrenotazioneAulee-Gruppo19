@@ -180,7 +180,7 @@ public class VisualizzaAuleController {
     }
     
     private void aggiornaCalendario() {
-        lunediCorrente = LocalDate.now().with(DayOfWeek.MONDAY);
+       
         Aula aulaScelta = table.getSelectionModel().getSelectedItem();
         calendario.getChildren().clear();
 
@@ -217,8 +217,8 @@ public class VisualizzaAuleController {
 
     @FXML
     void settPrec(ActionEvent event) {
-    lunediCorrente = lunediCorrente.minusWeeks(1);
-    aggiornaCalendario();
+        lunediCorrente = lunediCorrente.minusWeeks(1);
+        aggiornaCalendario();
     }
 
     @FXML
