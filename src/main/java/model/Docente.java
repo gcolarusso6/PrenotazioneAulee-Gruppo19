@@ -73,7 +73,5 @@ public class Docente implements Comparable<Docente>, Serializable {
     @Override
     public String toString() {
         return cognome + " " + nome + "\n" + email;
-    }
-
-    
+    }   
 }
