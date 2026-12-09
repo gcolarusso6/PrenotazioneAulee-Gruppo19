@@ -13,9 +13,9 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PrenotazioniDaRiallocareController">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" stylesheets="@../immagini/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.PrenotazioniDaRiallocareController">
    <top>
-      <HBox alignment="CENTER" prefHeight="64.0" prefWidth="900.0" spacing="20.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" spacing="20.0" BorderPane.alignment="CENTER">
          <children>
             <Label prefHeight="30.0" prefWidth="187.0" text="   DaRiallocare">
                <font>
@@ -54,7 +54,7 @@
       </TableView>
    </center>
    <left>
-      <VBox alignment="TOP_CENTER" prefHeight="520.0" prefWidth="212.0" spacing="6.7" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" spacing="6.7" BorderPane.alignment="CENTER">
          <children>
             <Label alignment="CENTER" prefHeight="20.0" prefWidth="182.0" text="Pannello  Riallocazioni" textAlignment="CENTER">
                <font>

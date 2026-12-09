@@ -6,6 +6,9 @@
 package model;
 
 import java.io.Serializable;
+import java.time.LocalDate;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -75,4 +78,32 @@ public class Docente implements Comparable<Docente>, Serializable {
     public String toString() {
         return cognome + " " + nome + "\n" + email;
     }   
+    
+    // --Funzioni da Testare in JUnit --
+
+    /**
+     * @brief Verifica che una stringa rispetti il formato valido di un indirizzo email.
+     * @param mail Indirizzo email da controllare.
+     * @return true se l'email è valida, false altrimenti.
+     */
+    public static boolean controllaEmail(String mail){
+        return mail.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$");
+    }
+
+    /**
+     * @brief Verifica se un docente soddisfa i criteri di ricerca per nome, cognome ed email.
+     * @param nome nome da cercare (vuota per ignorare il filtro).
+     * @param cognome cognome da cercare (vuota per ignorare il filtro).
+     * @param email email da cercare (vuota per ignorare il filtro).
+     * @param o Docente su cui effettuare il controllo.
+     * @return true se il docente corrisponde a tutti i filtri specificati, false altrimenti.
+     */
+    public static boolean controllaMatch(String nome, String cognome, String email, Docente o){
+        boolean matchNome = nome.isEmpty() || o.getNome().contains(nome);
+        boolean matchCognome = cognome.isEmpty() || o.getCognome().contains(cognome);
+        boolean matchEmail = email.isEmpty() || o.getEmail().contains(email);
+
+        return (matchNome && matchCognome && matchEmail);
+    }
+
 }

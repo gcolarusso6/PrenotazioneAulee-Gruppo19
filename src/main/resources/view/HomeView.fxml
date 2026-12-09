@@ -3,25 +3,32 @@
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 
-<BorderPane prefHeight="700.0" prefWidth="1100.0" style="-fx-background-color: #F5F6FA;" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.HomeController">
+<BorderPane prefHeight="900.0" prefWidth="1600.0" style="-fx-background-color: #F5F6FA;" stylesheets="@../immagini/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.HomeController">
 
     
     <left>
-        <VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="237.0" spacing="12.0" style="-fx-background-color: #E0E0E0;">
+        <VBox alignment="TOP_CENTER" prefHeight="700.0" prefWidth="237.0" spacing="12.0" styleClass="sidebar" stylesheets="@../immagini/style.css">
 
             <padding>
                 <Insets bottom="20" left="15" right="15" top="25" />
             </padding>
+         <ImageView fitHeight="150.0" fitWidth="200.0" pickOnBounds="true" preserveRatio="true">
+            <image>
+               <Image url="@../immagini/logo.png" />
+            </image>
+         </ImageView>
 
-            
-            <Label style="-fx-font-size: 27px;                           -fx-font-weight: bold;                           -fx-text-fill: #333333;" text="BookBox" />
+                                    
+                                    <Label style="-fx-font-size: 27px; -fx-font-weight: bold;" text="BookBox" textFill="WHITE" />
 
-            <Label style="-fx-font-size: 11px;                           -fx-text-fill: #666666;" text="Gestione aule universitarie" />
+                                    <Label style="-fx-font-size: 11px; -fx-text-fill: #F59E0B;" styleClass="sidebar-title" text="Gestione aule universitarie" textAlignment="CENTER" />
 
             <Region prefHeight="15" />
 
@@ -37,14 +44,14 @@
             <Button fx:id="miePrenotazioniBtn" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#mostraMiePrenotazioni" prefHeight="25.0" prefWidth="165.0" text="Le mie Prenotazioni" />
 
             
-            <Label style="-fx-text-fill: #555555;                           -fx-font-size: 10px;                           -fx-font-weight: bold;" text="DIREZIONE E MANAGEMENT" />
+            <Label style="-fx-font-size: 10px; -fx-text-fill: #F59E0B; -fx-font-weight: bold;" styleClass="sidebar-section" text="DIREZIONE E MANAGEMENT" />
 
             <Button fx:id="gestioneAuleBtn" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#mostraGestioneAule" prefHeight="25.0" prefWidth="165.0" text="Gestione Aule" />
 
             <Button fx:id="gestioneDocentiBtn" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#mostraGestioneDocenti" prefHeight="25.0" prefWidth="165.0" text="Gestione Docenti" />
 
             
-            <Label style="-fx-text-fill: #555555;                           -fx-font-size: 10px;                           -fx-font-weight: bold;" text="PRENOTAZIONI IN SOSPESO" />
+            <Label style="-fx-font-size: 10px; -fx-text-fill: #F59E0B; -fx-font-weight: bold;" styleClass="sidebar-section" text="PRENOTAZIONI IN SOSPESO" textFill="#ffd900" />
 
             <Button fx:id="daRiallocareBtn" maxHeight="-Infinity" maxWidth="-Infinity" mnemonicParsing="false" onAction="#mostraPrenotazioniDaRiallocare" prefHeight="25.0" prefWidth="165.0" text="Da Riallocare" />
 
@@ -60,7 +67,7 @@
 
     
     <center>
-        <StackPane fx:id="contentArea" prefHeight="635.0" prefWidth="910.0" style="-fx-background-color: #F5F6FA;" />
+        <StackPane fx:id="contentArea" prefHeight="900.0" prefWidth="1200.0" />
     </center>
 
 </BorderPane>

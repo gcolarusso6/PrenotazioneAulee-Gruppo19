@@ -1,0 +1,310 @@
+/* =========================================================
+   1. BASE GLOBALE, SFONDO SFUMATO E LABEL
+   ========================================================= */
+.root, #contentArea {
+    -fx-font-family: "Segoe UI", "Roboto", system-ui, sans-serif;
+    -fx-font-size: 16px;
+    -fx-background-color: linear-gradient(to bottom right, #BFD4F7 0%, #EAF0FA 50%, #FCE4C4 100%);
+    -fx-text-fill: #0F172A;
+}
+
+.label {
+    -fx-text-fill: #1E293B;
+}
+
+/* Classe opzionale per i titoli principali delle pagine */
+.titolo {
+    -fx-font-family: "Segoe UI", system-ui, sans-serif;
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #0B1E47;
+}
+
+/* =========================================================
+   2. SIDEBAR DI HOMEVIEW
+   ========================================================= */
+.sidebar {
+    -fx-background-color: #0B1E47;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.18), 12, 0, 2, 0);
+}
+
+.sidebar .label {
+    -fx-text-fill: #CBD5E1;
+}
+
+/* Titoletti di sezione (oro + linea separatrice) */
+.sidebar .sidebar-section {
+    -fx-text-fill: #F59E0B;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: bold;
+    -fx-padding: 12 0 3 0;
+    -fx-border-color: rgba(255, 255, 255, 0.16) transparent transparent transparent;
+    -fx-border-width: 1 0 0 0;
+}
+
+/* Bottoni del menu della sidebar */
+#homeBtn, #creazionePrenotazioneBtn, #visualizzazioneAuleBtn,
+#calendarioDocenteBtn, #miePrenotazioniBtn, #gestioneAuleBtn,
+#gestioneDocentiBtn, #daRiallocareBtn, #moduloEsternoBtn {
+    -fx-background-color: rgba(255, 255, 255, 0.08);
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-alignment: CENTER_LEFT;
+    -fx-padding: 9 14;
+    -fx-background-radius: 7;
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-radius: 7;
+    -fx-cursor: hand;
+}
+
+#homeBtn:hover, #creazionePrenotazioneBtn:hover, #visualizzazioneAuleBtn:hover,
+#calendarioDocenteBtn:hover, #miePrenotazioniBtn:hover, #gestioneAuleBtn:hover,
+#gestioneDocentiBtn:hover, #daRiallocareBtn:hover, #moduloEsternoBtn:hover {
+    -fx-background-color: #1A3A7A;
+    -fx-text-fill: #FFFFFF;
+    -fx-border-color: transparent transparent transparent #F59E0B;
+    -fx-border-width: 0 0 0 3;
+}
+
+/* Bottone Esci rosso cremisi */
+.btn-esci {
+    -fx-background-color: #B31B1B;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 9 14;
+    -fx-cursor: hand;
+}
+.btn-esci:hover {
+    -fx-background-color: #8F1414;
+}
+
+/* =========================================================
+   3. BOTTONI (Primario di default + varianti via fx:id)
+   ========================================================= */
+.button {
+    -fx-background-color: #0B1E47;
+    -fx-text-fill: #FFFFFF;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 7;
+    -fx-padding: 8 15;
+    -fx-cursor: hand;
+}
+.button:hover {
+    -fx-background-color: #16316B;
+}
+.button:pressed {
+    -fx-background-color: #071430;
+}
+
+/* Bottoni Secondari / Reset / Navigazione settimana */
+#azzera, #reset, #btnAzzeraFiltri, #settPrec, #settSucc {
+    -fx-background-color: #FFFFFF;
+    -fx-text-fill: #0B1E47;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 7;
+}
+#azzera:hover, #reset:hover, #btnAzzeraFiltri:hover, #settPrec:hover, #settSucc:hover {
+    -fx-background-color: #E2E8F0;
+}
+
+/* Bottoni Modifica (Arancio Oro) */
+#custom {
+    -fx-background-color: #EA8A1A;
+    -fx-text-fill: #FFFFFF;
+}
+#custom:hover {
+    -fx-background-color: #D4760E;
+}
+
+/* Bottoni Elimina / Cancella (Rosso Cremisi) */
+#delete, #btnCancella {
+    -fx-background-color: #B31B1B;
+    -fx-text-fill: #FFFFFF;
+}
+#delete:hover, #btnCancella:hover {
+    -fx-background-color: #8F1414;
+}
+
+/* Elimina ricorrenze (outline rosso per evitare clic accidentali) */
+#eliminaFuture, #btnEliminaOccorrenzeFuture {
+    -fx-background-color: transparent;
+    -fx-text-fill: #B31B1B;
+    -fx-border-color: #B31B1B;
+    -fx-border-width: 1.5;
+    -fx-border-radius: 7;
+}
+#eliminaFuture:hover, #btnEliminaOccorrenzeFuture:hover {
+    -fx-background-color: #FEF2F2;
+}
+
+/* =========================================================
+   4. CAMPI INPUT (Sfondo grigino, bianchi al focus)
+   ========================================================= */
+.text-field, .password-field {
+    -fx-background-color: #E8EDF4;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 5 10;
+    -fx-min-height: 36px;
+    -fx-font-size: 16px;
+    -fx-text-fill: #0F172A;
+    -fx-prompt-text-fill: #64748B;
+}
+
+.text-field:focused, .password-field:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #EA8A1A;
+    -fx-border-width: 1.5;
+}
+
+.combo-box-base {
+    -fx-background-color: #E8EDF4;
+    -fx-border-color: #CBD5E1;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 0;
+    -fx-min-height: 36px;
+}
+
+.combo-box-base:focused {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #EA8A1A;
+    -fx-border-width: 1.5;
+}
+
+.combo-box .list-cell {
+    -fx-padding: 4 8;
+    -fx-font-size: 15.5px;
+    -fx-text-fill: #0F172A;
+}
+
+/* Toglie il doppio bordo dal campo interno del DatePicker */
+.date-picker > .text-field {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent;
+    -fx-min-height: 0;
+    -fx-padding: 4 8;
+}
+
+.check-box {
+    -fx-font-size: 15.5px;
+    -fx-text-fill: #1E293B;
+}
+.check-box .box {
+    -fx-background-color: #E8EDF4;
+    -fx-border-color: #94A3B8;
+    -fx-border-radius: 4;
+}
+.check-box:selected .box {
+    -fx-background-color: #0B1E47;
+    -fx-border-color: #0B1E47;
+}
+.check-box:selected .mark {
+    -fx-background-color: #FFFFFF;
+}
+
+/* =========================================================
+   5. TABLEVIEW (Header Blu Navy e righe più alte)
+   ========================================================= */
+.table-view {
+    -fx-background-color: #FFFFFF;
+    -fx-border-color: #D8E0EB;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 0;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #0B1E47;
+    -fx-background-radius: 8 8 0 0;
+    -fx-padding: 5 0;
+}
+
+.table-view .column-header, .table-view .filler {
+    -fx-background-color: transparent;
+    -fx-border-color: transparent rgba(255, 255, 255, 0.14) transparent transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: #FFFFFF;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+    -fx-padding: 6 5;
+}
+
+.table-row-cell {
+    -fx-background-color: #FFFFFF;
+    -fx-cell-size: 40px;
+    -fx-border-color: transparent transparent #EEF2F6 transparent;
+}
+.table-cell {
+    -fx-font-size: 15px;
+    -fx-text-fill: #0F172A;
+    -fx-alignment: CENTER_LEFT;
+}
+.table-row-cell:odd {
+    -fx-background-color: #F8FAFC;
+}
+.table-row-cell:hover {
+    -fx-background-color: #EFF6FF;
+}
+.table-row-cell:selected {
+    -fx-background-color: #DBEAFE;
+}
+.table-row-cell:selected .text {
+    -fx-fill: #0B1E47;
+    -fx-font-weight: bold;
+}
+
+/* =========================================================
+   6. CONTENITORI, CARD E ALERT
+   ========================================================= */
+.split-pane {
+    -fx-background-color: transparent;
+    -fx-padding: 0;
+}
+.split-pane > .split-pane-divider {
+    -fx-background-color: #D8E0EB;
+    -fx-padding: 0 1 0 1;
+}
+
+.scroll-pane, .scroll-pane > .viewport {
+    -fx-background-color: transparent;
+}
+
+#errore, #lblAlert {
+    -fx-text-fill: #B31B1B;
+    -fx-font-weight: bold;
+    -fx-font-size: 15px;
+}
+
+.card {
+    -fx-background-color: #FFFFFF;
+    -fx-background-radius: 10;
+    -fx-border-color: #D8E0EB;
+    -fx-border-radius: 10;
+    -fx-effect: dropshadow(gaussian, rgba(15, 23, 42, 0.08), 14, 0, 0, 3);
+}
+
+/* =========================================================
+   7. TESTI DINAMICI DEI CALENDARI (ingranditi e centrati)
+   ========================================================= */
+#calendarioGrid VBox, #calendario VBox {
+    -fx-alignment: TOP_CENTER;
+    -fx-spacing: 8;
+    -fx-padding: 10;
+}
+
+#calendarioGrid .label, #calendario .label {
+    -fx-font-size: 19px;
+    -fx-alignment: CENTER;
+    -fx-text-alignment: center;
+    -fx-max-width: infinity;
+    -fx-padding: 6 10;
+    -fx-background-radius: 6;
+}
