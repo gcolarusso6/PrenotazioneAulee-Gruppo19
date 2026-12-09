@@ -127,6 +127,23 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
         return false;
     return this.oraInizio.isBefore(altra.oraFine) && this.oraFine.isAfter(altra.oraInizio);
 }
+    
+
+    //Verifica se una prenotazione si sovrappone a una fascia oraria nello stesso giorno.
+
+    public boolean haStessaFasciaOraria(
+            LocalDate altraData, LocalTime altroInizio, LocalTime altraFine) {
+
+        if (this.data == null || altraData == null
+                || this.oraInizio == null || this.oraFine == null
+                || altroInizio == null || altraFine == null) {
+            return false;
+        }
+
+        return this.data.equals(altraData)
+                && this.oraInizio.isBefore(altraFine)
+                && this.oraFine.isAfter(altroInizio);
+    }
 
     @Override
     public int compareTo(Prenotazione altra){

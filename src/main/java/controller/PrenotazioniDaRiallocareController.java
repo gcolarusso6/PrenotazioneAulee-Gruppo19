@@ -218,7 +218,15 @@ public class PrenotazioniDaRiallocareController implements Initializable {
                 return;
             }
         }
-        if (nuovaAula.getCapienza() < capienzaMin) {
+        
+        /*if (nuovaAula.getCapienza() < capienzaMin) {
+            mostraErrore("L'aula selezionata ha una capienza inferiore a quella minima richiesta.");
+            return;
+        }*/
+        
+        
+        // Verifica tramite il Model che l'aula scelta abbia capienza sufficiente
+        if(!nuovaAula.soddisfaCapienza(capienzaMin)){
             mostraErrore("L'aula selezionata ha una capienza inferiore a quella minima richiesta.");
             return;
         }
@@ -395,34 +403,53 @@ public class PrenotazioniDaRiallocareController implements Initializable {
     }
     
     // Controlla che l'aula non abbia prenotazioni attive sovrapposte nella fascia richiesta
-    private boolean isAulaLibera(Prenotazione ignorata, Aula aula, LocalDate data, LocalTime inizio, LocalTime fine) {
+    private boolean isAulaLibera(Prenotazione ignorata, Aula aula,
+            LocalDate data, LocalTime inizio, LocalTime fine) {
+
         for (Prenotazione p : prenotazioni) {
-            if (p.equals(ignorata) || p.isDaRiallocare() || p.getAula() == null || p.getData() == null) {
+
+            // Ignora la prenotazione da riallocare e quelle non valide
+            if (p.equals(ignorata) || p.isDaRiallocare()
+                    || p.getAula() == null || p.getData() == null) {
                 continue;
             }
-            if (p.getAula().getCodice().equals(aula.getCodice()) && p.getData().equals(data)) {
-                boolean sovrappone = inizio.isBefore(p.getOraFine()) && fine.isAfter(p.getOraInizio());
-                if (sovrappone) {
+
+            // Verifica che aula e data coincidano
+            if (p.getAula().getCodice().equals(aula.getCodice())
+                    && p.getData().equals(data)) {
+
+                // Controlla la sovrapposizione tramite il Model
+                if (p.haStessaFasciaOraria(data, inizio, fine)) {
                     return false;
                 }
             }
         }
+
         return true;
     }
 
     // Controlla che il docente non abbia altre prenotazioni attive sovrapposte nella fascia richiesta
-    private boolean isDocenteLibero(Prenotazione ignorata, Docente docente, LocalDate data, LocalTime inizio, LocalTime fine) {
+    private boolean isDocenteLibero(Prenotazione ignorata, Docente docente,
+            LocalDate data, LocalTime inizio, LocalTime fine) {
+
         for (Prenotazione p : prenotazioni) {
-            if (p.equals(ignorata) || p.isDaRiallocare() || p.getDocente() == null || p.getData() == null) {
+
+            // Ignora la prenotazione da riallocare e quelle non valide
+            if (p.equals(ignorata) || p.isDaRiallocare()
+                    || p.getDocente() == null || p.getData() == null) {
                 continue;
             }
+
+            // Verifica che docente e data coincidano
             if (p.getDocente().equals(docente) && p.getData().equals(data)) {
-                boolean sovrappone = inizio.isBefore(p.getOraFine()) && fine.isAfter(p.getOraInizio());
-                if (sovrappone) {
+
+                // Controlla la sovrapposizione tramite il Model
+                if (p.haStessaFasciaOraria(data, inizio, fine)) {
                     return false;
                 }
             }
         }
+
         return true;
     }
 
