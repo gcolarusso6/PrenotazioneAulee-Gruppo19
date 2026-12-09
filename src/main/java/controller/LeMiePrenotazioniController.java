@@ -297,8 +297,7 @@ public class LeMiePrenotazioniController {
      * @param[in] La prenotazione modificata da verificare rispetto a quelle già esistenti in archivio.
      * @post Nessuna modifica apportata; in caso di conflitto viene mostrato un messaggio di errore.
      * @return true se la prenotazione è univoca e non presenta sovrapposizioni, false altrimenti.
-     */
-        
+     */        
     private boolean verifica(Prenotazione nuova){
         if (prenotazioni.contains(nuova)) {
                 mostraErrore("ID prenotazione già esistente!");
