@@ -162,18 +162,28 @@ private void mostraErrore(String testo) {
             return;
         }
         list.add(c); 
-        if (!c.isAttiva()) { // se disattivo metto nelle prenotazioni Da Riallocare
-        Iterator<Prenotazione> it = prenotazioni.iterator();
-        while (it.hasNext()) {
-            Prenotazione o = it.next();
-            if (o.getAula().equals(c)) {
-                it.remove();          // rimuove dalla lista prenotazioni
-                daRiallocare.add(o);  // aggiunge alla lista da riallocare
-                }
-            }
-            storagePren.salva(prenotazioni);
-            storageP.salva(daRiallocare);
+if (!c.isAttiva()) { // se disattivo metto nelle prenotazioni Da Riallocare
+    Iterator<Prenotazione> it = prenotazioni.iterator();
+    while (it.hasNext()) {
+        Prenotazione o = it.next();
+        if (o.getAula().equals(c)) {
+            it.remove();          // rimuove dalla lista prenotazioni
+            daRiallocare.add(o);  // aggiunge alla lista da riallocare
         }
+    }
+} else { // se la riattivo rimetto le sue prenotazioni da daRiallocare a prenotazioni
+    Iterator<Prenotazione> it = daRiallocare.iterator();
+    while (it.hasNext()) {
+        Prenotazione o = it.next();
+        if (o.getAula().equals(c)) {
+            it.remove();          // rimuove dalla lista da riallocare
+            o.setAula(c);         // aggiorna l'aula nel caso siano cambiati nome/capienza
+            prenotazioni.add(o);  // rimette nella lista prenotazioni
+        }
+    }
+}
+storagePren.salva(prenotazioni);
+storageP.salva(daRiallocare);
         reset(null);
         codiceText.clear();
         nomeText.clear();
