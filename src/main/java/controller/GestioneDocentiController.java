@@ -11,6 +11,7 @@ import javafx.collections.ObservableList;
 import model.Docente;
 import model.ArchivioStorage;
 import model.FileBinarioStorage;
+import service.*;
 
 /**
  *
@@ -34,6 +35,7 @@ import javafx.util.Duration;
  */
 public class GestioneDocentiController {
     private ArchivioStorage<Docente> storage = new FileBinarioStorage<>("docenti.dat");
+    private DocenteService service;
     @FXML
     private Button add;
 
@@ -116,16 +118,15 @@ public class GestioneDocentiController {
      */
     @FXML
     void aggiungi(ActionEvent event) {
-        
-        if (!emailText.getText().matches("^[\\w.-]+@[\\w.-]+\\.[a-zA-Z]{2,}")){  // verifica che sia un email (sequenza di caratteri + @ + sequenza di caratteri e dominio)
-            mostraErrore("Email non Valida!");
+        if(service.controllaEmail(emailText.getText())){
+            mostraErrore("Email non Valida!");                   // verifica che sia un email (sequenza di caratteri + @ + sequenza di caratteri e dominio)
             return;
         }
         Docente d = new Docente(nomeText.getText(), cognomeText.getText(), emailText.getText());
         if (list.contains(d)) {
-        mostraErrore("Docente già presente!");
-        return;
-    }
+            mostraErrore("Docente già presente!");
+            return;
+        }
         list.add(d);
         FXCollections.sort(list);
         resetFiltri(null);
@@ -153,10 +154,7 @@ public class GestioneDocentiController {
     listFiltrata.clear();
 
     for (Docente o : list) {
-        boolean matchCognome = cognome.isEmpty() || o.getCognome().contains(cognome);
-        boolean matchNome = nome.isEmpty() || o.getNome().contains(nome);
-        boolean matchEmail = email.isEmpty() || o.getEmail().contains(email);
-        if (matchCognome && matchNome && matchEmail) {  // chi è idoneo al match lo metto nella nuova lista
+        if(service.controllaMatch(nome,cognome,email, o)){
             listFiltrata.add(o);
         }
     }
@@ -178,7 +176,6 @@ public class GestioneDocentiController {
         nomeText.setText(s.getNome());
         emailText.setText(s.getEmail());
         list.remove(s);
-        //applicaFiltri(null);
         resetFiltri(null);
         storage.salva(list);
     }
@@ -208,7 +205,6 @@ public class GestioneDocentiController {
         Docente s = table.getSelectionModel().getSelectedItem();
         list.remove(s);
         resetFiltri(null);
-        //applicaFiltri(null);
         storage.salva(list);
     }
     

@@ -87,7 +87,7 @@ public class LeMiePrenotazioniController {
     private Button eliminaFuture;
 
     @FXML
-    private ComboBox<TipoAttivitaEnum> filtroAttività;
+    private ComboBox<TipoAttivitaEnum> filtroAttivita;
 
     @FXML
     private ComboBox<Aula> filtroAula;
@@ -159,7 +159,7 @@ public class LeMiePrenotazioniController {
     void resetFiltri(ActionEvent event) {
         filtroAula.setValue(null);
         filtroDocente.setValue(null);
-        filtroAttività.setValue(null);
+        filtroAttivita.setValue(null);
         prenotazioniFiltrate.clear();
         table.setItems(prenotazioni);
     }
@@ -184,7 +184,7 @@ public class LeMiePrenotazioniController {
      * @see aggiornaFiltri()
      */
     @FXML
-    void filtraAttività(ActionEvent event) {
+    void filtraAttivita(ActionEvent event) {
     aggiornaFiltri();
     }
     /**
@@ -195,7 +195,7 @@ public class LeMiePrenotazioniController {
     private void aggiornaFiltri() {
     Aula aulaScelta = filtroAula.getValue();
     Docente docenteScelto = filtroDocente.getValue();
-    TipoAttivitaEnum attivitaScelta = filtroAttività.getValue();
+    TipoAttivitaEnum attivitaScelta = filtroAttivita.getValue();
 
     if (aulaScelta == null && docenteScelto == null && attivitaScelta == null) {
         table.setItems(prenotazioni);
@@ -416,7 +416,7 @@ public class LeMiePrenotazioniController {
         filtroDocente.setItems(listaDocenti);
         ObservableList<TipoAttivitaEnum> tipi = FXCollections.observableArrayList(TipoAttivitaEnum.values());
         tipoAttPick.setItems(tipi);
-        filtroAttività.setItems(tipi);
+        filtroAttivita.setItems(tipi);
 
         for (int ora = 8; ora <= 20; ora++) {
         oraInizioBox.getItems().add(LocalTime.of(ora, 00));

@@ -14,7 +14,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="-Infinity" maxWidth="-Infinity" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.CreazionePrenotazioneViewController">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.CreazionePrenotazioneViewController">
    <top>
       <HBox alignment="CENTER" prefHeight="49.0" prefWidth="900.0" spacing="10.0" BorderPane.alignment="CENTER">
          <padding>
@@ -37,27 +37,16 @@
       </HBox>
    </top>
    <left>
-      <VBox prefHeight="550.0" prefWidth="303.0" spacing="10.0" BorderPane.alignment="CENTER">
+      <VBox prefHeight="550.0" prefWidth="303.0" spacing="15.0" BorderPane.alignment="CENTER">
          <padding>
             <Insets bottom="15.0" left="15.0" right="15.0" top="10.0" />
          </padding>
          <children>
-            <Label text="Creazione Prenotazione">
+            <Label prefHeight="42.0" prefWidth="280.0" text="Creazione Prenotazione">
                <font>
-                  <Font name="System Bold" size="18.0" />
+                  <Font name="System Bold" size="24.0" />
                </font>
             </Label>
-            <DatePicker fx:id="dpData" prefHeight="26.0" prefWidth="304.0" promptText="Data (gg/mm/aaaa)" VBox.vgrow="ALWAYS" />
-            <HBox alignment="CENTER" prefHeight="33.0" prefWidth="204.0" spacing="7.0">
-               <children>
-                  <TextField promptText="Ora Inizio..." />
-                  <TextField promptText="Ora Fine..." />
-               </children>
-               <padding>
-                  <Insets bottom="5.0" left="5.0" right="5.0" top="5.0" />
-               </padding>
-            </HBox>
-            <TextField fx:id="txtCapienzaMinima" promptText="Capienza Min." />
             <ComboBox fx:id="cbDocente" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Seleziona docente" />
             <ComboBox fx:id="cbAttivita" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Tipo di Attivita'" />
             <Label text="Denominazione attività:" />

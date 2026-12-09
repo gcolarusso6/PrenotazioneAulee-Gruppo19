@@ -101,6 +101,5 @@ public class AutenticazioneController {
      */
     @FXML
     public void initialize() {
-        errore.setText("");
     }
 }
