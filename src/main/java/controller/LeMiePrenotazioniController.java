@@ -25,12 +25,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.util.Duration;
 import model.*;
-
 /**
  *
  * @author nicol
  */
-
 /**
  * @file LeMiePrenotazioniController.java
  * @brief Controller JavaFX per la gestione delle prenotazioni singole e ricorrenti (modifica, eliminazione e filtraggio).
@@ -135,7 +133,7 @@ public class LeMiePrenotazioniController {
      * @pre Il componente grafico errore deve essere inizializzato correttamente in SceneBuilder.
      * @post Il testo viene mostrato in rosso per 2 secondi e successivamente cancellato.
      */
-    private void mostraErrore(String testo) {
+    private void mostraErrore(String testo){
 
     if (pausaErrore != null) {             //cancello se un'altro timer è in esecuzione
         pausaErrore.stop();
@@ -148,8 +146,6 @@ public class LeMiePrenotazioniController {
     pausaErrore.setOnFinished(event -> errore.setText(""));     // dura 2 secondi e poi torna vuoto
     pausaErrore.play();
 }
-    
-    
     /**
      * @brief Azzera le selezioni dei filtri di ricerca e ripristina la visualizzazione completa delle prenotazioni.
      * @param[in] Evento generato dal click sul pulsante Reset (null se invocato internamente).
@@ -196,24 +192,15 @@ public class LeMiePrenotazioniController {
     Aula aulaScelta = filtroAula.getValue();
     Docente docenteScelto = filtroDocente.getValue();
     TipoAttivitaEnum attivitaScelta = filtroAttivita.getValue();
-
     if (aulaScelta == null && docenteScelto == null && attivitaScelta == null) {
         table.setItems(prenotazioni);
         return;
     }
-
     prenotazioniFiltrate.clear();
-
     for (Prenotazione p : prenotazioni) {
-        boolean matchAula = (aulaScelta == null) || p.getAula().equals(aulaScelta);
-        boolean matchDocente = (docenteScelto == null) || p.getDocente().equals(docenteScelto);
-        boolean matchAttivita = (attivitaScelta == null) || p.getTipoAttivita().equals(attivitaScelta);
-
-        if (matchAula && matchDocente && matchAttivita) {
+        if(Prenotazione.controllaMatch(aulaScelta,docenteScelto,attivitaScelta,p))
             prenotazioniFiltrate.add(p);
-        }
     }
-
     table.setItems(prenotazioniFiltrate);
 }
     
@@ -234,40 +221,21 @@ public class LeMiePrenotazioniController {
         Docente docenteScelto = docentePick.getValue();
         TipoAttivitaEnum tipoScelto = tipoAttPick.getValue();
         String denominazione = attivitaText.getText().trim();
-        
-        if (dataScelta.isBefore(LocalDate.now())) {
-            mostraErrore("Data Non Valida");
-            return;
+        String capienza = capMinText.getText();
+        try{
+            String errore = Prenotazione.controllaAttributi(dataScelta,capienza,oraInizio,oraFine,id,aulaScelta,docenteScelto,tipoScelto,denominazione);
+            if (!(errore.equals("giusto")))
+                mostraErrore(errore); 
         }
-        if (!oraFine.isAfter(oraInizio)) {
-            mostraErrore("Orario Non Valido");
-            return;
-        }
-        int capienzaMinima = 0;
-        try {
-            capienzaMinima = Integer.parseInt(capMinText.getText().trim());
-            if (capienzaMinima <= 0) {
-                mostraErrore("Capienza deve essere > 0!");
-                return;
-            }
-        } catch (NumberFormatException e) {
+        catch (NumberFormatException e) {
             mostraErrore("Capienza Non Valida");
             return;
         }
-        if (!aulaScelta.isAttiva()) {
-            mostraErrore("L'aula selezionata è disattiva!");
-            return;
-        }
-        if (!(aulaScelta.soddisfaCapienza(capienzaMinima))) {
-            mostraErrore("Capienza Aula insufficiente!");
-            return;
-        }
-        
         Prenotazione nuova;
-        if (recuperoIdSerie != null) {
-        nuova = new PrenotazioneRicorrente(id, aulaScelta, docenteScelto, tipoScelto, denominazione, capienzaMinima, dataScelta, oraInizio, oraFine,false, recuperoIdSerie, recuperoFineRicorrenza);
-        } else
-            nuova = new Prenotazione(id, aulaScelta, docenteScelto, tipoScelto, denominazione, capienzaMinima, dataScelta, oraInizio, oraFine,false);
+        if (recuperoIdSerie != null)
+            nuova = new PrenotazioneRicorrente(id, aulaScelta, docenteScelto, tipoScelto, denominazione, Integer.parseInt(capienza), dataScelta, oraInizio, oraFine,false, recuperoIdSerie, recuperoFineRicorrenza);
+        else
+            nuova = new Prenotazione(id, aulaScelta, docenteScelto, tipoScelto, denominazione, Integer.parseInt(capienza), dataScelta, oraInizio, oraFine,false);
         
         
         
@@ -290,8 +258,6 @@ public class LeMiePrenotazioniController {
         prenotazioniFiltrate.clear();
         storage.salva(prenotazioni); 
     }
-    
-    
     /**
      * @brief Controlla che la prenotazione modificata abbia ID univoco e non generi sovrapposizioni orarie per aula o docente.
      * @param[in] La prenotazione modificata da verificare rispetto a quelle già esistenti in archivio.
@@ -304,17 +270,10 @@ public class LeMiePrenotazioniController {
                 return false;
         }
         for (Prenotazione p : prenotazioni) {
-            boolean stessoGiorno = p.getData().equals(nuova.getData());
-            boolean orariSovrapposti = nuova.getOraInizio().isBefore(p.getOraFine()) && nuova.getOraFine().isAfter(p.getOraInizio());
-            if (stessoGiorno && orariSovrapposti){
-                if (p.getAula().equals(nuova.getAula())) {
-                    mostraErrore("Aula Già Occupata");
-                    return false;
-                }
-                if (p.getDocente().equals(nuova.getDocente())){
-                    mostraErrore("Docente Impegnato!");
-                    return false;
-                }
+            String msg = Prenotazione.controllaSovrapposizioni(nuova,p);
+            if (!(msg.equals("giusto"))){
+                mostraErrore(msg);
+                return false;
             } 
         }
         return true;
@@ -383,11 +342,8 @@ public class LeMiePrenotazioniController {
     List<Prenotazione> daRimuovere = new ArrayList<>();
 
         for (Prenotazione c : prenotazioni) {
-            if (c instanceof PrenotazioneRicorrente) {
-                PrenotazioneRicorrente curr = (PrenotazioneRicorrente) c;
-                if (curr.getIdSerie().equals(idSel))
-                    daRimuovere.add(c);
-            }
+            if (Prenotazione.controllaIdSerie(idSel,c))
+                daRimuovere.add(c);
         }
         prenotazioni.removeAll(daRimuovere);
         resetFiltri(null);

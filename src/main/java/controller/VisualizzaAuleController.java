@@ -119,18 +119,20 @@ public class VisualizzaAuleController {
         String nome = nomeFiltro.getText();
         String edificio=edificioFiltro.getText();
         String capienza = capienzaFiltro.getText();
-        int capienzaMinima=0;
-    try{
-        capienzaMinima = capienza.isEmpty() ? 0 : Integer.parseInt(capienza);
-        if (capienzaMinima < 0) {
-            mostraErrore("La capienza deve essere maggiore o uguale a 0!");
+        int capienzaMinima= 0;
+        if (!capienza.isEmpty()){
+        try{
+            capienzaMinima=Aula.verificaCapienzaMinima(capienza);
+            if (capienzaMinima==-1){
+            mostraErrore("La capienza deve essere positiva");
+            return;
+            }
+        }
+         catch (NumberFormatException e) {
+            mostraErrore("Capienza Non Valida");
             return;
         }
-    }
-    catch(NumberFormatException e){        // eccezione se nel campo di Capienza non metto un int
-        mostraErrore("Inserisci un valore valido per la capienza!");
-        return;
-    }
+        }
     if (nome.isEmpty() && capienza.isEmpty() && edificio.isEmpty()) {
         table.setItems(list);
         return;
@@ -138,16 +140,14 @@ public class VisualizzaAuleController {
     listFiltrata.clear();
 
     for (Aula aula : list) {
-        boolean matchNome = nome.isEmpty() || aula.getNome().contains(nome);
-        boolean matchCapienza = capienza.isEmpty() || aula.getCapienza() >= capienzaMinima;
-        boolean matchEdificio = edificio.isEmpty() || aula.getEdificio().contains(edificio);
-
-        if (matchNome && matchCapienza && matchEdificio) {  // chi è idoneo al match lo metto nella nuova lista
+        if(Aula.match("",nome,"",edificio,capienza,aula)){
             listFiltrata.add(aula);
         }
     }
     table.setItems(listFiltrata);
     }
+    
+    
 
     @FXML
     void azzeraFiltri(ActionEvent event) {
@@ -245,6 +245,7 @@ public class VisualizzaAuleController {
         listPrenotazioni.addAll(storagePrenotazioni.carica());
         list.removeIf(a -> !a.isAttiva());  // itera tutta la lista e rimuove se a.isAttiva() restituisce un false (AULA DISATTIVA)
         table.setItems(list);
+        lunediCorrente = LocalDate.now().with(DayOfWeek.MONDAY);
         codiceClm.setCellValueFactory(new PropertyValueFactory("codice"));
         nomeClm.setCellValueFactory(new PropertyValueFactory("nome"));
         edificioClm.setCellValueFactory(new PropertyValueFactory("edificio"));
