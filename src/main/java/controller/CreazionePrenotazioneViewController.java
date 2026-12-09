@@ -14,6 +14,7 @@ import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
+import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -25,6 +26,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.util.Duration;
 import model.ArchivioStorage;
 import model.Aula;
 import model.Docente;
@@ -48,14 +50,6 @@ public class CreazionePrenotazioneViewController implements Initializable {
     private TextField txtFiltraOraFine;
     @FXML
     private TextField txtFiltraCapienzaMinima;
-    @FXML
-    private DatePicker dpData;
-    @FXML
-    private TextField txtOraInizio;
-    @FXML
-    private TextField txtOraFine;
-    @FXML
-    private TextField txtCapienzaMinima;
     @FXML
     private ComboBox<Aula> cbAula;
     @FXML
@@ -100,6 +94,8 @@ public class CreazionePrenotazioneViewController implements Initializable {
     
 /// formatto in modo che accetti sia "9:00" che "09:00"
     private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("H:mm");
+    
+    private PauseTransition pausaErrore;
 
     /**
     * @brief Configura le colonne della TableView, imposta i tipi di attività, gestisce il
@@ -239,9 +235,9 @@ public class CreazionePrenotazioneViewController implements Initializable {
         }
 
         /// controllo data, ora e fine
-        LocalDate dataInizio = dpData.getValue();
-        LocalTime inizio = parseOrario(txtOraInizio.getText());
-        LocalTime fine = parseOrario(txtOraFine.getText());
+        LocalDate dataInizio = dpFiltraData.getValue();
+        LocalTime inizio = parseOrario(txtFiltraOraInizio.getText());
+        LocalTime fine = parseOrario(txtFiltraOraFine.getText());
         if (dataInizio == null || inizio == null || fine == null || !inizio.isBefore(fine)) {
             mostraErrore("Specifica data e fascia oraria valide.");
             return;
@@ -257,7 +253,7 @@ public class CreazionePrenotazioneViewController implements Initializable {
         }
 
         int capienzaMin = 0;
-        String capienzaText = txtCapienzaMinima.getText().trim();
+        String capienzaText = txtFiltraCapienzaMinima.getText().trim();
         if (!capienzaText.isEmpty()) {
             try {
                 capienzaMin = Integer.parseInt(capienzaText);
@@ -405,10 +401,7 @@ public class CreazionePrenotazioneViewController implements Initializable {
      *
      */
     private void pulisciForm() {
-        dpData.setValue(null);
-        txtOraInizio.clear();
-        txtOraFine.clear();
-        txtCapienzaMinima.clear();
+        handleAzzeraFiltri(null);
         pulisciSelezioneAula();
         cbDocente.setValue(null);
         cbAttivita.setValue(null);
@@ -416,17 +409,25 @@ public class CreazionePrenotazioneViewController implements Initializable {
         chbRicorrenza.setSelected(false);
     }
 
-    /**
-     * @brief Visualizza un messaggio di errore nella label di notifica.
-     *
-     * Imposta il colore del testo su rosso (#c62828) e assegna il messaggio a @c lblAlert.
-     *
-     * @param msg Testo del messaggio di errore da mostrare all'utente.
+        /**
+     * @brief Visualizza temporaneamente un messaggio di errore in rosso nell'apposita etichetta.
+     * @param[in] testo Il messaggio di errore da mostrare all'utente.
+     * @pre Il componente grafico errore deve essere inizializzato e configurato in SceneBuilder.
+     * @post Il testo viene mostrato in rosso per 2 secondi e successivamente cancellato.
      */
-    private void mostraErrore(String msg) {
-        lblAlert.setStyle("-fx-text-fill: #c62828;");
-        lblAlert.setText(msg);
+    private void mostraErrore(String testo) {
+
+    if (pausaErrore != null) {             //cancello se un'altro timer è in esecuzione
+        pausaErrore.stop();
     }
+
+    lblAlert.setStyle("-fx-text-fill: red;");   //testo in Rosso
+    lblAlert.setText(testo);        
+
+    pausaErrore = new PauseTransition(Duration.seconds(2));   
+    pausaErrore.setOnFinished(event -> lblAlert.setText(""));     // dura 2 secondi e poi torna vuoto
+    pausaErrore.play();
+}
 
     /**
      * @brief Visualizza un messaggio di successo nella label di notifica.
