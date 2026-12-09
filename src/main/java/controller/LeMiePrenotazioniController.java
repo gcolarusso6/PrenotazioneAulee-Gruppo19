@@ -342,11 +342,8 @@ public class LeMiePrenotazioniController {
     List<Prenotazione> daRimuovere = new ArrayList<>();
 
         for (Prenotazione c : prenotazioni) {
-            if (c instanceof PrenotazioneRicorrente) {
-                PrenotazioneRicorrente curr = (PrenotazioneRicorrente) c;
-                if (curr.getIdSerie().equals(idSel))
-                    daRimuovere.add(c);
-            }
+            if (Prenotazione.controllaIdSerie(idSel,c))
+                daRimuovere.add(c);
         }
         prenotazioni.removeAll(daRimuovere);
         resetFiltri(null);

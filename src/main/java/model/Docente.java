@@ -41,6 +41,7 @@ public class Docente implements Comparable<Docente>, Serializable {
     }
     
     public static boolean controllaEmail(String mail){
+        if (mail == null) return false;
         return mail.matches("^[^@\\s]+@[^@\\s]+\\.[^@\\s]{2,}$");
     }
     public static boolean controllaMatch(String nome, String cognome, String email, Docente o){

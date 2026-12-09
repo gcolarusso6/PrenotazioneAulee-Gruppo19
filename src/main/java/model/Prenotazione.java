@@ -192,4 +192,12 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
             }
             return "giusto";
     }
+    
+    public static boolean controllaIdSerie(String idSel, Prenotazione c){
+    if (c instanceof PrenotazioneRicorrente) {
+        PrenotazioneRicorrente curr = (PrenotazioneRicorrente) c;
+        return idSel != null && idSel.equals(curr.getIdSerie());
+    }
+    return false;
+    }
 }

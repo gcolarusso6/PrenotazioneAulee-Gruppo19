@@ -138,12 +138,13 @@ private void mostraErrore(String testo) {
      */
     @FXML
     void aggiungiAula(ActionEvent event) {
-        int capo = Aula.verificaCapienza(capienzaText.getText());
+        int capo = 0;
         try{
-        if(capo == -1){
-            mostraErrore("La capienza deve essere maggiore di 0!");
-            return;
-        }
+            capo = Aula.verificaCapienza(capienzaText.getText());
+            if(capo == -1){
+                mostraErrore("La capienza deve essere maggiore di 0!");
+                return;
+            }
         }
          catch (NumberFormatException e) {
             mostraErrore("Capienza Non Valida");
@@ -181,8 +182,10 @@ private void mostraErrore(String testo) {
         String edificio=edificioFiltro.getText();
         String piano=pianoFiltro.getText();
         String capienza = capienzaFiltro.getText();
-        int capienzaMinima= Aula.verificaCapienzaMinima(capienzaText.getText());
+        int capienzaMinima=0;
+        if (!capienza.isEmpty()) {
         try{
+            capienzaMinima=Aula.verificaCapienzaMinima(capienzaFiltro.getText());
             if (capienzaMinima==-1){
             mostraErrore("La capienza deve essere positiva");
             return;
@@ -191,6 +194,7 @@ private void mostraErrore(String testo) {
          catch (NumberFormatException e) {
             mostraErrore("Capienza Non Valida");
             return;
+            }
         }
     if (codice.isEmpty() && nome.isEmpty() && capienza.isEmpty() && edificio.isEmpty() && piano.isEmpty()) {
         table.setItems(list);
@@ -199,19 +203,10 @@ private void mostraErrore(String testo) {
     listFiltrata.clear();
 
     for (Aula aula : list) {
-        if(Aula.match(codice,nome,edificio,piano,capienza,aula)){
+        if(Aula.match(codice,nome,piano,edificio,capienza,aula))
             listFiltrata.add(aula);
         }
-        /*boolean matchCodice = codice.isEmpty() || aula.getCodice().contains(codice);
-        boolean matchNome = nome.isEmpty() || aula.getNome().contains(nome);
-        boolean matchCapienza = capienza.isEmpty() || aula.getCapienza() >= capienzaMinima;
-        boolean matchPiano = piano.isEmpty() || aula.getPiano().contains(piano);
-        boolean matchEdificio = edificio.isEmpty() || aula.getEdificio().contains(edificio);
-
-        if (matchCodice && matchNome && matchCapienza && matchEdificio && matchPiano) {  // chi è idoneo al match lo metto nella nuova lista
-        */
     table.setItems(listFiltrata);
-    }
 }
     
     
