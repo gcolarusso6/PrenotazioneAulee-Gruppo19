@@ -117,7 +117,7 @@ public class GestioneDocentiController {
     @FXML
     void aggiungi(ActionEvent event) {
         
-        if(Docente.controllaEmail(emailText.getText())){
+        if(!(Docente.controllaEmail(emailText.getText()))){
             mostraErrore("Email non Valida!");                   // verifica che sia un email (sequenza di caratteri + @ + sequenza di caratteri e dominio)
             return;
         }
