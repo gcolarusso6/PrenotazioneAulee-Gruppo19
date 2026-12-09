@@ -14,7 +14,7 @@
 
 <BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" stylesheets="@../immagini/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.GestioneAuleController">
    <top>
-      <HBox alignment="CENTER" prefHeight="64.0" prefWidth="900.0" spacing="17.0" BorderPane.alignment="CENTER">
+      <HBox alignment="CENTER" prefHeight="64.0" prefWidth="900.0" spacing="8.0" BorderPane.alignment="CENTER">
          <children>
             <Label prefHeight="53.0" prefWidth="171.0" text="Gestione Aule">
                <font>
@@ -26,13 +26,13 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField fx:id="codiceFiltro" prefHeight="26.0" prefWidth="68.0" promptText="Codice" />
+            <TextField fx:id="codiceFiltro" prefHeight="36.0" prefWidth="77.0" promptText="Codice" />
             <TextField fx:id="nomeFiltro" prefHeight="26.0" prefWidth="71.0" promptText="Nome" />
-            <TextField fx:id="edificioFiltro" prefHeight="26.0" prefWidth="70.0" promptText="Edificio" />
+            <TextField fx:id="edificioFiltro" prefHeight="36.0" prefWidth="78.0" promptText="Edificio" />
             <TextField fx:id="pianoFiltro" prefHeight="26.0" prefWidth="78.0" promptText="Piano" />
-            <TextField fx:id="capienzaFiltro" prefHeight="26.0" prefWidth="69.0" promptText="Capienza" />
-            <Button fx:id="applica" mnemonicParsing="false" onAction="#applicaFiltri" text="Applica Filtri" />
-            <Button fx:id="reset" mnemonicParsing="false" onAction="#reset" text="Reset" />
+            <TextField fx:id="capienzaFiltro" prefHeight="36.0" prefWidth="95.0" promptText="Capienza" />
+            <Button fx:id="applica" mnemonicParsing="false" onAction="#applicaFiltri" prefHeight="35.0" prefWidth="82.0" text="Filtra" />
+            <Button fx:id="reset" mnemonicParsing="false" onAction="#reset" prefHeight="37.0" prefWidth="82.0" text="Reset" />
          </children>
          <BorderPane.margin>
             <Insets />
@@ -55,7 +55,7 @@
       </TableView>
    </center>
    <left>
-      <VBox alignment="TOP_CENTER" prefHeight="536.0" prefWidth="194.0" spacing="12.0" BorderPane.alignment="CENTER">
+      <VBox alignment="TOP_CENTER" prefHeight="536.0" prefWidth="194.0" spacing="9.0" BorderPane.alignment="CENTER">
          <children>
             <Label alignment="CENTER" contentDisplay="CENTER" prefHeight="25.0" prefWidth="147.0" text="Modulo d'inserimento" textAlignment="CENTER">
                <font>

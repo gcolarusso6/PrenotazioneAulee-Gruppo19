@@ -24,7 +24,7 @@
                   <Insets bottom="50.0" />
                </padding>
             </Label>
-            <Button alignment="CENTER" contentDisplay="CENTER" mnemonicParsing="false" onAction="#ApriRisposte" prefHeight="37.0" prefWidth="278.0" text="Apri Risposte Docenti nel Browser ↗">
+            <Button alignment="CENTER" contentDisplay="CENTER" maxWidth="-Infinity" mnemonicParsing="false" onAction="#ApriRisposte" prefHeight="38.0" prefWidth="395.0" text="Apri Risposte Docenti nel Browser ↗">
                <font>
                   <Font name="System Italic" size="16.0" />
                </font>
@@ -52,7 +52,7 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <Button mnemonicParsing="false" onAction="#ApriCreazionePrenotazione" text="Vai a Creazione Prenotazione →">
+                  <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#ApriCreazionePrenotazione" prefHeight="35.0" prefWidth="393.0" text="Vai a Creazione Prenotazione →">
                      <font>
                         <Font size="14.0" />
                      </font>
