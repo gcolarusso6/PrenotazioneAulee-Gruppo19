@@ -152,4 +152,14 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
         return this.id.equals(o.id);
     }
     
+    public static boolean controllaMatch(Aula aulaScelta, Docente docenteScelto, TipoAttivitaEnum attivitaScelta, Prenotazione p){
+        boolean matchAula = (aulaScelta == null) || p.getAula().equals(aulaScelta);
+        boolean matchDocente = (docenteScelto == null) || p.getDocente().equals(docenteScelto);
+        boolean matchAttivita = (attivitaScelta == null) || p.getTipoAttivita().equals(attivitaScelta);
+
+        if (matchAula && matchDocente && matchAttivita)
+            return true;
+        else
+            return false;
+    }
 }

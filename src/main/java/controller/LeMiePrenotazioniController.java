@@ -25,12 +25,10 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.util.Duration;
 import model.*;
-
 /**
  *
  * @author nicol
  */
-
 /**
  * @file LeMiePrenotazioniController.java
  * @brief Controller JavaFX per la gestione delle prenotazioni singole e ricorrenti (modifica, eliminazione e filtraggio).
@@ -135,7 +133,7 @@ public class LeMiePrenotazioniController {
      * @pre Il componente grafico errore deve essere inizializzato correttamente in SceneBuilder.
      * @post Il testo viene mostrato in rosso per 2 secondi e successivamente cancellato.
      */
-    private void mostraErrore(String testo) {
+    private void mostraErrore(String testo){
 
     if (pausaErrore != null) {             //cancello se un'altro timer è in esecuzione
         pausaErrore.stop();
@@ -148,8 +146,6 @@ public class LeMiePrenotazioniController {
     pausaErrore.setOnFinished(event -> errore.setText(""));     // dura 2 secondi e poi torna vuoto
     pausaErrore.play();
 }
-    
-    
     /**
      * @brief Azzera le selezioni dei filtri di ricerca e ripristina la visualizzazione completa delle prenotazioni.
      * @param[in] Evento generato dal click sul pulsante Reset (null se invocato internamente).
@@ -205,14 +201,16 @@ public class LeMiePrenotazioniController {
     prenotazioniFiltrate.clear();
 
     for (Prenotazione p : prenotazioni) {
-        boolean matchAula = (aulaScelta == null) || p.getAula().equals(aulaScelta);
+        if(Prenotazione.controllaMatch(aulaScelta,docenteScelto,attivitaScelta,p))
+            prenotazioniFiltrate.add(p);
+    }
+            
+        /*boolean matchAula = (aulaScelta == null) || p.getAula().equals(aulaScelta);   ////////
         boolean matchDocente = (docenteScelto == null) || p.getDocente().equals(docenteScelto);
         boolean matchAttivita = (attivitaScelta == null) || p.getTipoAttivita().equals(attivitaScelta);
 
         if (matchAula && matchDocente && matchAttivita) {
-            prenotazioniFiltrate.add(p);
-        }
-    }
+            */
 
     table.setItems(prenotazioniFiltrate);
 }
