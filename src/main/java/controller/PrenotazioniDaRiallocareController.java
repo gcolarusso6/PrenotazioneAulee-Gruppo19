@@ -219,12 +219,6 @@ public class PrenotazioniDaRiallocareController implements Initializable {
             }
         }
         
-        /*if (nuovaAula.getCapienza() < capienzaMin) {
-            mostraErrore("L'aula selezionata ha una capienza inferiore a quella minima richiesta.");
-            return;
-        }*/
-        
-        
         // Verifica tramite il Model che l'aula scelta abbia capienza sufficiente
         if(!nuovaAula.soddisfaCapienza(capienzaMin)){
             mostraErrore("L'aula selezionata ha una capienza inferiore a quella minima richiesta.");
