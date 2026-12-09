@@ -4,6 +4,7 @@
  * and open the template in the editor.
  */
 package controller;
+import java.util.Iterator;
 import javafx.util.Duration;
 import javafx.animation.PauseTransition;
 import javafx.beans.binding.BooleanBinding;
@@ -22,6 +23,7 @@ import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
 import model.ArchivioStorage;
 import model.FileBinarioStorage;
+import model.Prenotazione;
 /**
  *
  * @author nicol
@@ -33,6 +35,8 @@ import model.FileBinarioStorage;
  */
 public class GestioneAuleController {
     private ArchivioStorage<Aula> storage = new FileBinarioStorage<>("aule.dat");
+    private ArchivioStorage<Prenotazione> storageP = new FileBinarioStorage<>("daRiallocare.dat");
+    private ArchivioStorage<Prenotazione> storagePren = new FileBinarioStorage<>("prenotazioni.dat");
     @FXML
     private Button add;
 
@@ -106,6 +110,8 @@ public class GestioneAuleController {
     private TableView<Aula> table;
     private ObservableList<Aula> list = FXCollections.observableArrayList();
     private ObservableList<Aula> listFiltrata = FXCollections.observableArrayList();
+    private ObservableList<Prenotazione> daRiallocare = FXCollections.observableArrayList();
+    private ObservableList<Prenotazione> prenotazioni = FXCollections.observableArrayList();
 
     private PauseTransition pausaErrore;
 
@@ -155,8 +161,19 @@ private void mostraErrore(String testo) {
             mostraErrore("Codice Aula già esistente");
             return;
         }
-        list.add(c);
-        
+        list.add(c); 
+        if (!c.isAttiva()) { // se disattivo metto nelle prenotazioni Da Riallocare
+        Iterator<Prenotazione> it = prenotazioni.iterator();
+        while (it.hasNext()) {
+            Prenotazione o = it.next();
+            if (o.getAula().equals(c)) {
+                it.remove();          // rimuove dalla lista prenotazioni
+                daRiallocare.add(o);  // aggiunge alla lista da riallocare
+                }
+            }
+            storagePren.salva(prenotazioni);
+            storageP.salva(daRiallocare);
+        }
         reset(null);
         codiceText.clear();
         nomeText.clear();
@@ -273,6 +290,8 @@ private void mostraErrore(String testo) {
     
     @FXML
     public void initialize() {
+        prenotazioni.addAll(storagePren.carica());  // carico le prenotazioni
+        daRiallocare.addAll(storageP.carica());     // carico le daRiallocare
         list.addAll(storage.carica());
         table.setItems(list);
         nomeClm.setCellValueFactory(new PropertyValueFactory("nome"));

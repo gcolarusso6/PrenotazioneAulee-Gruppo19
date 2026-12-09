@@ -93,7 +93,7 @@ public class PrenotazioniDaRiallocareController implements Initializable {
     private final ArchivioStorage<Aula> storageAule = new FileBinarioStorage<>("aule.dat");
     private final ArchivioStorage<Docente> storageDocenti = new FileBinarioStorage<>("docenti.dat");
     private final ArchivioStorage<Prenotazione> storagePrenotazioni = new FileBinarioStorage<>("prenotazioni.dat");
-
+    private final ArchivioStorage<Prenotazione> storagePrenotazioniDaRiallocare = new FileBinarioStorage<>("DaRiallocare.dat");
     private List<Aula> elencoAule = new ArrayList<>();
     private List<Docente> elencoDocenti = new ArrayList<>();
     private List<Prenotazione> prenotazioni = new ArrayList<>();
@@ -113,6 +113,13 @@ public class PrenotazioniDaRiallocareController implements Initializable {
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+        prenotazioniDaRiallocare.addAll(storagePrenotazioniDaRiallocare.carica());
+            // elimino le vecchie prenotazioni che non servono oramai più
+        boolean rimosse = prenotazioniDaRiallocare.removeIf(p -> p.getData().isBefore(LocalDate.now()));
+        if (rimosse) {
+        storagePrenotazioniDaRiallocare.salva(prenotazioniDaRiallocare);
+        }
+        ObservableList<Aula> listaAule = FXCollections.observableArrayList(storageAule.carica());
         colCodice.setCellValueFactory(new PropertyValueFactory<>("id"));
         colData.setCellValueFactory(new PropertyValueFactory<>("data"));
         colOraInizio.setCellValueFactory(new PropertyValueFactory<>("oraInizio"));
