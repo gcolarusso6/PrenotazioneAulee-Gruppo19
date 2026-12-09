@@ -192,14 +192,11 @@ public class LeMiePrenotazioniController {
     Aula aulaScelta = filtroAula.getValue();
     Docente docenteScelto = filtroDocente.getValue();
     TipoAttivitaEnum attivitaScelta = filtroAttivita.getValue();
-
     if (aulaScelta == null && docenteScelto == null && attivitaScelta == null) {
         table.setItems(prenotazioni);
         return;
     }
-
     prenotazioniFiltrate.clear();
-
     for (Prenotazione p : prenotazioni) {
         if(Prenotazione.controllaMatch(aulaScelta,docenteScelto,attivitaScelta,p))
             prenotazioniFiltrate.add(p);
@@ -224,40 +221,21 @@ public class LeMiePrenotazioniController {
         Docente docenteScelto = docentePick.getValue();
         TipoAttivitaEnum tipoScelto = tipoAttPick.getValue();
         String denominazione = attivitaText.getText().trim();
-        
-        if (dataScelta.isBefore(LocalDate.now())) {
-            mostraErrore("Data Non Valida");
-            return;
+        String capienza = capMinText.getText();
+        try{
+            String errore = Prenotazione.controllaAttributi(dataScelta,capienza,oraInizio,oraFine,id,aulaScelta,docenteScelto,tipoScelto,denominazione);
+            if (!(errore.equals("giusto")))
+                mostraErrore(errore); 
         }
-        if (!oraFine.isAfter(oraInizio)) {
-            mostraErrore("Orario Non Valido");
-            return;
-        }
-        int capienzaMinima = 0;
-        try {
-            capienzaMinima = Integer.parseInt(capMinText.getText().trim());
-            if (capienzaMinima <= 0) {
-                mostraErrore("Capienza deve essere > 0!");
-                return;
-            }
-        } catch (NumberFormatException e) {
+        catch (NumberFormatException e) {
             mostraErrore("Capienza Non Valida");
             return;
         }
-        if (!aulaScelta.isAttiva()) {
-            mostraErrore("L'aula selezionata è disattiva!");
-            return;
-        }
-        if (!(aulaScelta.soddisfaCapienza(capienzaMinima))) {
-            mostraErrore("Capienza Aula insufficiente!");
-            return;
-        }
-        
         Prenotazione nuova;
-        if (recuperoIdSerie != null) {
-        nuova = new PrenotazioneRicorrente(id, aulaScelta, docenteScelto, tipoScelto, denominazione, capienzaMinima, dataScelta, oraInizio, oraFine,false, recuperoIdSerie, recuperoFineRicorrenza);
-        } else
-            nuova = new Prenotazione(id, aulaScelta, docenteScelto, tipoScelto, denominazione, capienzaMinima, dataScelta, oraInizio, oraFine,false);
+        if (recuperoIdSerie != null)
+            nuova = new PrenotazioneRicorrente(id, aulaScelta, docenteScelto, tipoScelto, denominazione, Integer.parseInt(capienza), dataScelta, oraInizio, oraFine,false, recuperoIdSerie, recuperoFineRicorrenza);
+        else
+            nuova = new Prenotazione(id, aulaScelta, docenteScelto, tipoScelto, denominazione, Integer.parseInt(capienza), dataScelta, oraInizio, oraFine,false);
         
         
         
@@ -280,8 +258,6 @@ public class LeMiePrenotazioniController {
         prenotazioniFiltrate.clear();
         storage.salva(prenotazioni); 
     }
-    
-    
     /**
      * @brief Controlla che la prenotazione modificata abbia ID univoco e non generi sovrapposizioni orarie per aula o docente.
      * @param[in] La prenotazione modificata da verificare rispetto a quelle già esistenti in archivio.
@@ -294,17 +270,10 @@ public class LeMiePrenotazioniController {
                 return false;
         }
         for (Prenotazione p : prenotazioni) {
-            boolean stessoGiorno = p.getData().equals(nuova.getData());
-            boolean orariSovrapposti = nuova.getOraInizio().isBefore(p.getOraFine()) && nuova.getOraFine().isAfter(p.getOraInizio());
-            if (stessoGiorno && orariSovrapposti){
-                if (p.getAula().equals(nuova.getAula())) {
-                    mostraErrore("Aula Già Occupata");
-                    return false;
-                }
-                if (p.getDocente().equals(nuova.getDocente())){
-                    mostraErrore("Docente Impegnato!");
-                    return false;
-                }
+            String msg = Prenotazione.controllaSovrapposizioni(nuova,p);
+            if (!(msg.equals("giusto"))){
+                mostraErrore(msg);
+                return false;
             } 
         }
         return true;

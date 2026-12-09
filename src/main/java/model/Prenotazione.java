@@ -162,4 +162,34 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
         else
             return false;
     }
+    
+    public static String controllaAttributi(LocalDate dataScelta,String capienza , LocalTime oraInizio, LocalTime oraFine,String id, Aula aulaScelta,Docente docenteScelto,TipoAttivitaEnum tipoScelto,String denominazione) throws NumberFormatException{
+        if (dataScelta.isBefore(LocalDate.now()))
+            return "Data Non Valida";
+        if (!oraFine.isAfter(oraInizio))
+            return "Orario Non Valido";
+        int capo = Integer.parseInt(capienza);   // se problemi lancia eccezione catturata nel controller
+        if (capo <= 0)
+                return "Capienza deve essere > 0!";
+        if (!aulaScelta.isAttiva())
+            return "L'aula selezionata è disattiva!";
+        if (!(aulaScelta.soddisfaCapienza(capo)))
+            return "Capienza Aula insufficiente!";
+        
+        return "giusto";   // se return ff è tutto corretto
+    }
+    
+    public static String controllaSovrapposizioni(Prenotazione nuova, Prenotazione p){
+            boolean stessoGiorno = p.getData().equals(nuova.getData());
+            boolean orariSovrapposti = nuova.getOraInizio().isBefore(p.getOraFine()) && nuova.getOraFine().isAfter(p.getOraInizio());
+            if (stessoGiorno && orariSovrapposti){
+                if (p.getAula().equals(nuova.getAula())) {
+                     return "Aula Già Occupata";
+                }
+                if (p.getDocente().equals(nuova.getDocente())){
+                    return "Docente Impegnato!";
+                }
+            }
+            return "giusto";
+    }
 }
