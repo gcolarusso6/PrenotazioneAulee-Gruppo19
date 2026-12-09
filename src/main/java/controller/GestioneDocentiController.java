@@ -11,7 +11,6 @@ import javafx.collections.ObservableList;
 import model.Docente;
 import model.ArchivioStorage;
 import model.FileBinarioStorage;
-import service.*;
 
 /**
  *
@@ -35,7 +34,6 @@ import javafx.util.Duration;
  */
 public class GestioneDocentiController {
     private ArchivioStorage<Docente> storage = new FileBinarioStorage<>("docenti.dat");
-    private DocenteService service;
     @FXML
     private Button add;
 
@@ -118,7 +116,8 @@ public class GestioneDocentiController {
      */
     @FXML
     void aggiungi(ActionEvent event) {
-        if(service.controllaEmail(emailText.getText())){
+        
+        if(Docente.controllaEmail(emailText.getText())){
             mostraErrore("Email non Valida!");                   // verifica che sia un email (sequenza di caratteri + @ + sequenza di caratteri e dominio)
             return;
         }
@@ -154,7 +153,7 @@ public class GestioneDocentiController {
     listFiltrata.clear();
 
     for (Docente o : list) {
-        if(service.controllaMatch(nome,cognome,email, o)){
+        if(Docente.controllaMatch(nome,cognome,email, o)){
             listFiltrata.add(o);
         }
     }
