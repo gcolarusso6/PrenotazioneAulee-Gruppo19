@@ -37,7 +37,7 @@ public class AutenticazioneController {
     @FXML
     private Label errore;
     private PauseTransition pausaErrore;
-    private static final String FXML_CREAZIONE = "/view/CreazionePrenotazioneView.fxml";
+    private static final String FXML_CREAZIONE = "/view/HomeView.fxml";
     
     /**
      * @brief Verifica le credenziali inserite dall'operatore.
@@ -66,6 +66,7 @@ public class AutenticazioneController {
         Scene scene = ((Node) event.getSource()).getScene();
         scene.setRoot(root);
         scene.getWindow().sizeToScene();
+        scene.getWindow().centerOnScreen();
     } catch (IOException | NullPointerException e) {
         mostraErrore("Errore caricamento vista, Impossibile aprire la schermata di HomePage:\n" + e.getMessage());
     }

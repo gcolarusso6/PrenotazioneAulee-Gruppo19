@@ -23,6 +23,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
 import model.ArchivioStorage;
 import model.Aula;
@@ -111,6 +112,11 @@ public class CreazionePrenotazioneViewController implements Initializable {
         
         cbAttivita.getItems().setAll(TipoAttivitaEnum.values());
 
+        //nel textField "capienza" posso inserire solo Interi
+        txtFiltraCapienzaMinima.setTextFormatter(new TextFormatter<>(change ->
+            change.getControlNewText().matches("\\d*") ? change : null
+        ));
+        
         /// se non checko "ricorrente", non si può impostare la data di fine ricorrenza
         dpFineRicorrenza.disableProperty().bind(chbRicorrenza.selectedProperty().not());
 

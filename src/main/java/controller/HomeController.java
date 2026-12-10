@@ -129,6 +129,20 @@ public class HomeController {
      */
     
     @FXML
+    private void logout() {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("/view/AutenticazioneOperatoreView.fxml"));
+            Stage stage = (Stage) contentArea.getScene().getWindow();
+            stage.getScene().setRoot(root);
+            stage.sizeToScene();
+            stage.centerOnScreen();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+    
+    
+    @FXML
     private void esci(){
         //metodo per chiudere l'applicazione
         Stage stage = (Stage) contentArea.getScene().getWindow();

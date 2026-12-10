@@ -28,6 +28,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.util.Duration;
 import model.ArchivioStorage;
@@ -127,9 +128,10 @@ public class PrenotazioniDaRiallocareController implements Initializable {
 
         cbAttivita.getItems().setAll(TipoAttivitaEnum.values());
 
-        lblAlert.setText("");
-        lblAlert.setWrapText(true);
-        txtCodicePrenotazione.setEditable(false);
+        //nel textField "capienza" posso inserire solo Interi
+        txtCapienzaMinima.setTextFormatter(new TextFormatter<>(change ->
+            change.getControlNewText().matches("\\d*") ? change : null
+        ));
 
         /// caricamento dai file
         caricaArchivi();
