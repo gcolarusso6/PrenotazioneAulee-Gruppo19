@@ -34,7 +34,7 @@
 
                 <PasswordField fx:id="password" promptText="Password" />
 
-                <Button fx:id="login" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#autentica" text="Accedi" />
+                <Button fx:id="login" defaultButton="true" maxWidth="1.7976931348623157E308" mnemonicParsing="false" onAction="#autentica" text="Accedi" />
 
                 <Label fx:id="errore" wrapText="true" />
 

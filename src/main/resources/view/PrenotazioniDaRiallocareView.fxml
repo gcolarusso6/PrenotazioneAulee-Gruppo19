@@ -22,7 +22,7 @@
                   <Font name="Georgia" size="24.0" />
                </font>
             </Label>
-            <Label fx:id="lblAlert" prefHeight="52.0" prefWidth="119.0" text="" HBox.hgrow="ALWAYS" />
+            <Label fx:id="lblAlert" prefHeight="52.0" prefWidth="158.0" text="" wrapText="true" HBox.hgrow="ALWAYS" />
             <Label text="Filtra per: ">
                <font>
                   <Font size="14.0" />
@@ -96,7 +96,7 @@
                   <Font size="14.0" />
                </font>
             </Label>
-            <TextField fx:id="txtCodicePrenotazione" />
+            <TextField fx:id="txtCodicePrenotazione" editable="false" />
             <Label text="Capienza Minima:">
                <font>
                   <Font size="14.0" />

@@ -52,11 +52,6 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <Button mnemonicParsing="false" onAction="#ApriCreazionePrenotazione" text="Vai a Creazione Prenotazione →">
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </Button>
                </children>
             </HBox>
          </children>

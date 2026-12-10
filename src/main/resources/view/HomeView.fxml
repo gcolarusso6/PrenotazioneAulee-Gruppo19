@@ -60,7 +60,8 @@
             <Region VBox.vgrow="ALWAYS" />
 
             
-            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#esci" style="-fx-background-color: #E0E0E0;                            -fx-text-fill: #8B3333;                            -fx-cursor: hand;" text="Esci" />
+            <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#logout" style="-fx-background-color: #E0E0E0; -fx-text-fill: #C26D1F; -fx-cursor: hand;" text="LogOut" />
+         <Button maxWidth="Infinity" mnemonicParsing="false" onAction="#esci" style="-fx-background-color: #E0E0E0;                            -fx-text-fill: #8B3333;                            -fx-cursor: hand;" text="Esci" />
 
         </VBox>
     </left>
