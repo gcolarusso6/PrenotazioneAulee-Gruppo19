@@ -342,7 +342,7 @@ public class LeMiePrenotazioniController {
     List<Prenotazione> daRimuovere = new ArrayList<>();
 
         for (Prenotazione c : prenotazioni) {
-            if (Prenotazione.controllaIdSerie(idSel,c))
+            if (PrenotazioneRicorrente.controllaIdSerie(idSel,c))
                 daRimuovere.add(c);
         }
         prenotazioni.removeAll(daRimuovere);
