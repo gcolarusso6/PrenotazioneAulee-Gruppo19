@@ -286,10 +286,19 @@ storageP.salva(daRiallocare);
     @FXML
     void rimuoviAula(ActionEvent event) {
         Aula s = table.getSelectionModel().getSelectedItem();
+        Iterator<Prenotazione> it = prenotazioni.iterator();
+        while (it.hasNext()) {
+        Prenotazione o = it.next();
+        if (o.getAula().equals(s)) {
+            it.remove();          // rimuove dalla lista prenotazioni
+            daRiallocare.add(o);  // aggiunge alla lista da riallocare
+        }
+    }
         list.remove(s);
         reset(null);
         //applicaFiltri(null);
         storage.salva(list);
+
     }
     
     /**
