@@ -28,7 +28,6 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
-import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.util.Duration;
 import model.ArchivioStorage;
@@ -52,8 +51,6 @@ public class PrenotazioniDaRiallocareController implements Initializable {
     private ComboBox<Aula> cbFiltroAulaOriginaria;
     @FXML
     private ComboBox<Docente> cbFiltroDocente;
-    @FXML
-    private Button btnAzzeraFiltri;
 
     @FXML
     private DatePicker dpData;
@@ -73,13 +70,6 @@ public class PrenotazioniDaRiallocareController implements Initializable {
     private ComboBox<TipoAttivitaEnum> cbAttivita;
     @FXML
     private TextField txtNomeAttivita;
-
-    @FXML
-    private Button btnRialloca;
-    @FXML
-    private Button btnCancella;
-    @FXML
-    private Button btnEliminaOccorrenzeFuture;
 
     @FXML
     private TableView<Prenotazione> tvPrenotazioni;
@@ -127,11 +117,6 @@ public class PrenotazioniDaRiallocareController implements Initializable {
         colCapienzaMinima.setCellValueFactory(new PropertyValueFactory<>("capienzaMinima"));
 
         cbAttivita.getItems().setAll(TipoAttivitaEnum.values());
-
-        //nel textField "capienza" posso inserire solo Interi
-        txtCapienzaMinima.setTextFormatter(new TextFormatter<>(change ->
-            change.getControlNewText().matches("\\d*") ? change : null
-        ));
 
         /// caricamento dai file
         caricaArchivi();

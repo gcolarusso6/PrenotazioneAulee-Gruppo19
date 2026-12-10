@@ -225,8 +225,10 @@ public class LeMiePrenotazioniController {
         String capienza = capMinText.getText();
         try{
             String errore = Prenotazione.controllaAttributi(dataScelta,capienza,oraInizio,oraFine,id,aulaScelta,docenteScelto,tipoScelto,denominazione);
-            if (!(errore.equals("giusto")))
+            if (!(errore.equals("giusto"))){
                 mostraErrore(errore); 
+                return;
+            }
         }
         catch (NumberFormatException e) {
             mostraErrore("Capienza Non Valida");
