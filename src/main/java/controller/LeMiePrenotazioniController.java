@@ -362,10 +362,11 @@ public class LeMiePrenotazioniController {
     public void initialize(){
         prenotazioni.addAll(storage.carica());
             // elimino le vecchie prenotazioni che non servono oramai più
-        boolean rimosse = prenotazioni.removeIf(p -> p.getData().isBefore(LocalDate.now()));
+        /*boolean rimosse = prenotazioni.removeIf(p -> p.getData().isBefore(LocalDate.now()));
         if (rimosse) {
         storage.salva(prenotazioni);
         }
+*/
         // gestisco tutti i ComboBox
         ObservableList<Aula> listaAule = FXCollections.observableArrayList(storageAule.carica());
         aulaPick.setItems(listaAule);
@@ -385,6 +386,8 @@ public class LeMiePrenotazioniController {
         for (int ora = 8; ora <= 20; ora++) {
         oraInizioBox.getItems().add(LocalTime.of(ora, 00));
         oraFineBox.getItems().add(LocalTime.of(ora, 00));
+        oraInizioBox.getItems().add(LocalTime.of(ora, 30));
+        oraFineBox.getItems().add(LocalTime.of(ora, 30));
         }
         FXCollections.sort(prenotazioni);
         table.setItems(prenotazioni);

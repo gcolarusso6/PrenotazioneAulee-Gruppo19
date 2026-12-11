@@ -43,7 +43,7 @@ import model.TipoAttivitaEnum;
  *
  * @author noemi
  */
-public class PrenotazioniDaRiallocareController implements Initializable {
+public class DaRiallocareController implements Initializable {
 
     @FXML
     private Label lblAlert;
@@ -55,9 +55,9 @@ public class PrenotazioniDaRiallocareController implements Initializable {
     @FXML
     private DatePicker dpData;
     @FXML
-    private TextField txtOraInizio;
+    private ComboBox<LocalTime> ComboInzio;
     @FXML
-    private TextField txtOraFine;
+    private ComboBox<LocalTime> ComboFine;
     @FXML
     private TextField txtCodicePrenotazione;
     @FXML
@@ -92,6 +92,8 @@ public class PrenotazioniDaRiallocareController implements Initializable {
     private final ArchivioStorage<Aula> storageAule = new FileBinarioStorage<>("aule.dat");
     private final ArchivioStorage<Docente> storageDocenti = new FileBinarioStorage<>("docenti.dat");
     private final ArchivioStorage<Prenotazione> storagePrenotazioni = new FileBinarioStorage<>("prenotazioni.dat");
+    //aggiunto
+    private final ArchivioStorage<Prenotazione> storageDaRiallocare = new FileBinarioStorage<>("daRiallocare.dat");
 
     private List<Aula> elencoAule = new ArrayList<>();
     private List<Docente> elencoDocenti = new ArrayList<>();
@@ -118,6 +120,14 @@ public class PrenotazioniDaRiallocareController implements Initializable {
 
         cbAttivita.getItems().setAll(TipoAttivitaEnum.values());
 
+        List<LocalTime> orari = new ArrayList<>();
+        for (int h = 8; h <= 20; h++) {
+            orari.add(LocalTime.of(h, 0));
+            orari.add(LocalTime.of(h, 30));
+        }
+        ComboInzio.getItems().setAll(orari);
+        ComboFine.getItems().setAll(orari);
+
         /// caricamento dai file
         caricaArchivi();
 
@@ -132,6 +142,42 @@ public class PrenotazioniDaRiallocareController implements Initializable {
         if (tvPrenotazioni.getItems().isEmpty()) {
             lblAlert.setText("Nessuna prenotazione da riallocare presente.");
         }
+    }
+        // [MODIFICATO] Carica separatamente prenotazioni.dat e daRiallocare.dat invece di dividerli da un solo file
+        private void caricaArchivi() {
+
+        elencoAule = storageAule.carica();
+
+        elencoDocenti = storageDocenti.carica();
+
+        prenotazioniEffettive =
+                new ArrayList<>(storagePrenotazioni.carica());
+
+        prenotazioniDaRiallocare =
+                new ArrayList<>(storageDaRiallocare.carica());
+
+        cbFiltroAulaOriginaria.getItems().setAll(elencoAule);
+
+        cbAula.getItems().setAll(
+                Aula.filtraAttive(elencoAule));
+
+        cbFiltroDocente.getItems().setAll(elencoDocenti);
+
+        cbDocente.getItems().setAll(elencoDocenti);
+    }
+
+    // [MODIFICATO] Salva separatamente prenotazioniEffettive e prenotazioniDaRiallocare nei rispettivi file
+    private boolean salvaPrenotazioni() {
+
+        boolean salvateEffettive =
+                storagePrenotazioni.salva(
+                        prenotazioniEffettive) != null;
+
+        boolean salvateDaRiallocare =
+                storageDaRiallocare.salva(
+                        prenotazioniDaRiallocare) != null;
+
+        return salvateEffettive && salvateDaRiallocare;
     }
 
     /**
@@ -174,10 +220,16 @@ public class PrenotazioniDaRiallocareController implements Initializable {
 
         /// controllo data, ora inizio e fine
         LocalDate nuovaData = dpData.getValue();
-        LocalTime inizio = Prenotazione.parseOrario(txtOraInizio.getText());
-        LocalTime fine = Prenotazione.parseOrario(txtOraFine.getText());
+        LocalTime inizio = ComboInzio.getValue();
+        LocalTime fine = ComboFine.getValue();
+
         if (nuovaData == null || inizio == null || fine == null || !inizio.isBefore(fine)) {
             mostraErrore("Specifica data e fascia oraria valide.");
+            return;
+        }
+        // [MODIFICATO] Blocco della riallocazione in una data passata
+        if (nuovaData.isBefore(LocalDate.now())) {
+            mostraErrore( "Non puoi riallocare una prenotazione " + "in una data passata.");
             return;
         }
 
@@ -307,51 +359,17 @@ public class PrenotazioniDaRiallocareController implements Initializable {
         aggiornaTabella();
         mostraSuccesso("Occorrenze future eliminate.");
     }
-
-    /// Inizio metodi di utilità interni
-
-    /**
-     * @brief Carica gli archivi da file e divide le prenotazioni in effettive e da riallocare.
-     */
-    private void caricaArchivi() {
-        this.elencoAule = storageAule.carica();
-        this.elencoDocenti = storageDocenti.carica();
-
-        this.prenotazioniEffettive = new ArrayList<>();
-        this.prenotazioniDaRiallocare = new ArrayList<>();
-        for (Prenotazione p : storagePrenotazioni.carica()) {
-            if (p == null) {
-                continue;
-            }
-            if (p.isDaRiallocare()) {
-                prenotazioniDaRiallocare.add(p);
-            } else {
-                prenotazioniEffettive.add(p);
-            }
-        }
-
-        cbFiltroAulaOriginaria.getItems().setAll(elencoAule);
-        cbAula.getItems().setAll(Aula.filtraAttive(elencoAule));
-        cbFiltroDocente.getItems().setAll(elencoDocenti);
-        cbDocente.getItems().setAll(elencoDocenti);
-    }
-
-    /**
-     * @brief Riunisce prenotazioni effettive e da riallocare e le salva su file.
-     */
-    private boolean salvaPrenotazioni() {
-        List<Prenotazione> tutte = new ArrayList<>(prenotazioniEffettive);
-        tutte.addAll(prenotazioniDaRiallocare);
-        return storagePrenotazioni.salva(tutte) != null;
-    }
-
     private boolean daEliminare(Prenotazione p, Prenotazione selezionata, LocalDate dataRif, String idSerie) {
-        if (p.getData() == null || dataRif == null || p.getData().isBefore(dataRif)) {
+         // [MODIFICATO] Aggiunto controllo p == null per evitare NullPointerException su p.getData()
+        if (p == null || p.getData() == null || dataRif == null || p.getData().isBefore(dataRif)) {
             return false;
         }
+
         if (idSerie != null) {
+
             return PrenotazioneRicorrente.controllaIdSerie(idSerie, p);
         }
+
         return p.equals(selezionata);
     }
 
@@ -390,8 +408,8 @@ public class PrenotazioniDaRiallocareController implements Initializable {
             return;
         }
         dpData.setValue(p.getData());
-        txtOraInizio.setText(p.getOraInizio() != null ? p.getOraInizio().format(TIME_FMT) : "");
-        txtOraFine.setText(p.getOraFine() != null ? p.getOraFine().format(TIME_FMT) : "");
+        ComboInzio.setValue(p.getOraInizio());
+        ComboFine.setValue(p.getOraFine());
         txtCodicePrenotazione.setText(p.getId());
         txtCapienzaMinima.setText(String.valueOf(p.getCapienzaMinima()));
         cbAula.setValue(p.getAula() != null && p.getAula().isAttiva() ? p.getAula() : null);
@@ -406,8 +424,8 @@ public class PrenotazioniDaRiallocareController implements Initializable {
     private void pulisciForm() {
         tvPrenotazioni.getSelectionModel().clearSelection();
         dpData.setValue(null);
-        txtOraInizio.clear();
-        txtOraFine.clear();
+        ComboInzio.setValue(null);
+        ComboFine.setValue(null);
         txtCodicePrenotazione.clear();
         txtCapienzaMinima.clear();
         cbAula.setValue(null);

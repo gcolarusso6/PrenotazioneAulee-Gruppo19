@@ -6,25 +6,38 @@
 package controller;
 
 import java.io.IOException;
+import java.time.LocalDate;
+import javafx.collections.FXCollections;
+import javafx.collections.ObservableList;
 
 import javafx.fxml.FXML;
 import javafx.fxml.FXMLLoader;
 import javafx.scene.Parent;
 import javafx.scene.layout.StackPane;
 import javafx.stage.Stage;
+import model.ArchivioStorage;
+import model.FileBinarioStorage;
+import model.Prenotazione;
 
 /**
  *
  * @author aless
  */
 public class HomeController {
-    
+    private ArchivioStorage<Prenotazione> storage = new FileBinarioStorage<>("prenotazioni.dat");
+    private ObservableList<Prenotazione> prenotazioni = FXCollections.observableArrayList();
     @FXML
     private StackPane contentArea;
     
     @FXML
     public void initialize(){
         mostraHome();
+        prenotazioni.addAll(storage.carica());
+            // elimino le vecchie prenotazioni che non servono oramai più
+        boolean rimosse = prenotazioni.removeIf(p -> p.getData().isBefore(LocalDate.now()));
+        if (rimosse) {
+        storage.salva(prenotazioni);
+        }
     }
     
         /**
