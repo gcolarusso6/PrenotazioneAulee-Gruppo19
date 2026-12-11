@@ -78,7 +78,7 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="txtOraInizio" prefHeight="26.0" prefWidth="68.0" />
+                  <ComboBox fx:id="comboInizio" layoutX="76.0" layoutY="10.0" prefHeight="36.0" prefWidth="102.0" />
                </children>
             </HBox>
             <HBox alignment="CENTER" prefHeight="26.0" prefWidth="155.0">
@@ -88,7 +88,7 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <TextField fx:id="txtOraFine" prefHeight="26.0" prefWidth="68.0" />
+                  <ComboBox fx:id="comboFine" prefHeight="36.0" prefWidth="97.0" />
                </children>
             </HBox>
             <Label text="Codice Prenotazione: ">
