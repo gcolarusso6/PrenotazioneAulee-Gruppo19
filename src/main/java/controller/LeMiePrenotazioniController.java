@@ -362,10 +362,11 @@ public class LeMiePrenotazioniController {
     public void initialize(){
         prenotazioni.addAll(storage.carica());
             // elimino le vecchie prenotazioni che non servono oramai più
-        boolean rimosse = prenotazioni.removeIf(p -> p.getData().isBefore(LocalDate.now()));
+        /*boolean rimosse = prenotazioni.removeIf(p -> p.getData().isBefore(LocalDate.now()));
         if (rimosse) {
         storage.salva(prenotazioni);
         }
+*/
         // gestisco tutti i ComboBox
         ObservableList<Aula> listaAule = FXCollections.observableArrayList(storageAule.carica());
         aulaPick.setItems(listaAule);

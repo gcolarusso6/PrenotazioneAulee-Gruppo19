@@ -9,6 +9,7 @@ import javafx.beans.binding.BooleanBinding;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.Docente;
+import model.Prenotazione;
 import model.ArchivioStorage;
 import model.FileBinarioStorage;
 
@@ -34,6 +35,7 @@ import javafx.util.Duration;
  */
 public class GestioneDocentiController {
     private ArchivioStorage<Docente> storage = new FileBinarioStorage<>("docenti.dat");
+    private ArchivioStorage<Prenotazione> storageP = new FileBinarioStorage<>("prenotazioni.dat");
     @FXML
     private Button add;
 
@@ -83,6 +85,7 @@ public class GestioneDocentiController {
     @FXML
     private TableView<Docente> table;
     private ObservableList<Docente> list = FXCollections.observableArrayList();
+    private ObservableList<Prenotazione> listP = FXCollections.observableArrayList();
     private ObservableList<Docente> listFiltrata = FXCollections.observableArrayList(); 
     
     
@@ -202,9 +205,16 @@ public class GestioneDocentiController {
     @FXML
     void rimuovi(ActionEvent event) {
         Docente s = table.getSelectionModel().getSelectedItem();
+        for (Prenotazione o : listP){
+            if (o.getDocente().equals(s)){
+                mostraErrore("Il docente ha delle prenotazioni!!!");
+                return;
+            }
+        }
         list.remove(s);
         resetFiltri(null);
         storage.salva(list);
+        return;  
     }
     
     /**
@@ -214,6 +224,7 @@ public class GestioneDocentiController {
      */
     @FXML
     public void initialize(){
+        listP.addAll(storageP.carica());
         list.addAll(storage.carica());
         FXCollections.sort(list);         // elenco ordinato secondo la compareTo di Docente
         table.setItems(list);
