@@ -329,6 +329,9 @@ storageP.salva(daRiallocare);
         capienzaText.setTextFormatter(new TextFormatter<>(change ->
             change.getControlNewText().matches("\\d*") ? change : null
         ));
+        capienzaFiltro.setTextFormatter(new TextFormatter<>(change ->
+            change.getControlNewText().matches("\\d*") ? change : null
+        ));
 
         BooleanBinding ex = nomeText.textProperty().isEmpty()
         .or(codiceText.textProperty().isEmpty()).or(capienzaText.textProperty().isEmpty())
