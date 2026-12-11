@@ -2,7 +2,7 @@
 
 <ClassDiagram name="ciao">
   <ClassDiagramComponents>
-    <Class name="GestioneDocentiController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="1441.0" yPosition="26.0">
+    <Class name="GestioneDocentiController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="319.0" yPosition="637.0">
       <Fields>
         <Field name="docenti" type="List&lt;Docente&gt;" visibility="private"/>
         <Field name="add" type="Button" visibility="private"/>
@@ -30,7 +30,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="AutenticazioneController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="808.0" yPosition="610.0">
+    <Class name="AutenticazioneController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="629.0" yPosition="250.0">
       <Fields>
         <Field name="login" type="Button" visibility="private"/>
       </Fields>
@@ -41,7 +41,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="RichiesteDocentiController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="364.0" yPosition="7.0">
+    <Class name="RichiesteDocentiController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="309.0" yPosition="7.0">
       <Fields>
         <Field name="FXML_CREAZIONE" type="String" visibility="private"/>
         <Field name="LINK_RISPOSTE" type="String" visibility="private"/>
@@ -56,7 +56,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="CreaPreneotazioniController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="-17.0" yPosition="610.0">
+    <Class name="CreaPreneotazioniController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="-18.0" yPosition="394.0">
       <Fields>
         <Field name="btnConferma" type="Button" visibility="private"/>
         <Field name="btnApplicaFiltri" type="Button" visibility="private"/>
@@ -81,7 +81,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="PrenotazioniDaRiallocareController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="689.0" yPosition="7.0">
+    <Class name="PrenotazioniDaRiallocareController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="629.0" yPosition="7.0">
       <Fields>
         <Field name="rialloca" type="Button" visibility="private"/>
         <Field name="prenotazioniDaRiallocare" type="List&lt;Prenotazione&gt;" visibility="private"/>
@@ -103,7 +103,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="CalendarioDocentiController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="517.0" yPosition="850.0">
+    <Class name="CalendarioDocentiController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="319.0" yPosition="497.0">
       <Fields>
         <Field name="docenteCombo" type="ComboBox" visibility="private"/>
       </Fields>
@@ -114,7 +114,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="VisualizzaAuleController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="329.0" yPosition="204.0">
+    <Class name="VisualizzaAuleController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="-18.0" yPosition="663.0">
       <Fields>
         <Field name="settPrec" type="Button" visibility="private"/>
         <Field name="azzera" type="Button" visibility="private"/>
@@ -142,7 +142,7 @@
         <Method name="aggiornaCalendario" returnType="void" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="Prenotazione" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="1125.0" yPosition="223.0">
+    <Class name="Prenotazione" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="1087.0" yPosition="637.0">
       <Fields>
         <Field name="id" type="String" visibility="private"/>
         <Field name="aula" type="Aula" visibility="private"/>
@@ -203,7 +203,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="Aula" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="788.0" yPosition="746.0">
+    <Class name="Aula" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="1472.0" yPosition="7.0">
       <Fields>
         <Field name="codice" type="String" visibility="private"/>
         <Field name="nome" type="String" visibility="private"/>
@@ -259,7 +259,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="PrenotazioneRicorrente" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="1241.0" yPosition="731.0">
+    <Class name="PrenotazioneRicorrente" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="1297.0" yPosition="497.0">
       <Fields>
         <Field name="idSerie" type="String" visibility="private"/>
         <Field name="dataFine" type="LocalDate" visibility="private"/>
@@ -269,7 +269,7 @@
       </Constructors>
       <Methods/>
     </Class>
-    <Class name="LeMiePrenotazioniController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="1896.0" yPosition="204.0">
+    <Class name="LeMiePrenotazioniController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="620.0" yPosition="383.0">
       <Fields>
         <Field name="prenotazioni" type="List&lt;Prenotazione&gt;" visibility="private"/>
         <Field name="custom" type="Button" visibility="private"/>
@@ -303,7 +303,7 @@
         </Method>
       </Methods>
     </Class>
-    <Class name="FileBinarioStorage" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="819.0" yPosition="309.0">
+    <Class name="FileBinarioStorage" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="1170.0" yPosition="299.0">
       <Fields>
         <Field name="nomeFile" type="String" visibility="private"/>
       </Fields>
@@ -319,7 +319,7 @@
         <Method name="carica" returnType="List&lt;T&gt;" visibility="public"/>
       </Methods>
     </Class>
-    <Class name="GestioneAuleController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="554.0" yPosition="345.0">
+    <Class name="GestioneAuleController" package="it.unisa.diem.oop.prenotazioniAuleG19.controller" visibility="public" xPosition="335.0" yPosition="164.0">
       <Fields>
         <Field name="aule" type="List&lt;Aula&gt;" visibility="private"/>
         <Field name="custom" type="Button" visibility="private"/>
@@ -386,7 +386,7 @@
         </Method>
       </Methods>
     </Class>
-    <Interface name="ArchivioStorage" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="554.0" yPosition="223.0">
+    <Interface name="ArchivioStorage" package="it.unisa.diem.oop.prenotazioniAuleG19.model" visibility="public" xPosition="1153.0" yPosition="170.0">
       <Methods>
         <Method name="salva" returnType="List&lt;T&gt;" visibility="public">
           <Argument type="List&lt;T&gt;" name="dati"/>
