@@ -22,6 +22,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.util.Duration;
 import model.*;
@@ -344,7 +345,7 @@ public class LeMiePrenotazioniController {
     List<Prenotazione> daRimuovere = new ArrayList<>();
 
         for (Prenotazione c : prenotazioni) {
-            if (Prenotazione.controllaIdSerie(idSel,c))
+            if (PrenotazioneRicorrente.controllaIdSerie(idSel,c))
                 daRimuovere.add(c);
         }
         prenotazioni.removeAll(daRimuovere);
@@ -375,6 +376,11 @@ public class LeMiePrenotazioniController {
         ObservableList<TipoAttivitaEnum> tipi = FXCollections.observableArrayList(TipoAttivitaEnum.values());
         tipoAttPick.setItems(tipi);
         filtroAttivita.setItems(tipi);
+        
+        //nel textField "capienza" posso inserire solo Interi
+        capMinText.setTextFormatter(new TextFormatter<>(change ->
+            change.getControlNewText().matches("\\d*") ? change : null
+        ));
 
         for (int ora = 8; ora <= 20; ora++) {
         oraInizioBox.getItems().add(LocalTime.of(ora, 00));

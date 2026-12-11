@@ -20,6 +20,7 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
 import model.ArchivioStorage;
 import model.FileBinarioStorage;
@@ -323,6 +324,11 @@ storageP.salva(daRiallocare);
         boolean att = r.getValue().isAttiva();    // controllo se la singola Aula è attiva o meno
         return new SimpleStringProperty(att ? "Attiva" : "Disattiva");
         });
+        
+        //nel textField "capienza" posso inserire solo Interi
+        capienzaText.setTextFormatter(new TextFormatter<>(change ->
+            change.getControlNewText().matches("\\d*") ? change : null
+        ));
 
         BooleanBinding ex = nomeText.textProperty().isEmpty()
         .or(codiceText.textProperty().isEmpty()).or(capienzaText.textProperty().isEmpty())

@@ -26,9 +26,11 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.GridPane;
+import javafx.scene.layout.StackPane;
 import javafx.scene.layout.VBox;
 import javafx.util.Duration;
 
@@ -161,19 +163,20 @@ public class VisualizzaAuleController {
     @FXML
     void prenotaOra(ActionEvent event) {
         Aula aulaScelta = table.getSelectionModel().getSelectedItem();
-    try {
-        FXMLLoader loader = new FXMLLoader(getClass().getResource(FXML_CREAZIONE));
-        Parent root = loader.load();    // instanzio la VIEW
-        CreazionePrenotazioneViewController controller = loader.getController();
-        controller.setAulaScelta(aulaScelta);   // chiamo metodo al controller per selezionare l'Aula desiderata
+        try {
+            FXMLLoader loader = new FXMLLoader(getClass().getResource(FXML_CREAZIONE));
+            Parent root = loader.load();    // instanzio la VIEW
+            CreazionePrenotazioneViewController controller = loader.getController();
+            controller.setAulaScelta(aulaScelta);   // chiamo metodo al controller per selezionare l'Aula desiderata
 
-        Scene scene = ((Node) event.getSource()).getScene();
-        scene.setRoot(root);
-        scene.getWindow().sizeToScene();
-    } catch (IOException | NullPointerException e) {
-        mostraErrore("Errore caricamento vista");
+            Scene scene = ((Node) event.getSource()).getScene();
+
+            StackPane contentArea = (StackPane) scene.lookup("#contentArea");
+            contentArea.getChildren().setAll(root);
+        } catch (IOException | NullPointerException e) {
+            mostraErrore("Errore caricamento vista");
+        }
     }
-}
     @FXML
     void rigaCliccata(MouseEvent event) {
         aggiornaCalendario();
@@ -254,6 +257,11 @@ public class VisualizzaAuleController {
         boolean occupata = isOccupataAdesso(r.getValue());  // verifico se la singola aula è occupata adesso
         return new SimpleStringProperty(occupata ? "Occupata" : "Disponibile");
         });
+        
+        //nel textField "capienza" posso inserire solo Interi
+        capienzaFiltro.setTextFormatter(new TextFormatter<>(change ->
+            change.getControlNewText().matches("\\d*") ? change : null
+        ));
         
         prenota.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());  // il bottone prenota ora attivo solo se viene selezionata un'aula
     }

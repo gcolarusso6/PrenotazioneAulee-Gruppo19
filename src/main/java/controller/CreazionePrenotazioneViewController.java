@@ -9,8 +9,6 @@ import java.util.UUID;
 import java.net.URL;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.ResourceBundle;
@@ -25,8 +23,8 @@ import javafx.scene.control.Label;
 import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
+import javafx.scene.control.TextFormatter;
 import javafx.scene.control.cell.PropertyValueFactory;
-import javafx.util.Duration;
 import model.ArchivioStorage;
 import model.Aula;
 import model.Docente;
@@ -34,6 +32,7 @@ import model.FileBinarioStorage;
 import model.Prenotazione;
 import model.PrenotazioneRicorrente;
 import model.TipoAttivitaEnum;
+import javafx.util.Duration;
 
 /**
  * FXML Controller class
@@ -92,9 +91,6 @@ public class CreazionePrenotazioneViewController implements Initializable {
     private List<Aula> elencoAule = new ArrayList<>();
     private List<Prenotazione> prenotazioni = new ArrayList<>();
     
-/// formatto in modo che accetti sia "9:00" che "09:00"
-    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("H:mm");
-    
     private PauseTransition pausaErrore;
 
     /**
@@ -116,6 +112,11 @@ public class CreazionePrenotazioneViewController implements Initializable {
         
         cbAttivita.getItems().setAll(TipoAttivitaEnum.values());
 
+        //nel textField "capienza" posso inserire solo Interi
+        txtFiltraCapienzaMinima.setTextFormatter(new TextFormatter<>(change ->
+            change.getControlNewText().matches("\\d*") ? change : null
+        ));
+        
         /// se non checko "ricorrente", non si può impostare la data di fine ricorrenza
         dpFineRicorrenza.disableProperty().bind(chbRicorrenza.selectedProperty().not());
 
@@ -146,16 +147,15 @@ public class CreazionePrenotazioneViewController implements Initializable {
 
         /// prendo i dati dai textfield dei filtri
         LocalDate data = dpFiltraData.getValue();
-        LocalTime inizio = parseOrario(txtFiltraOraInizio.getText());
-        LocalTime fine = parseOrario(txtFiltraOraFine.getText());
+        LocalTime inizio = Prenotazione.parseOrario(txtFiltraOraInizio.getText());
+        LocalTime fine = Prenotazione.parseOrario(txtFiltraOraFine.getText());
 
         int capienzaMin = 0;
-        /// trim serve per rimuovere gli spazi dal textfield
         String capienzaText = txtFiltraCapienzaMinima.getText().trim();
         if (!capienzaText.isEmpty()) {
             try {
-                capienzaMin = Integer.parseInt(capienzaText);
-                if (capienzaMin < 0) {
+                capienzaMin = Aula.verificaCapienzaMinima(capienzaText);
+                if (capienzaMin == -1) {
                     mostraErrore("La capienza minima deve essere positiva.");
                     return;
                 }
@@ -165,11 +165,10 @@ public class CreazionePrenotazioneViewController implements Initializable {
             }
         }
 
-        /// Applicazione filtri sulla lista completa delle aule
-        List<Aula> risultato = new ArrayList<>();
-
-        boolean filtraPerOrario = (data != null || !txtFiltraOraInizio.getText().trim().isEmpty() || !txtFiltraOraFine.getText().trim().isEmpty());
-
+        boolean filtraPerOrario = (data != null
+                || !txtFiltraOraInizio.getText().trim().isEmpty()
+                || !txtFiltraOraFine.getText().trim().isEmpty());
+        
         if (filtraPerOrario) {
             if (data == null || inizio == null || fine == null) {
                 mostraErrore("Per filtrare la disponibilità inserisci data, inizio e fine (es. 09:00).");
@@ -181,15 +180,9 @@ public class CreazionePrenotazioneViewController implements Initializable {
             }
         }
 
-        for (Aula a : elencoAule) {
-            if (!a.isAttiva() || a.getCapienza() < capienzaMin) {
-                continue;
-            }
-            if (filtraPerOrario && !isAulaLibera(a, data, inizio, fine)) {
-                continue;
-            }
-            risultato.add(a);
-        }
+        /// Applicazione filtri tramite il model
+        List<Aula> risultato = Prenotazione.filtraAuleDisponibili(
+                elencoAule, prenotazioni, capienzaMin, data, inizio, fine, filtraPerOrario);
 
         /// aggiorna le aule filtrate
         cbAula.getItems().setAll(risultato);
@@ -236,8 +229,8 @@ public class CreazionePrenotazioneViewController implements Initializable {
 
         /// controllo data, ora e fine
         LocalDate dataInizio = dpFiltraData.getValue();
-        LocalTime inizio = parseOrario(txtFiltraOraInizio.getText());
-        LocalTime fine = parseOrario(txtFiltraOraFine.getText());
+        LocalTime inizio = Prenotazione.parseOrario(txtFiltraOraInizio.getText());
+        LocalTime fine = Prenotazione.parseOrario(txtFiltraOraFine.getText());
         if (dataInizio == null || inizio == null || fine == null || !inizio.isBefore(fine)) {
             mostraErrore("Specifica data e fascia oraria valide.");
             return;
@@ -256,8 +249,8 @@ public class CreazionePrenotazioneViewController implements Initializable {
         String capienzaText = txtFiltraCapienzaMinima.getText().trim();
         if (!capienzaText.isEmpty()) {
             try {
-                capienzaMin = Integer.parseInt(capienzaText);
-                if (capienzaMin < 0) {
+                capienzaMin = Aula.verificaCapienzaMinima(capienzaText);
+                if (capienzaMin == -1) {
                     mostraErrore("La capienza minima deve essere positiva.");
                     return;
                 }
@@ -274,29 +267,24 @@ public class CreazionePrenotazioneViewController implements Initializable {
         /// controllo che tipo di prenotazione è (normale o ricorrente)
         List<LocalDate> dateDaPrenotare = new ArrayList<>();
         LocalDate dataFine = null;
+        
         if (chbRicorrenza.isSelected()) {
             dataFine = dpFineRicorrenza.getValue();
-            if (dataFine == null || dataFine.isBefore(dataInizio)) {
+            dateDaPrenotare = PrenotazioneRicorrente.generaDateSettimanali(dataInizio, dataFine);
+            if (dateDaPrenotare.isEmpty()) {
                 mostraErrore("La data di fine ricorrenza deve essere uguale o successiva alla data iniziale.");
                 return;
             }
-            LocalDate corrente = dataInizio;
-            while (!corrente.isAfter(dataFine)) {
-                dateDaPrenotare.add(corrente);
-                /// funzione già presente in java, aggiunge una settimana al tipo data
-                corrente = corrente.plusWeeks(1);
-            }
         } else {
-            /// Se non è ricorrente, aggiungo solo 1 data
             dateDaPrenotare.add(dataInizio);
         }
 
         for (LocalDate d : dateDaPrenotare) {
-            if (!isAulaLibera(aulaSelezionata, d, inizio, fine)) {
+            if (!Prenotazione.isAulaLibera(prenotazioni, aulaSelezionata, d, inizio, fine)) {
                 mostraErrore("Conflitto: aula già occupata in data " + d + ".");
                 return;
             }
-            if (!isDocenteLibero(docente, d, inizio, fine)) {
+            if (!Prenotazione.isDocenteLibero(prenotazioni, docente, d, inizio, fine)) {
                 mostraErrore("Conflitto: il docente è già impegnato in un'altra aula in data " + d + ".");
                 return;
             }
@@ -335,55 +323,7 @@ public class CreazionePrenotazioneViewController implements Initializable {
      * @brief Carica tutte le aule attive senza filtri.
      */
     private void caricaAuleAttive() {
-        List<Aula> attive = new ArrayList<>();
-        for (Aula a : elencoAule) {
-            if (a.isAttiva()) {
-                attive.add(a);
-            }
-        }
-        cbAula.getItems().setAll(attive);
-    }
-
-    /**
-     * @brief Controlla se l'aula è libera nella data e fascia oraria indicate.
-     * 
-     * @param aula Aula di cui verificare la disponibilità.
-     * @param data Data della prenotazione da controllare.
-     * @param inizio Orario di inizio della fascia richiesta.
-     * @param fine Orario di fine della fascia richiesta.
-     * @return true se l'aula è libera nella fascia oraria indicata, false in caso di conflitto.
-     */
-    private boolean isAulaLibera(Aula aula, LocalDate data, LocalTime inizio, LocalTime fine) {
-        for (Prenotazione p : prenotazioni) {
-            if (p.getAula() == null) {
-                continue;
-            }
-
-            if (p.getAula().getCodice().equals(aula.getCodice()) && p.getData().equals(data)) {
-                boolean siSovrappone = inizio.isBefore(p.getOraFine()) && fine.isAfter(p.getOraInizio());
-                if (siSovrappone) {
-                    return false;
-                }
-            }
-        }
-        return true;
-    }
-
-    /**
-     * @brief Converte una stringa in un oggetto LocalTime utilizzando il formatter @c TIME_FMT.
-     * 
-     * @param testo Stringa contenente l'orario da convertire.
-     * @return LocalTime corrispondente, oppure null se il testo è vuoto o non valido.
-     */
-    private LocalTime parseOrario(String testo) {
-        if (testo == null || testo.trim().isEmpty()) {
-            return null;
-        }
-        try {
-            return LocalTime.parse(testo.trim(), TIME_FMT);
-        } catch (DateTimeParseException e) {
-            return null;
-        }
+        cbAula.getItems().setAll(Aula.filtraAttive(elencoAule));
     }
 
     /// metodi per pulire le varie sezioni (dopo averle usate)
@@ -439,32 +379,6 @@ public class CreazionePrenotazioneViewController implements Initializable {
     private void mostraSuccesso(String msg) {
         lblAlert.setStyle("-fx-text-fill: #2e7d32;");
         lblAlert.setText(msg);
-    }
-    
-    /**
-    * @brief Controlla se il docente è libero nella data e fascia oraria indicate.
-    *
-    * @param docente Docente di cui verificare la disponibilità.
-    * @param data Data della prenotazione da controllare.
-    * @param inizio Orario di inizio della fascia richiesta.
-    * @param fine Orario di fine della fascia richiesta.
-    * @return true se il docente è libero nella fascia oraria indicata, false in caso di conflitto.
-    */
-   private boolean isDocenteLibero(Docente docente, LocalDate data, LocalTime inizio, LocalTime fine) {
-       for (Prenotazione p : prenotazioni) {
-           if (p.getDocente() == null || p.getDocente().getEmail() == null) {
-               continue;
-           }
-
-           boolean stessoDocente = p.getDocente().getEmail().equalsIgnoreCase(docente.getEmail());
-           if (stessoDocente && p.getData().equals(data)) {
-               boolean siSovrappone = inizio.isBefore(p.getOraFine()) && fine.isAfter(p.getOraInizio());
-               if (siSovrappone) {
-                   return false;
-               }
-           }
-       }
-       return true;
     }
    
    /**

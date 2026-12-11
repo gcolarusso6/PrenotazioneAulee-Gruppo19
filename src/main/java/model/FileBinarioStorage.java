@@ -57,7 +57,13 @@ public class FileBinarioStorage<T extends Serializable> implements ArchivioStora
         }
 
         try (ObjectInputStream ois = new ObjectInputStream(new FileInputStream(file))) {
-            return (List<T>) ois.readObject();
+            List<T> dati = (List<T>) ois.readObject();
+            //se il file è vuoto, returna un nuovo arrayList anzicché "dati"
+            if (dati == null) {
+                return new ArrayList<>();
+            }
+            dati.removeIf(java.util.Objects::isNull);
+            return dati;
         } catch (IOException | ClassNotFoundException e) {
             System.err.println("Errore durante il caricamento del file: " + e.getMessage());
             return new ArrayList<>();

@@ -6,6 +6,8 @@
 package model;
 
 import java.io.Serializable;
+import java.util.ArrayList;
+import java.util.List;
 
 /**
  *
@@ -108,5 +110,32 @@ public class Aula implements Serializable {
         }
         else
             return false;
+    }
+
+    /**
+     * @brief Verifica se l'aula è attiva e soddisfa la capienza minima richiesta.
+     * @param capienzaMin Capienza minima richiesta.
+     * @return true se l'aula è attiva e ha capienza sufficiente, false altrimenti.
+     */
+    public boolean soddisfaRequisiti(int capienzaMin) {
+        return this.isAttiva() && this.soddisfaCapienza(capienzaMin);
+    }
+
+    /**
+     * @brief Restituisce la lista delle sole aule attive.
+     * @param elencoAule Lista completa delle aule.
+     * @return Lista contenente solo le aule attive (vuota se elencoAule è null).
+     */
+    public static List<Aula> filtraAttive(List<Aula> elencoAule) {
+        List<Aula> attive = new ArrayList<>();
+        if (elencoAule == null) {
+            return attive;
+        }
+        for (Aula a : elencoAule) {
+            if (a != null && a.isAttiva()) {
+                attive.add(a);
+            }
+        }
+        return attive;
     }
 }

@@ -52,11 +52,6 @@
                         <Font size="14.0" />
                      </font>
                   </Label>
-                  <Button maxWidth="-Infinity" mnemonicParsing="false" onAction="#ApriCreazionePrenotazione" prefHeight="35.0" prefWidth="393.0" text="Vai a Creazione Prenotazione →">
-                     <font>
-                        <Font size="14.0" />
-                     </font>
-                  </Button>
                </children>
             </HBox>
          </children>
