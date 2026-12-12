@@ -42,9 +42,9 @@
    <center>
       <TableView fx:id="table" prefHeight="200.0" prefWidth="200.0" BorderPane.alignment="CENTER">
         <columns>
-          <TableColumn fx:id="cognomeClm" prefWidth="75.0" text="Cognome" />
-          <TableColumn fx:id="nomeClm" prefWidth="75.0" text="Nome" />
-            <TableColumn fx:id="emailClm" prefWidth="75.0" text="Email" />
+          <TableColumn fx:id="cognomeClm" onEditCommit="#modifica" prefWidth="75.0" text="Cognome" />
+          <TableColumn fx:id="nomeClm" onEditCommit="#modifica" prefWidth="75.0" text="Nome" />
+            <TableColumn fx:id="emailClm" onEditCommit="#modifica" prefWidth="75.0" text="Email" />
         </columns>
          <columnResizePolicy>
             <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
@@ -84,12 +84,17 @@
                         <Font size="13.0" />
                      </font>
                   </Button>
-                  <Button fx:id="custom" mnemonicParsing="false" onAction="#modifica" text="Modifica Dati Docente">
+                  <Button fx:id="delete" mnemonicParsing="false" onAction="#rimuovi" text="Elimina Docente">
                      <font>
                         <Font size="13.0" />
                      </font>
                   </Button>
-                  <Button fx:id="delete" mnemonicParsing="false" onAction="#rimuovi" text="Elimina Docente">
+                  <Button fx:id="custom" mnemonicParsing="false" onAction="#modificaD" text="Modifica Dati Docente">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
+                  <Button fx:id="annulla" layoutX="27.0" layoutY="38.0" mnemonicParsing="false" onAction="#annulla" text="Annulla Modifiche">
                      <font>
                         <Font size="13.0" />
                      </font>
