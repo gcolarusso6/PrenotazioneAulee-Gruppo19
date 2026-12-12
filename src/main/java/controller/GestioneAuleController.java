@@ -371,6 +371,10 @@ private void mostraErrore(String testo) {
         //nel textField "capienza" posso inserire solo Interi
         /*capienzaText.setTextFormatter(new TextFormatter<>(change ->
             change.getControlNewText().matches("\\d*") ? change : null
+        ));
+        capienzaFiltro.setTextFormatter(new TextFormatter<>(change ->
+            change.getControlNewText().matches("\\d*") ? change : null
+        ));
         ));*/
         
         annulla.disableProperty().bind(

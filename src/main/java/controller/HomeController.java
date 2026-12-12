@@ -29,7 +29,6 @@ public class HomeController {
     @FXML
     private StackPane contentArea;
     
-    
     @FXML
     public void initialize(){
         mostraHome();
@@ -84,9 +83,15 @@ public class HomeController {
      */
     
     @FXML
-    private void mostraHome(){
-        contentArea.getChildren().clear();
-        
+    private void mostraHome() {
+        if (contentArea.getScene() != null) {
+            try {
+                Parent root = FXMLLoader.load(getClass().getResource("/view/HomeView.fxml"));
+                contentArea.getScene().setRoot(root);
+            } catch (IOException e) {
+                e.printStackTrace();
+            }
+        }
     }
     
     @FXML
