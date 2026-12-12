@@ -157,7 +157,6 @@ private void mostraErrore(String testo) {
                 p.setAula(nuova);
             }
         }
-
     storageP.salva(daRiallocare);
     storagePren.salva(prenotazioni);
 }

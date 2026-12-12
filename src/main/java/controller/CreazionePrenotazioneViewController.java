@@ -131,7 +131,7 @@ public class CreazionePrenotazioneViewController implements Initializable {
         this.elencoAule = storageAule.carica();
         this.prenotazioni = storagePrenotazioni.carica();
         
-        tvAule.getItems().setAll(this.prenotazioni);
+        //tvAule.getItems().setAll(this.prenotazioni);
         cbDocente.getItems().setAll(storageDocenti.carica());
         caricaAuleAttive();
     }
@@ -309,7 +309,6 @@ public class CreazionePrenotazioneViewController implements Initializable {
             mostraErrore("Errore durante il salvataggio delle prenotazioni su file.");
             return;
         }
-
         tvAule.getItems().setAll(prenotazioni);
         
         pulisciForm();
