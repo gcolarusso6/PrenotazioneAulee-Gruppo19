@@ -165,6 +165,7 @@ public class GestioneDocentiController {
      */
     @FXML
     void annulla(ActionEvent event){
+        table.getSelectionModel().clearSelection();
         docenteVecchio = null;
         cognomeText.clear();
         nomeText.clear();

@@ -38,11 +38,14 @@ public class GestioneAuleController {
     private ArchivioStorage<Aula> storage = new FileBinarioStorage<>("aule.dat");
     private ArchivioStorage<Prenotazione> storageP = new FileBinarioStorage<>("daRiallocare.dat");
     private ArchivioStorage<Prenotazione> storagePren = new FileBinarioStorage<>("prenotazioni.dat");
+    private Aula vecchiaAula;
     @FXML
     private Button add;
 
     @FXML
     private Button applica;
+    @FXML
+    private Button annulla;
 
     @FXML
     private TableColumn<Aula, Integer> capienzaClm;
@@ -136,6 +139,29 @@ private void mostraErrore(String testo) {
     pausaErrore.setOnFinished(event -> errore.setText(""));     // dura 2 secondi e poi torna vuoto
     pausaErrore.play();
 }
+    public void aggiornaPrenotazioni(Aula vecchia, Aula nuova) {
+        Iterator<Prenotazione> it = prenotazioni.iterator();
+        while (it.hasNext()) {
+            Prenotazione p = it.next();
+            if (p.getAula().equals(vecchia)) {
+                p.setAula(nuova);
+                if (!nuova.soddisfaCapienza(p.getCapienzaMinima())) {    // se modifico la capienza e non soddisfa più va nelle DaRiallocare
+                    daRiallocare.add(p);
+                    it.remove();
+                    }
+                }
+            }
+
+        for (Prenotazione p : daRiallocare) {
+            if (p.getAula().equals(vecchia)) {
+                p.setAula(nuova);
+            }
+        }
+
+    storageP.salva(daRiallocare);
+    storagePren.salva(prenotazioni);
+}
+
 
     /**
      * @brief Valida i dati inseriti, aggiunge una nuova aula alla lista e aggiorna il salvataggio su file.
@@ -158,9 +184,14 @@ private void mostraErrore(String testo) {
             return;
         }
         Aula c = new Aula(codiceText.getText(), nomeText.getText(), edificioText.getText(), pianoText.getText(), capo, !(checkAttiva.isSelected()));
-        if (list.contains(c)){
+        if (list.contains(c) && !c.equals(vecchiaAula)){
             mostraErrore("Codice Aula già esistente");
             return;
+        }
+        if(vecchiaAula!=null){
+            list.remove(vecchiaAula);
+            aggiornaPrenotazioni(vecchiaAula,c);
+            vecchiaAula=null;
         }
         list.add(c); 
     if (!c.isAttiva()) { // se disattivo metto nelle prenotazioni Da Riallocare
@@ -172,11 +203,11 @@ private void mostraErrore(String testo) {
                 daRiallocare.add(o);  // aggiunge alla lista da riallocare
             }
     }
-    } else { // se la riattivo rimetto le sue prenotazioni da daRiallocare a prenotazioni
+    } else { // se la riattivo rimetto le sue prenotazioni da daRiallocare a prenotazioni se la capienza è corretta
     Iterator<Prenotazione> it = daRiallocare.iterator();
     while (it.hasNext()) {
         Prenotazione o = it.next();
-        if (o.getAula().equals(c)) {
+        if (o.getAula().equals(c) && c.soddisfaCapienza(o.getCapienzaMinima())) {
             it.remove();          // rimuove dalla lista da riallocare
             o.setAula(c);         // aggiorna l'aula nel caso siano cambiati nome/capienza
             prenotazioni.add(o);  // rimette nella lista prenotazioni
@@ -239,26 +270,39 @@ private void mostraErrore(String testo) {
     
     
     /**
-     * @brief Prepara la modifica dell'aula selezionata caricandone i dati nei campi di input e rimuovendola temporaneamente dalla lista.
+     * @brief Prepara la modifica dell'aula selezionata caricandone i dati nei campi di input.
      * @param[in] Evento generato dal click sul pulsante Modifica.
      * @pre Deve essere selezionata un'aula nella tabella.
-     * @post I campi di input contengono i dati dell'aula selezionata, l'aula viene rimossa dalla lista e l'archivio su file viene aggiornato.
+     * @post * @post I campi di input contengono i dati dell'aula selezionata, pronta per essere sovrascritta alla conferma.
      */
 
     @FXML
     void modificaAula(ActionEvent event) {
-        Aula s = table.getSelectionModel().getSelectedItem();
-        codiceText.setText(s.getCodice());
-        nomeText.setText(s.getNome());
-        pianoText.setText(s.getPiano());
-        capienzaText.setText(Integer.toString(s.getCapienza()));
-        edificioText.setText(s.getEdificio());
-        checkAttiva.setSelected(!(s.isAttiva()));
-        list.remove(s);
-        //applicaFiltri(null);
+        vecchiaAula = table.getSelectionModel().getSelectedItem();
+        codiceText.setText(vecchiaAula.getCodice());
+        nomeText.setText(vecchiaAula.getNome());
+        pianoText.setText(vecchiaAula.getPiano());
+        capienzaText.setText(Integer.toString(vecchiaAula.getCapienza()));
+        edificioText.setText(vecchiaAula.getEdificio());
+        checkAttiva.setSelected(!(vecchiaAula.isAttiva()));
         reset(null);
-        storage.salva(list);
-        //listaFiltrata.remove(s);
+    }
+    /**
+     * @brief Annulla le modifiche che si volevo apportare
+     * @param[in] Evento generato dal click sul pulsante.
+     * @pre Devi aver selezionato un'aula da modificare nella tabella
+     * @post La tabella non viene modificata e l'aula originale rimane in lista.
+     */
+    @FXML
+    void annulla(ActionEvent event) {
+        table.getSelectionModel().clearSelection();
+        vecchiaAula=null;
+        codiceText.clear();
+        nomeText.clear();
+        pianoText.clear();
+        capienzaText.clear();
+        edificioText.clear();
+        checkAttiva.setSelected(false);
     }
 
      /**
@@ -297,9 +341,9 @@ private void mostraErrore(String testo) {
     }
         list.remove(s);
         reset(null);
-        //applicaFiltri(null);
         storage.salva(list);
-
+        storageP.salva(daRiallocare);
+        storagePren.salva(prenotazioni);
     }
     
     /**
@@ -326,9 +370,18 @@ private void mostraErrore(String testo) {
         });
         
         //nel textField "capienza" posso inserire solo Interi
-        capienzaText.setTextFormatter(new TextFormatter<>(change ->
+        /*capienzaText.setTextFormatter(new TextFormatter<>(change ->
             change.getControlNewText().matches("\\d*") ? change : null
-        ));
+        ));*/
+        
+        annulla.disableProperty().bind(
+        table.getSelectionModel().selectedItemProperty().isNull()
+        .and(nomeText.textProperty().isEmpty())
+        .and(codiceText.textProperty().isEmpty())
+        .and(capienzaText.textProperty().isEmpty())
+        .and(edificioText.textProperty().isEmpty())
+        .and(pianoText.textProperty().isEmpty())
+        );
 
         BooleanBinding ex = nomeText.textProperty().isEmpty()
         .or(codiceText.textProperty().isEmpty()).or(capienzaText.textProperty().isEmpty())

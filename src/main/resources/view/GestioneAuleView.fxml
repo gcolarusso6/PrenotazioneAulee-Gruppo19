@@ -99,19 +99,28 @@
             </CheckBox>
             <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="8.0">
                <children>
-                  <Button fx:id="add" mnemonicParsing="false" onAction="#aggiungiAula" text="Add">
-                     <font>
-                        <Font size="13.0" />
-                     </font>
-                  </Button>
-                  <Button fx:id="custom" mnemonicParsing="false" onAction="#modificaAula" text="Edit">
-                     <font>
-                        <Font size="13.0" />
-                     </font>
-                  </Button>
-                  <HBox alignment="CENTER" prefHeight="100.0" prefWidth="200.0" spacing="25.0">
+                  <HBox prefHeight="100.0" prefWidth="200.0" spacing="25.0">
                      <children>
-                        <Button fx:id="delete" mnemonicParsing="false" onAction="#rimuoviAula" text="Delete">
+                        <Button fx:id="add" mnemonicParsing="false" onAction="#aggiungiAula" prefHeight="35.0" prefWidth="62.0" text="Add">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="delete" mnemonicParsing="false" onAction="#rimuoviAula" prefHeight="35.0" prefWidth="76.0" text="Delete">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Button>
+                     </children>
+                  </HBox>
+                  <HBox layoutX="10.0" layoutY="10.0" prefHeight="100.0" prefWidth="200.0" spacing="25.0">
+                     <children>
+                        <Button fx:id="custom" mnemonicParsing="false" onAction="#modificaAula" prefHeight="35.0" prefWidth="65.0" text="Edit">
+                           <font>
+                              <Font size="13.0" />
+                           </font>
+                        </Button>
+                        <Button fx:id="annulla" mnemonicParsing="false" onAction="#annulla" prefHeight="35.0" prefWidth="76.0" text="Back">
                            <font>
                               <Font size="13.0" />
                            </font>
