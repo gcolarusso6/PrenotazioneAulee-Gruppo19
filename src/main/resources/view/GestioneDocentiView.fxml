@@ -96,12 +96,17 @@
                         <Font size="13.0" />
                      </font>
                   </Button>
+                  <Button fx:id="delete" mnemonicParsing="false" onAction="#rimuovi" text="Elimina Docente">
+                     <font>
+                        <Font size="13.0" />
+                     </font>
+                  </Button>
                   <Button fx:id="custom" mnemonicParsing="false" onAction="#modifica" text="Modifica Dati Docente">
                      <font>
                         <Font size="13.0" />
                      </font>
                   </Button>
-                  <Button fx:id="delete" mnemonicParsing="false" onAction="#rimuovi" text="Elimina Docente">
+                  <Button fx:id="annulla" layoutX="27.0" layoutY="38.0" mnemonicParsing="false" onAction="#annulla" text="Annulla Modifiche">
                      <font>
                         <Font size="13.0" />
                      </font>

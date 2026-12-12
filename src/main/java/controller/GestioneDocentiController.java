@@ -25,6 +25,7 @@ import javafx.scene.control.TableColumn;
 import javafx.scene.control.TableView;
 import javafx.scene.control.TextField;
 import javafx.scene.control.cell.PropertyValueFactory;
+import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.input.MouseEvent;
 import javafx.scene.layout.HBox;
 import javafx.util.Duration;
@@ -36,11 +37,14 @@ import javafx.util.Duration;
 public class GestioneDocentiController {
     private ArchivioStorage<Docente> storage = new FileBinarioStorage<>("docenti.dat");
     private ArchivioStorage<Prenotazione> storageP = new FileBinarioStorage<>("prenotazioni.dat");
+    private Docente docenteVecchio;
     @FXML
     private Button add;
 
     @FXML
     private Button applica;
+    @FXML
+    private Button annulla;
 
     @FXML
     private TableColumn<Docente, String> cognomeClm;
@@ -110,6 +114,14 @@ public class GestioneDocentiController {
     pausaErrore.play();
 }
     
+    private void aggiornaPrenotazioni(Docente vecchio, Docente nuovo){
+        for (Prenotazione p : listP) {
+        if (p.getDocente().equals(vecchio)) {
+            p.setDocente(nuovo);
+            }
+        }
+        storageP.salva(listP);
+    }
     
     /**
      * @brief Valida i dati inseriti, aggiunge un nuovo docente alla lista, la ordina e aggiorna il salvataggio su file.
@@ -119,15 +131,22 @@ public class GestioneDocentiController {
      */
     @FXML
     void aggiungi(ActionEvent event) {
-        
-        if(!(Docente.controllaEmail(emailText.getText()))){
-            mostraErrore("Email non Valida!");                   // verifica che sia un email (sequenza di caratteri + @ + sequenza di caratteri e dominio)
+        String nome = nomeText.getText();
+        String cognome = cognomeText.getText();
+        String email = emailText.getText();
+        if (!Docente.controllaEmail(email) || nome.isEmpty() || cognome.isEmpty()) {
+            mostraErrore("Dati non Validi!");
             return;
         }
-        Docente d = new Docente(nomeText.getText(), cognomeText.getText(), emailText.getText());
-        if (list.contains(d)) {
+        Docente d = new Docente(nome,cognome,email);
+        if(list.contains(d) && !d.equals(docenteVecchio)) {   //ignoro se sto modificando e quindi lascio la stessa email
             mostraErrore("Docente già presente!");
             return;
+        }
+        if (docenteVecchio != null) {
+            list.remove(docenteVecchio);
+            aggiornaPrenotazioni(docenteVecchio, d); // aggiorna le prenotazioni;
+            docenteVecchio = null;
         }
         list.add(d);
         FXCollections.sort(list);
@@ -137,6 +156,21 @@ public class GestioneDocentiController {
         emailText.clear();
         storage.salva(list);
 }
+    
+    /**
+     * @brief Annulla le modifiche che si volevo apportare
+     * @param[in] Evento generato dal click sul pulsante.
+     * @pre Devi aver selezionato un docente da modificare nella tabella
+     * @post La tabella non viene modificata e il docente originale rimane in lista.
+     */
+    @FXML
+    void annulla(ActionEvent event){
+        table.getSelectionModel().clearSelection();
+        docenteVecchio = null;
+        cognomeText.clear();
+        nomeText.clear();
+        emailText.clear();
+    }
 
     /**
      * @brief Filtra i docenti nella tabella in base a cognome, nome ed email inseriti nei campi di ricerca.
@@ -166,20 +200,20 @@ public class GestioneDocentiController {
     
     
     /**
-     * @brief Modifica del docente selezionato caricandone i dati nei campi di input e rimuovendolo temporaneamente dalla lista.
+     * @brief Modifica del docente selezionato direttamente sulla table.
      * @param[in] Evento generato dal click sul pulsante Modifica.
      * @pre Deve essere selezionato un docente nella tabella.
-     * @post I campi di input contengono i dati del docente selezionato, il docente viene rimosso dalla lista e l'archivio su file viene aggiornato.
+     * @post Se la modifica va a buon fine l'archivio su file viene aggiornato, altrimenti no.
      */
     @FXML
     void modifica(ActionEvent event) {
-        Docente s = table.getSelectionModel().getSelectedItem();
-        cognomeText.setText(s.getCognome());
-        nomeText.setText(s.getNome());
-        emailText.setText(s.getEmail());
-        list.remove(s);
+        docenteVecchio = table.getSelectionModel().getSelectedItem();
+        cognomeText.setText(docenteVecchio.getCognome());
+        nomeText.setText(docenteVecchio.getNome());
+        emailText.setText(docenteVecchio.getEmail());
+        //list.remove(docenteVecchio);
         resetFiltri(null);
-        storage.salva(list);
+        //storage.salva(list);
     }
 
     /**
@@ -234,6 +268,14 @@ public class GestioneDocentiController {
         BooleanBinding ex = nomeText.textProperty().isEmpty().or(cognomeText.textProperty().isEmpty()).or(emailText.textProperty().isEmpty());
         add.disableProperty().bind(ex);
         custom.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
+        
+        annulla.disableProperty().bind(
+        table.getSelectionModel().selectedItemProperty().isNull()
+        .and(nomeText.textProperty().isEmpty())
+        .and(cognomeText.textProperty().isEmpty())
+        .and(emailText.textProperty().isEmpty())
+        );
+        
         delete.disableProperty().bind(table.getSelectionModel().selectedItemProperty().isNull());
     }
 
