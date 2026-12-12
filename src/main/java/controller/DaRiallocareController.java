@@ -142,7 +142,7 @@ public class DaRiallocareController implements Initializable {
         if (tvPrenotazioni.getItems().isEmpty()) {
             lblAlert.setText("Nessuna prenotazione da riallocare presente.");
         }
-        tvPrenotazioni.setItems(prenotazioniDaRiallocare);
+        //tvPrenotazioni.setItems(prenotazioniDaRiallocare);
     }
         // [MODIFICATO] Carica separatamente prenotazioni.dat e daRiallocare.dat invece di dividerli da un solo file
         private void caricaArchivi() {
