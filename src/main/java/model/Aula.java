@@ -8,12 +8,15 @@ package model;
 import java.io.Serializable;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Objects;
 
 /**
  *
  * @author nicol
  */
 public class Aula implements Serializable {
+    private static final long serialVersionUID = 1L;
+    
     private String codice;
     private String nome;
     private String edificio;
@@ -76,9 +79,15 @@ public class Aula implements Serializable {
         Aula o = (Aula) ob;
         return this.codice.equals(o.codice);
     }
+    
     @Override
     public String toString() {
         return nome + "\n" + "codice: " + codice + "\n(" + capienza + " posti)\n";
+    }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(codice);
     }
     
     // --Funzioni da testare in JUnit--

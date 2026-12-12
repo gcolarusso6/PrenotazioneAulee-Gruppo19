@@ -6,12 +6,15 @@
 package model;
 
 import java.io.Serializable;
+import java.util.Objects;
 
 /**
  *
  * @author nicol
  */
 public class Docente implements Comparable<Docente>, Serializable {
+    private static final long serialVersionUID = 1L;
+    
     private String nome;
     private String cognome;
     private String email;
@@ -51,6 +54,12 @@ public class Docente implements Comparable<Docente>, Serializable {
         Docente o = (Docente) ob;
         return this.email.equals(o.email);
     }
+    
+    @Override
+    public int hashCode() {
+        return Objects.hash(email);
+    }
+    
     @Override
     public int compareTo(Docente altro){
         if (this.cognome.equals(altro.cognome))

@@ -13,15 +13,11 @@ import java.util.ArrayList;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Objects;
-import java.util.Optional;
 import java.util.ResourceBundle;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
-import javafx.scene.control.Alert;
-import javafx.scene.control.Button;
-import javafx.scene.control.ButtonType;
 import javafx.scene.control.ComboBox;
 import javafx.scene.control.DatePicker;
 import javafx.scene.control.Label;
@@ -143,8 +139,9 @@ public class DaRiallocareController implements Initializable {
             lblAlert.setText("Nessuna prenotazione da riallocare presente.");
         }
     }
-        // [MODIFICATO] Carica separatamente prenotazioni.dat e daRiallocare.dat invece di dividerli da un solo file
-        private void caricaArchivi() {
+
+    // [MODIFICATO] Carica separatamente prenotazioni.dat e daRiallocare.dat invece di dividerli da un solo file
+    private void caricaArchivi() {
 
         elencoAule = storageAule.carica();
 
@@ -166,7 +163,7 @@ public class DaRiallocareController implements Initializable {
         cbDocente.getItems().setAll(elencoDocenti);
     }
 
-    // [MODIFICATO] Salva separatamente prenotazioniEffettive e prenotazioniDaRiallocare nei rispettivi file
+    // Salva separatamente prenotazioniEffettive e prenotazioniDaRiallocare nei rispettivi file
     private boolean salvaPrenotazioni() {
 
         boolean salvateEffettive =
@@ -213,6 +210,10 @@ public class DaRiallocareController implements Initializable {
             mostraErrore("Seleziona un'aula dal menu a tendina.");
             return;
         }
+        if (Objects.equals(nuovaAula, selezionata.getAula())) {
+            mostraErrore("Seleziona un'aula diversa da quella originaria.");
+            return;
+        }
         if (!nuovaAula.isAttiva()) {
             mostraErrore("L'aula selezionata non è attiva.");
             return;
@@ -227,9 +228,9 @@ public class DaRiallocareController implements Initializable {
             mostraErrore("Specifica data e fascia oraria valide.");
             return;
         }
-        // [MODIFICATO] Blocco della riallocazione in una data passata
+        // Blocco della riallocazione in una data passata
         if (nuovaData.isBefore(LocalDate.now())) {
-            mostraErrore( "Non puoi riallocare una prenotazione " + "in una data passata.");
+            mostraErrore("Non puoi riallocare una prenotazione " + "in una data passata.");
             return;
         }
 
@@ -283,7 +284,7 @@ public class DaRiallocareController implements Initializable {
         selezionata.setOraFine(fine);
         selezionata.setDaRiallocare(false);
 
-        prenotazioniDaRiallocare.remove(selezionata);
+        prenotazioniDaRiallocare.removeIf(p -> p == selezionata);
         prenotazioniEffettive.add(selezionata);
 
         /// salvataggio su file
@@ -298,7 +299,7 @@ public class DaRiallocareController implements Initializable {
     }
 
     /**
-     * @brief Cancella la singola prenotazione selezionata dopo conferma e salva su file.
+     * @brief Cancella direttamente la singola prenotazione selezionata e salva su file.
      *
      * @param event Evento generato dalla pressione del pulsante cancella.
      */
@@ -310,11 +311,8 @@ public class DaRiallocareController implements Initializable {
             return;
         }
 
-        if (!conferma("Vuoi cancellare la prenotazione selezionata?")) {
-            return;
-        }
-
-        prenotazioniDaRiallocare.remove(selezionata);
+        // Uso il confronto per riferimento così elimino solo questa singola occorrenza (anche se fa parte di una serie)
+        prenotazioniDaRiallocare.removeIf(p -> p == selezionata);
         if (!salvaPrenotazioni()) {
             mostraErrore("Errore durante il salvataggio su file.");
             return;
@@ -326,7 +324,7 @@ public class DaRiallocareController implements Initializable {
     }
 
     /**
-     * @brief Elimina la prenotazione selezionata e le occorrenze future della stessa serie.
+     * @brief Elimina la prenotazione selezionata e le occorrenze future della stessa serie ancora da riallocare.
      *
      * @param event Evento generato dalla pressione del pulsante elimina occorrenze future.
      */
@@ -338,17 +336,19 @@ public class DaRiallocareController implements Initializable {
             return;
         }
 
-        if (!conferma("Vuoi eliminare questa prenotazione e le occorrenze future collegate?")) {
-            return;
+        if (selezionata instanceof PrenotazioneRicorrente) {
+            String idSerie = ((PrenotazioneRicorrente) selezionata).getIdSerie();
+            LocalDate dataRif = selezionata.getData();
+
+            // Elimino solo le occorrenze da riallocare con lo stesso idSerie a partire dalla data selezionata
+            prenotazioniDaRiallocare.removeIf(p -> p != null
+                    && p.getData() != null
+                    && dataRif != null
+                    && !p.getData().isBefore(dataRif)
+                    && PrenotazioneRicorrente.controllaIdSerie(idSerie, p));
+        } else {
+            prenotazioniDaRiallocare.removeIf(p -> p == selezionata);
         }
-
-        LocalDate dataRif = selezionata.getData();
-        String idSerie = (selezionata instanceof PrenotazioneRicorrente)
-                ? ((PrenotazioneRicorrente) selezionata).getIdSerie()
-                : null;
-
-        prenotazioniDaRiallocare.removeIf(p -> daEliminare(p, selezionata, dataRif, idSerie));
-        prenotazioniEffettive.removeIf(p -> daEliminare(p, selezionata, dataRif, idSerie));
 
         if (!salvaPrenotazioni()) {
             mostraErrore("Errore durante il salvataggio su file.");
@@ -357,20 +357,7 @@ public class DaRiallocareController implements Initializable {
 
         pulisciForm();
         aggiornaTabella();
-        mostraSuccesso("Occorrenze future eliminate.");
-    }
-    private boolean daEliminare(Prenotazione p, Prenotazione selezionata, LocalDate dataRif, String idSerie) {
-         // [MODIFICATO] Aggiunto controllo p == null per evitare NullPointerException su p.getData()
-        if (p == null || p.getData() == null || dataRif == null || p.getData().isBefore(dataRif)) {
-            return false;
-        }
-
-        if (idSerie != null) {
-
-            return PrenotazioneRicorrente.controllaIdSerie(idSerie, p);
-        }
-
-        return p.equals(selezionata);
+        mostraSuccesso("Occorrenze future da riallocare eliminate.");
     }
 
     /**
@@ -412,7 +399,7 @@ public class DaRiallocareController implements Initializable {
         ComboFine.setValue(p.getOraFine());
         txtCodicePrenotazione.setText(p.getId());
         txtCapienzaMinima.setText(String.valueOf(p.getCapienzaMinima()));
-        cbAula.setValue(p.getAula() != null && p.getAula().isAttiva() ? p.getAula() : null);
+        cbAula.setValue(null);
         cbDocente.setValue(p.getDocente());
         cbAttivita.setValue(p.getTipoAttivita());
         txtNomeAttivita.setText(p.getDenominazione());
@@ -460,16 +447,5 @@ public class DaRiallocareController implements Initializable {
         }
         lblAlert.setStyle("-fx-text-fill: #2e7d32;");
         lblAlert.setText(msg);
-    }
-
-    /**
-     * @brief Mostra una finestra di conferma e restituisce true se l'utente preme OK.
-     */
-    private boolean conferma(String testo) {
-        Alert alert = new Alert(Alert.AlertType.CONFIRMATION);
-        alert.setHeaderText(null);
-        alert.setContentText(testo);
-        Optional<ButtonType> res = alert.showAndWait();
-        return res.isPresent() && res.get() == ButtonType.OK;
     }
 }

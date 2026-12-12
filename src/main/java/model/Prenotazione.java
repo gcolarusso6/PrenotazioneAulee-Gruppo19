@@ -18,6 +18,8 @@ import java.util.List;
  * @author nicol
  */
 public class Prenotazione implements Comparable<Prenotazione>, Serializable{
+    private static final long serialVersionUID = 1L;
+    
     private String id;
     private Aula aula;
     private Docente docente;

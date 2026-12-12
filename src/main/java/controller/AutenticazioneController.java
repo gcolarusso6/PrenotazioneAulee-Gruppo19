@@ -6,6 +6,8 @@
 package controller;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 import javafx.animation.PauseTransition;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
@@ -17,6 +19,7 @@ import javafx.scene.control.Button;
 import javafx.scene.control.Label;
 import javafx.scene.control.PasswordField;
 import javafx.scene.control.TextField;
+import javafx.stage.Stage;
 import javafx.util.Duration;
 
 /**
@@ -39,6 +42,13 @@ public class AutenticazioneController {
     private PauseTransition pausaErrore;
     private static final String FXML_CREAZIONE = "/view/HomeView.fxml";
     
+    private static final Map<String, String> CREDENZIALI = new HashMap<>();
+    static {
+        CREDENZIALI.put("nicola", "1234");
+        CREDENZIALI.put("alessia", "1234");
+        CREDENZIALI.put("noemi", "1234");
+        CREDENZIALI.put("giuseppe", "1234");
+    }
     /**
      * @brief Verifica le credenziali inserite dall'operatore.
      *
@@ -49,7 +59,7 @@ public class AutenticazioneController {
      */
     @FXML
     void autentica(ActionEvent event) {
-        String user = username.getText();
+        String user = username.getText().trim().toLowerCase();
         String pass = password.getText();
         
         if (user.trim().isEmpty() || pass.isEmpty()) {
@@ -57,7 +67,7 @@ public class AutenticazioneController {
             return;
         }
         
-        if (user.equals("segreteria") && pass.equals("12345")) {
+        if (verificaCredenziali(user, pass)) {
             try {
         // carico la pagina a cui voglio passare
         Parent root = FXMLLoader.load(getClass().getResource(FXML_CREAZIONE));
@@ -65,8 +75,9 @@ public class AutenticazioneController {
         //cast necessario per .getScene
         Scene scene = ((Node) event.getSource()).getScene();
         scene.setRoot(root);
-        scene.getWindow().sizeToScene();
-        scene.getWindow().centerOnScreen();
+
+        Stage stage = (Stage) scene.getWindow();
+        stage.setMaximized(true);
     } catch (IOException | NullPointerException e) {
         mostraErrore("Errore caricamento vista, Impossibile aprire la schermata di HomePage:\n" + e.getMessage());
     }
@@ -75,6 +86,18 @@ public class AutenticazioneController {
             mostraErrore("Username o password errati.");
         }
     }
+    
+    /**
+     * @brief Controlla se la coppia username/password corrisponde a un operatore registrato.
+     */
+    public static boolean verificaCredenziali(String user, String pass) {
+        if (user == null || pass == null) {
+            return false;
+        }
+        String passwordAttesa = CREDENZIALI.get(user.trim().toLowerCase());
+        return passwordAttesa != null && passwordAttesa.equals(pass);
+    }
+    
     /**
      * @brief Visualizza temporaneamente un messaggio di errore in rosso nell'apposita etichetta.
      * @param[in] testo Il messaggio di errore da mostrare all'utente.

@@ -129,7 +129,7 @@ public class HomeController {
     
     @FXML
     private void mostraPrenotazioniDaRiallocare(){
-        caricaSchermata("/view/PrenotazioniDaRiallocareView.fxml");
+        caricaSchermata("/view/DaRiallocareView.fxml");
         
     }
     

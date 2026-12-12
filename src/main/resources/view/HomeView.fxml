@@ -92,156 +92,165 @@
                               </Label>
                            </children>
                         </VBox>
-                        <GridPane hgap="18.0" vgap="18.0">
-                          <columnConstraints>
-                            <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" prefWidth="100.0" />
-                            <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" />
-                          </columnConstraints>
-                          <rowConstraints>
-                              <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                            <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
-                          </rowConstraints>
+                        <StackPane>
                            <children>
-                              <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="6.0">
+                              <ImageView fitHeight="803.0" fitWidth="773.0" opacity="0.07" pickOnBounds="true" preserveRatio="true">
+                                 <image>
+                                    <Image url="@../immagini/logo.png" />
+                                 </image>
+                              </ImageView>
+                              <GridPane hgap="18.0" vgap="18.0">
+                                <columnConstraints>
+                                  <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" prefWidth="100.0" />
+                                  <ColumnConstraints hgrow="ALWAYS" minWidth="10.0" percentWidth="50.0" />
+                                </columnConstraints>
+                                <rowConstraints>
+                                    <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                  <RowConstraints minHeight="10.0" vgrow="SOMETIMES" />
+                                </rowConstraints>
                                  <children>
-                                    <Label style="-fx-text-fill: #0B1E47;" text="➕ Crea Prenotazione">
-                                       <font>
-                                          <Font name="Cambria Bold" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <Label prefHeight="45.0" prefWidth="600.0" style="-fx-text-fill: #475569;" text="Registra rapidamente una nuova prenotazione scegliendo aula, docente, data, fascia oraria, tipo di attività e relativa denominazione." textAlignment="CENTER" wrapText="true">
-                                       <font>
-                                          <Font name="Verdana" size="14.0" />
-                                       </font>
-                                    </Label>
+                                    <VBox alignment="CENTER" prefHeight="200.0" prefWidth="100.0" spacing="6.0">
+                                       <children>
+                                          <Label style="-fx-text-fill: #0B1E47;" text="➕ Crea Prenotazione">
+                                             <font>
+                                                <Font name="Cambria Bold" size="18.0" />
+                                             </font>
+                                          </Label>
+                                          <Label prefHeight="45.0" prefWidth="600.0" style="-fx-text-fill: #475569;" text="Registra rapidamente una nuova prenotazione scegliendo aula, docente, data, fascia oraria, tipo di attività e relativa denominazione." textAlignment="CENTER" wrapText="true">
+                                             <font>
+                                                <Font name="Verdana" size="14.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                                       </padding>
+                                    </VBox>
+                                    <VBox alignment="CENTER" layoutX="10.0" layoutY="-15.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.rowIndex="1">
+                                       <children>
+                                          <Label style="-fx-text-fill: #0B1E47;" text="👨‍🏫 Calendario Docente">
+                                             <font>
+                                                <Font name="Cambria Bold" size="18.0" />
+                                             </font>
+                                          </Label>
+                                          <Label prefHeight="45.0" prefWidth="568.0" style="-fx-text-fill: #475569;" text="Visualizza il piano settimanale completo degli impegni e delle lezioni assegnate a un singolo docente." textAlignment="CENTER" wrapText="true">
+                                             <font>
+                                                <Font name="Verdana" size="14.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                                       </padding>
+                                    </VBox>
+                                    <VBox alignment="CENTER" layoutX="10.0" layoutY="34.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.rowIndex="2">
+                                       <children>
+                                          <Label style="-fx-text-fill: #0B1E47;" text="🏫 Gestione Aule">
+                                             <font>
+                                                <Font name="Cambria Bold" size="18.0" />
+                                             </font>
+                                          </Label>
+                                          <Label prefHeight="45.0" prefWidth="600.0" style="-fx-text-fill: #475569;" text="Aggiungi, modifica o rimuovi aule dal sistema e segnalale come inagibili in caso di manutenzione o imprevisti." textAlignment="CENTER" wrapText="true">
+                                             <font>
+                                                <Font name="Verdana" size="14.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                                       </padding>
+                                    </VBox>
+                                    <VBox alignment="CENTER" layoutX="10.0" layoutY="-15.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.columnIndex="1">
+                                       <children>
+                                          <Label style="-fx-text-fill: #0B1E47;" text="📅 Visualizzazione Aule">
+                                             <font>
+                                                <Font name="Cambria Bold" size="18.0" />
+                                             </font>
+                                          </Label>
+                                          <Label prefHeight="45.0" prefWidth="600.0" style="-fx-text-fill: #475569;" text="Consulta il calendario settimanale di ogni aula e crea una prenotazione partendo direttamente dallo spazio selezionato." textAlignment="CENTER" wrapText="true">
+                                             <font>
+                                                <Font name="Verdana" size="14.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                                       </padding>
+                                    </VBox>
+                                    <VBox alignment="CENTER" layoutX="10.0" layoutY="-15.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
+                                       <children>
+                                          <Label style="-fx-text-fill: #0B1E47;" text="📋 Le mie Prenotazioni">
+                                             <font>
+                                                <Font name="Cambria Bold" size="18.0" />
+                                             </font>
+                                          </Label>
+                                          <Label prefHeight="45.0" prefWidth="600.0" style="-fx-text-fill: #475569;" text="Rivedi e filtra le prenotazioni effettuate, con la possibilità di modificarne i dettagli o eliminarle." textAlignment="CENTER" wrapText="true">
+                                             <font>
+                                                <Font name="Verdana" size="14.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                                       </padding>
+                                    </VBox>
+                                    <VBox alignment="CENTER" layoutX="10.0" layoutY="-15.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
+                                       <children>
+                                          <Label style="-fx-text-fill: #0B1E47;" text="👥 Gestione Docenti">
+                                             <font>
+                                                <Font name="Cambria Bold" size="18.0" />
+                                             </font>
+                                          </Label>
+                                          <Label prefHeight="45.0" prefWidth="600.0" style="-fx-text-fill: #475569;" text="Gestisci l'anagrafica dei docenti: inserisci nuovi docenti, aggiorna i dati o rimuovi quelli non più attivi." textAlignment="CENTER" wrapText="true">
+                                             <font>
+                                                <Font name="Verdana" size="14.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                                       </padding>
+                                    </VBox>
+                                    <VBox alignment="CENTER" layoutX="10.0" layoutY="447.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.rowIndex="3">
+                                       <children>
+                                          <Label style="-fx-text-fill: #0B1E47;" text="⚠Da Riallocare">
+                                             <font>
+                                                <Font name="Cambria Bold" size="18.0" />
+                                             </font>
+                                          </Label>
+                                          <Label prefHeight="45.0" prefWidth="600.0" text="Riposiziona le prenotazioni saltate in seguito alla disattivazione o inagibilità di un'aula." textAlignment="CENTER" wrapText="true">
+                                             <font>
+                                                <Font name="Verdana" size="14.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                                       </padding>
+                                    </VBox>
+                                    <VBox alignment="CENTER" layoutX="10.0" layoutY="651.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
+                                       <children>
+                                          <Label style="-fx-text-fill: #0B1E47;" text="🔗 Richieste Docenti">
+                                             <font>
+                                                <Font name="Cambria Bold" size="18.0" />
+                                             </font>
+                                          </Label>
+                                          <Label prefHeight="45.0" prefWidth="600.0" text="Condividi il link del Google Form per raccogliere le richieste dei docenti e consulta le risposte sul Google Sheet collegato." textAlignment="CENTER" wrapText="true">
+                                             <font>
+                                                <Font name="Verdana" size="14.0" />
+                                             </font>
+                                          </Label>
+                                       </children>
+                                       <padding>
+                                          <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
+                                       </padding>
+                                    </VBox>
                                  </children>
-                                 <padding>
-                                    <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                                 </padding>
-                              </VBox>
-                              <VBox alignment="CENTER" layoutX="10.0" layoutY="-15.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.rowIndex="1">
-                                 <children>
-                                    <Label style="-fx-text-fill: #0B1E47;" text="👨‍🏫 Calendario Docente">
-                                       <font>
-                                          <Font name="Cambria Bold" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <Label prefHeight="45.0" prefWidth="568.0" style="-fx-text-fill: #475569;" text="Visualizza il piano settimanale completo degli impegni e delle lezioni assegnate a un singolo docente." textAlignment="CENTER" wrapText="true">
-                                       <font>
-                                          <Font name="Verdana" size="14.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                                 <padding>
-                                    <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                                 </padding>
-                              </VBox>
-                              <VBox alignment="CENTER" layoutX="10.0" layoutY="34.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.rowIndex="2">
-                                 <children>
-                                    <Label style="-fx-text-fill: #0B1E47;" text="🏫 Gestione Aule">
-                                       <font>
-                                          <Font name="Cambria Bold" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <Label prefHeight="45.0" prefWidth="600.0" style="-fx-text-fill: #475569;" text="Aggiungi, modifica o rimuovi aule dal sistema e segnalale come inagibili in caso di manutenzione o imprevisti." textAlignment="CENTER" wrapText="true">
-                                       <font>
-                                          <Font name="Verdana" size="14.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                                 <padding>
-                                    <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                                 </padding>
-                              </VBox>
-                              <VBox alignment="CENTER" layoutX="10.0" layoutY="-15.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.columnIndex="1">
-                                 <children>
-                                    <Label style="-fx-text-fill: #0B1E47;" text="📅 Visualizzazione Aule">
-                                       <font>
-                                          <Font name="Cambria Bold" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <Label prefHeight="45.0" prefWidth="600.0" style="-fx-text-fill: #475569;" text="Consulta il calendario settimanale di ogni aula e crea una prenotazione partendo direttamente dallo spazio selezionato." textAlignment="CENTER" wrapText="true">
-                                       <font>
-                                          <Font name="Verdana" size="14.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                                 <padding>
-                                    <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                                 </padding>
-                              </VBox>
-                              <VBox alignment="CENTER" layoutX="10.0" layoutY="-15.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="1">
-                                 <children>
-                                    <Label style="-fx-text-fill: #0B1E47;" text="📋 Le mie Prenotazioni">
-                                       <font>
-                                          <Font name="Cambria Bold" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <Label prefHeight="45.0" prefWidth="600.0" style="-fx-text-fill: #475569;" text="Rivedi e filtra le prenotazioni effettuate, con la possibilità di modificarne i dettagli o eliminarle." textAlignment="CENTER" wrapText="true">
-                                       <font>
-                                          <Font name="Verdana" size="14.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                                 <padding>
-                                    <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                                 </padding>
-                              </VBox>
-                              <VBox alignment="CENTER" layoutX="10.0" layoutY="-15.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="2">
-                                 <children>
-                                    <Label style="-fx-text-fill: #0B1E47;" text="👥 Gestione Docenti">
-                                       <font>
-                                          <Font name="Cambria Bold" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <Label prefHeight="45.0" prefWidth="600.0" style="-fx-text-fill: #475569;" text="Gestisci l'anagrafica dei docenti: inserisci nuovi docenti, aggiorna i dati o rimuovi quelli non più attivi." textAlignment="CENTER" wrapText="true">
-                                       <font>
-                                          <Font name="Verdana" size="14.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                                 <padding>
-                                    <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                                 </padding>
-                              </VBox>
-                              <VBox alignment="CENTER" layoutX="10.0" layoutY="447.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.rowIndex="3">
-                                 <children>
-                                    <Label style="-fx-text-fill: #0B1E47;" text="⚠Da Riallocare">
-                                       <font>
-                                          <Font name="Cambria Bold" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <Label prefHeight="45.0" prefWidth="600.0" text="Riposiziona le prenotazioni saltate in seguito alla disattivazione o inagibilità di un'aula." textAlignment="CENTER" wrapText="true">
-                                       <font>
-                                          <Font name="Verdana" size="14.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                                 <padding>
-                                    <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                                 </padding>
-                              </VBox>
-                              <VBox alignment="CENTER" layoutX="10.0" layoutY="651.0" prefHeight="200.0" prefWidth="100.0" spacing="6.0" GridPane.columnIndex="1" GridPane.rowIndex="3">
-                                 <children>
-                                    <Label style="-fx-text-fill: #0B1E47;" text="🔗 Richieste Docenti">
-                                       <font>
-                                          <Font name="Cambria Bold" size="18.0" />
-                                       </font>
-                                    </Label>
-                                    <Label prefHeight="45.0" prefWidth="600.0" text="Condividi il link del Google Form per raccogliere le richieste dei docenti e consulta le risposte sul Google Sheet collegato." textAlignment="CENTER" wrapText="true">
-                                       <font>
-                                          <Font name="Verdana" size="14.0" />
-                                       </font>
-                                    </Label>
-                                 </children>
-                                 <padding>
-                                    <Insets bottom="16.0" left="16.0" right="16.0" top="16.0" />
-                                 </padding>
-                              </VBox>
+                              </GridPane>
                            </children>
-                        </GridPane>
+                        </StackPane>
                      </children>
                   </VBox>
                </content>

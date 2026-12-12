@@ -8,8 +8,11 @@
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
 <?import javafx.scene.control.TextField?>
+<?import javafx.scene.image.Image?>
+<?import javafx.scene.image.ImageView?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
@@ -41,33 +44,42 @@
     </top>
 
     <center>
-        <TableView fx:id="table">
-
-            <columns>
-            <TableColumn fx:id="codiceClm" prefWidth="75.0" text="Codice" />
-
-                <TableColumn fx:id="dataClm" prefWidth="75.0" text="Data" />
-
-                <TableColumn fx:id="inizioClm" prefWidth="69.0" text="Ora inizio" />
-
-                <TableColumn fx:id="fineClm" prefWidth="60.0" text="Ora fine" />
-
-                <TableColumn fx:id="aulaClm" prefWidth="75.0" text="Aula" />
-
-                <TableColumn fx:id="docenteClm" prefWidth="75.0" text="Docente" />
-
-                <TableColumn fx:id="tipoClm" prefWidth="75.0" text="Tipo attività" />
-
-                <TableColumn fx:id="attivitaClm" prefWidth="75.0" text="Attività" />
-
-                <TableColumn fx:id="capienzaClm" prefWidth="75.0" text="Capienza" />
-
-            </columns>
-         <columnResizePolicy>
-            <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
-         </columnResizePolicy>
-
-        </TableView>
+      <StackPane>
+         <children>
+              <TableView fx:id="table">
+      
+                  <columns>
+                  <TableColumn fx:id="codiceClm" prefWidth="75.0" text="Codice" />
+      
+                      <TableColumn fx:id="dataClm" prefWidth="75.0" text="Data" />
+      
+                      <TableColumn fx:id="inizioClm" prefWidth="69.0" text="Ora inizio" />
+      
+                      <TableColumn fx:id="fineClm" prefWidth="60.0" text="Ora fine" />
+      
+                      <TableColumn fx:id="aulaClm" prefWidth="75.0" text="Aula" />
+      
+                      <TableColumn fx:id="docenteClm" prefWidth="75.0" text="Docente" />
+      
+                      <TableColumn fx:id="tipoClm" prefWidth="75.0" text="Tipo attività" />
+      
+                      <TableColumn fx:id="attivitaClm" prefWidth="75.0" text="Attività" />
+      
+                      <TableColumn fx:id="capienzaClm" prefWidth="75.0" text="Capienza" />
+      
+                  </columns>
+               <columnResizePolicy>
+                  <TableView fx:constant="CONSTRAINED_RESIZE_POLICY" />
+               </columnResizePolicy>
+      
+              </TableView>
+            <ImageView fitHeight="570.0" fitWidth="553.0" opacity="0.07" pickOnBounds="true" preserveRatio="true">
+               <image>
+                  <Image url="@../immagini/logo.png" />
+               </image>
+            </ImageView>
+         </children>
+      </StackPane>
     </center>
    <left>
       <VBox alignment="TOP_CENTER" prefHeight="520.0" prefWidth="212.0" spacing="6.7" BorderPane.alignment="CENTER">
