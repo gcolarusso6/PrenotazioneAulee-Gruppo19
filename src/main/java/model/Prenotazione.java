@@ -8,8 +8,6 @@ package model;
 import java.io.Serializable;
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.time.format.DateTimeFormatter;
-import java.time.format.DateTimeParseException;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -250,23 +248,6 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
         }
         return risultato;
     }
-    
-    private static final DateTimeFormatter TIME_FMT = DateTimeFormatter.ofPattern("H:mm");
-    /**
-     * @brief Converte una stringa (es. "9:00" o "09:00") in un oggetto LocalTime.
-     * @param testo Stringa contenente l'orario.
-     * @return LocalTime corrispondente, oppure null se il testo è vuoto o malformato.
-     */
-    public static LocalTime parseOrario(String testo) {
-        if (testo == null || testo.trim().isEmpty()) {
-            return null;
-        }
-        try {
-            return LocalTime.parse(testo.trim(), TIME_FMT);
-        } catch (DateTimeParseException e) {
-            return null;
-        }
-    }
 
     /**
      * @brief Verifica se la fascia oraria di questa prenotazione si sovrappone a quella indicata.
@@ -368,4 +349,5 @@ public class Prenotazione implements Comparable<Prenotazione>, Serializable{
         }
         return risultato;
     }
+    
 }

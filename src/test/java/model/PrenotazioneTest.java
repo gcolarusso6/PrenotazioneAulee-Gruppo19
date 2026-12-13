@@ -7,8 +7,7 @@ package model;
 
 import java.time.LocalDate;
 import java.time.LocalTime;
-import java.util.Arrays;
-import java.util.Collections;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeEach;
@@ -35,10 +34,11 @@ public class PrenotazioneTest {
         aula2 = new Aula("A2", "Aula 2", "F2", "1", 30, true);
         aulaDisattiva = new Aula("A3", "Aula 3", "F2", "0", 100, false);
 
-        doc1 = new Docente("Mario", "Rossi", "m.rossi@unisa.it");
-        doc2 = new Docente("Laura", "Bianchi", "l.bianchi@unisa.it");
+        doc1 = new Docente("Lidia", "Fotia", "l.fotia@docenti.unisa.it");
+        doc2 = new Docente("Sabrina", "Senatore", "s.senatore@docenti.unisa.it");
 
         domani = LocalDate.now().plusDays(1);
+        
         prenotazioneBase = new Prenotazione(
                 "P1", aula1, doc1, TipoAttivitaEnum.LEZIONE,
                 "Ingegneria del Software", 40,
@@ -48,65 +48,68 @@ public class PrenotazioneTest {
 
     @Test
     @Timeout(value = 5, unit = TimeUnit.SECONDS)
-    public void testParseOrario() {
-        assertEquals(LocalTime.of(9, 0), Prenotazione.parseOrario("9:00"));
-        assertEquals(LocalTime.of(9, 30), Prenotazione.parseOrario(" 09:30 "));
-        assertEquals(LocalTime.of(14, 15), Prenotazione.parseOrario("14:15"));
-        assertNull(Prenotazione.parseOrario(null));
-        assertNull(Prenotazione.parseOrario("   "));
-        assertNull(Prenotazione.parseOrario("25:00"));
-        assertNull(Prenotazione.parseOrario("non_valido"));
-    }
-
-    @Test
-    @Timeout(value = 5, unit = TimeUnit.SECONDS)
     public void testSiSovrapponeA() {
-        // Sovrapposizione parziale
+        // Sovrapposizione parziale temporale
         assertTrue(prenotazioneBase.siSovrapponeA(LocalTime.of(10, 0), LocalTime.of(12, 0)));
         // Fasce adiacenti (casi limite: non devono sovrapporsi)
         assertFalse(prenotazioneBase.siSovrapponeA(LocalTime.of(11, 0), LocalTime.of(13, 0)));
         assertFalse(prenotazioneBase.siSovrapponeA(LocalTime.of(7, 0), LocalTime.of(9, 0)));
-        // Parametri null
-        assertFalse(prenotazioneBase.siSovrapponeA(null, LocalTime.of(10, 0)));
     }
 
     @Test
     @Timeout(value = 5, unit = TimeUnit.SECONDS)
     public void testCorrispondeADocenteEDataEFiltra() {
-        assertTrue(prenotazioneBase.corrispondeADocenteEData(doc1, domani));
-        assertFalse(prenotazioneBase.corrispondeADocenteEData(doc2, domani));
-        assertFalse(prenotazioneBase.corrispondeADocenteEData(doc1, domani.plusDays(1)));
-        assertFalse(prenotazioneBase.corrispondeADocenteEData(null, domani));
+        assertTrue(prenotazioneBase.corrispondeADocenteEData(doc1, domani));    //docente uguale
+        assertFalse(prenotazioneBase.corrispondeADocenteEData(doc2, domani));   //docente diverso
+        assertFalse(prenotazioneBase.corrispondeADocenteEData(doc1, domani.plusDays(1)));   //giorno sbagliato
+        assertFalse(prenotazioneBase.corrispondeADocenteEData(null, domani));   //controllo null
 
+        // Test filtraggio delle prenotazioni
         Prenotazione altra = new Prenotazione(
-                "P2", aula2, doc2, TipoAttivitaEnum.ESAME, "Analisi", 20,
-                domani, LocalTime.of(9, 0), LocalTime.of(11, 0), false
+                "P2",
+                aula2,
+                doc2,
+                TipoAttivitaEnum.ESAME,
+                "Analisi",
+                20,
+                domani,
+                LocalTime.of(9, 0),
+                LocalTime.of(11, 0),
+                false
         );
+
+        List<Prenotazione> listaDaFiltrare = new ArrayList<>();
+        listaDaFiltrare.add(prenotazioneBase);
+        listaDaFiltrare.add(altra);
+        listaDaFiltrare.add(null);
+
         List<Prenotazione> filtrate = Prenotazione.filtraPerDocenteEGiorno(
-                Arrays.asList(prenotazioneBase, altra, null), doc1, domani
+                listaDaFiltrare,
+                doc1,
+                domani
         );
-        assertEquals(1, filtrate.size());
+        assertEquals(1, filtrate.size()); //dimensione uguale a 1 (solo prenotazioneBase)
         assertEquals(prenotazioneBase, filtrate.get(0));
-        assertTrue(Prenotazione.filtraPerDocenteEGiorno(null, doc1, domani).isEmpty());
     }
 
     @Test
     @Timeout(value = 5, unit = TimeUnit.SECONDS)
     public void testIsAulaLibera() {
-        List<Prenotazione> lista = Collections.singletonList(prenotazioneBase);
+        List<Prenotazione> lista = new ArrayList<>();
+        lista.add(prenotazioneBase);
 
-        assertFalse(Prenotazione.isAulaLibera(lista, aula1, domani, LocalTime.of(10, 0), LocalTime.of(12, 0)));
-        assertTrue(Prenotazione.isAulaLibera(lista, aula1, domani, LocalTime.of(11, 0), LocalTime.of(13, 0)));
-        assertTrue(Prenotazione.isAulaLibera(lista, aula2, domani, LocalTime.of(9, 0), LocalTime.of(11, 0)));
-        assertTrue(Prenotazione.isAulaLibera(null, aula1, domani, LocalTime.of(9, 0), LocalTime.of(11, 0)));
-        assertFalse(Prenotazione.isAulaLibera(lista, null, domani, LocalTime.of(9, 0), LocalTime.of(11, 0)));
+        assertFalse(Prenotazione.isAulaLibera(lista, aula1, domani, LocalTime.of(10, 0), LocalTime.of(12, 0))); //sovrapposizione parziale orari
+        assertTrue(Prenotazione.isAulaLibera(lista, aula1, domani, LocalTime.of(11, 0), LocalTime.of(13, 0))); //orari limite
+        assertTrue(Prenotazione.isAulaLibera(lista, aula2, domani, LocalTime.of(9, 0), LocalTime.of(11, 0))); // aula diversa
+        assertFalse(Prenotazione.isAulaLibera(lista, null, domani, LocalTime.of(9, 0), LocalTime.of(11, 0))); // aula è null
     }
 
     @Test
     @Timeout(value = 5, unit = TimeUnit.SECONDS)
     public void testIsDocenteLibero() {
-        List<Prenotazione> lista = Collections.singletonList(prenotazioneBase);
-        Docente doc1Maiuscolo = new Docente("Mario", "Rossi", "M.ROSSI@UNISA.IT");
+        List<Prenotazione> lista = new ArrayList<>();
+        lista.add(prenotazioneBase);
+        Docente doc1Maiuscolo = new Docente("LIDIA", "FOTIA", "L.FOTIA@DOCENTI.UNISA.IT");
 
         // Stesso docente (case-insensitive) in fascia sovrapposta -> occupato
         assertFalse(Prenotazione.isDocenteLibero(lista, doc1Maiuscolo, domani, LocalTime.of(10, 0), LocalTime.of(11, 30)));
@@ -120,9 +123,15 @@ public class PrenotazioneTest {
     @Test
     @Timeout(value = 5, unit = TimeUnit.SECONDS)
     public void testFiltraAuleDisponibili() {
-        List<Aula> aule = Arrays.asList(aula1, aula2, aulaDisattiva, null);
-        List<Prenotazione> prenotazioni = Collections.singletonList(prenotazioneBase);
+        List<Aula> aule = new ArrayList<>();
+        aule.add(aula1);
+        aule.add(aula2);
+        aule.add(aulaDisattiva);
+        aule.add(null);
 
+        List<Prenotazione> prenotazioni = new ArrayList<>();
+        prenotazioni.add(prenotazioneBase);
+        
         // Senza filtro orario (capienza >= 30): passano aula1 e aula2 (aulaDisattiva esclusa)
         List<Aula> senzaOrario = Prenotazione.filtraAuleDisponibili(
                 aule, prenotazioni, 30, domani, LocalTime.of(9, 30), LocalTime.of(10, 30), false

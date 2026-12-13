@@ -8,6 +8,7 @@ package controller;
 import java.util.UUID;
 import java.net.URL;
 import java.time.LocalDate;
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -44,9 +45,9 @@ public class CreazionePrenotazioneViewController implements Initializable {
     @FXML
     private DatePicker dpFiltraData;
     @FXML
-    private TextField txtFiltraOraInizio;
+    private ComboBox<LocalTime> cbOraInizio;
     @FXML
-    private TextField txtFiltraOraFine;
+    private ComboBox<LocalTime> cbOraFine;
     @FXML
     private TextField txtFiltraCapienzaMinima;
     @FXML
@@ -110,6 +111,7 @@ public class CreazionePrenotazioneViewController implements Initializable {
         colTipoAttivita.setCellValueFactory(new PropertyValueFactory<>("tipoAttivita"));
         colDenominazioneAttivita.setCellValueFactory(new PropertyValueFactory<>("denominazione"));
         
+        popolaOrari();
         cbAttivita.getItems().setAll(TipoAttivitaEnum.values());
 
         //nel textField "capienza" posso inserire solo Interi
@@ -131,7 +133,7 @@ public class CreazionePrenotazioneViewController implements Initializable {
         this.elencoAule = storageAule.carica();
         this.prenotazioni = storagePrenotazioni.carica();
         
-        //tvAule.getItems().setAll(this.prenotazioni);
+        tvAule.getItems().setAll(this.prenotazioni);
         cbDocente.getItems().setAll(storageDocenti.carica());
         caricaAuleAttive();
     }
@@ -145,33 +147,31 @@ public class CreazionePrenotazioneViewController implements Initializable {
     private void handleApplicaFiltri(ActionEvent event) {
         lblAlert.setText("");
 
-        /// prendo i dati dai textfield dei filtri
+        /// prendo i dati dei filtri
         LocalDate data = dpFiltraData.getValue();
-        LocalTime inizio = Prenotazione.parseOrario(txtFiltraOraInizio.getText());
-        LocalTime fine = Prenotazione.parseOrario(txtFiltraOraFine.getText());
+        LocalTime inizio = cbOraInizio.getValue();
+        LocalTime fine = cbOraFine.getValue();
 
+        String capienza = txtFiltraCapienzaMinima.getText().trim();
         int capienzaMin = 0;
-        String capienzaText = txtFiltraCapienzaMinima.getText().trim();
-        if (!capienzaText.isEmpty()) {
+        if (!capienza.isEmpty()) {
             try {
-                capienzaMin = Aula.verificaCapienzaMinima(capienzaText);
+                capienzaMin = Aula.verificaCapienzaMinima(capienza);
                 if (capienzaMin == -1) {
-                    mostraErrore("La capienza minima deve essere positiva.");
+                    mostraErrore("La capienza deve essere positiva");
                     return;
                 }
             } catch (NumberFormatException e) {
-                mostraErrore("Inserisci un numero intero valido per la capienza.");
+                mostraErrore("Capienza Non Valida");
                 return;
             }
         }
 
-        boolean filtraPerOrario = (data != null
-                || !txtFiltraOraInizio.getText().trim().isEmpty()
-                || !txtFiltraOraFine.getText().trim().isEmpty());
+        boolean filtraPerOrario = (data != null || inizio != null || fine != null);
         
         if (filtraPerOrario) {
             if (data == null || inizio == null || fine == null) {
-                mostraErrore("Per filtrare la disponibilità inserisci data, inizio e fine (es. 09:00).");
+                mostraErrore("seleziona data, ora di inizio e ora di fine.");
                 return;
             }
             if (!inizio.isBefore(fine)) {
@@ -201,11 +201,11 @@ public class CreazionePrenotazioneViewController implements Initializable {
     @FXML
     private void handleAzzeraFiltri(ActionEvent event) {
         dpFiltraData.setValue(null);
-        txtFiltraOraInizio.clear();
-        txtFiltraOraFine.clear();
+        cbOraInizio.setValue(null);
+        cbOraFine.setValue(null);
         txtFiltraCapienzaMinima.clear();
         lblAlert.setText("");
-        pulisciSelezioneAula();
+        cbAula.setValue(null);
         caricaAuleAttive();
     }
 
@@ -229,10 +229,14 @@ public class CreazionePrenotazioneViewController implements Initializable {
 
         /// controllo data, ora e fine
         LocalDate dataInizio = dpFiltraData.getValue();
-        LocalTime inizio = Prenotazione.parseOrario(txtFiltraOraInizio.getText());
-        LocalTime fine = Prenotazione.parseOrario(txtFiltraOraFine.getText());
+        LocalTime inizio = cbOraInizio.getValue();
+        LocalTime fine = cbOraFine.getValue();
         if (dataInizio == null || inizio == null || fine == null || !inizio.isBefore(fine)) {
             mostraErrore("Specifica data e fascia oraria valide.");
+            return;
+        }
+        if (LocalDateTime.of(dataInizio, inizio).isBefore(LocalDateTime.now())) {
+            mostraErrore("Non è possibile prenotare in una data o orario già passati.");
             return;
         }
 
@@ -245,21 +249,22 @@ public class CreazionePrenotazioneViewController implements Initializable {
             return;
         }
 
+        String capienza = txtFiltraCapienzaMinima.getText().trim();
         int capienzaMin = 0;
-        String capienzaText = txtFiltraCapienzaMinima.getText().trim();
-        if (!capienzaText.isEmpty()) {
+        if (!capienza.isEmpty()) {
             try {
-                capienzaMin = Aula.verificaCapienzaMinima(capienzaText);
+                capienzaMin = Aula.verificaCapienzaMinima(capienza);
                 if (capienzaMin == -1) {
-                    mostraErrore("La capienza minima deve essere positiva.");
+                    mostraErrore("La capienza deve essere positiva");
                     return;
                 }
             } catch (NumberFormatException e) {
-                mostraErrore("Inserisci un numero intero valido per la capienza.");
+                mostraErrore("Capienza Non Valida");
                 return;
             }
         }
-        if (aulaSelezionata.getCapienza() < capienzaMin) {
+            //uso la funzione dal model
+        if (!aulaSelezionata.soddisfaCapienza(capienzaMin)) {
             mostraErrore("L'aula selezionata ha una capienza inferiore a quella minima richiesta.");
             return;
         }
@@ -310,9 +315,7 @@ public class CreazionePrenotazioneViewController implements Initializable {
             return;
         }
         tvAule.getItems().setAll(prenotazioni);
-        
         pulisciForm();
-        handleApplicaFiltri(null);
         mostraSuccesso("Prenotazione registrata (" + dateDaPrenotare.size() + " occorrenza/e).");
     }
 
@@ -325,29 +328,33 @@ public class CreazionePrenotazioneViewController implements Initializable {
         cbAula.getItems().setAll(Aula.filtraAttive(elencoAule));
     }
 
-    /// metodi per pulire le varie sezioni (dopo averle usate)
-
-    /**
-     * @brief Deseleziona l'aula
-     */
-    private void pulisciSelezioneAula() {
-        /// la rimuove dal filtro a lato
-        cbAula.setValue(null);
-    }
-
     /**
      * @brief Ripristina tutti i campi del form di creazione prenotazione allo stato iniziale.
      *
      */
     private void pulisciForm() {
         handleAzzeraFiltri(null);
-        pulisciSelezioneAula();
         cbDocente.setValue(null);
         cbAttivita.setValue(null);
         txtNomeAttivita.clear();
         chbRicorrenza.setSelected(false);
     }
 
+    /**
+     * @brief Popola le ComboBox di ora inizio e ora fine con fasce da 30 minuti (08:00 - 20:00).
+     */
+    private void popolaOrari() {
+        List<LocalTime> orari = new ArrayList<>();
+        for (int h = 8; h <= 20; h++) {
+            orari.add(LocalTime.of(h, 0));
+            if (h < 20) {
+                orari.add(LocalTime.of(h, 30));
+            }
+        }
+        cbOraInizio.getItems().setAll(orari);
+        cbOraFine.getItems().setAll(orari);
+    }
+    
         /**
      * @brief Visualizza temporaneamente un messaggio di errore in rosso nell'apposita etichetta.
      * @param[in] testo Il messaggio di errore da mostrare all'utente.

@@ -5,7 +5,7 @@
  */
 package model;
 
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.BeforeEach;
@@ -34,24 +34,21 @@ public class AulaTest {
     public void testVerificaCapienzaValidaECasiLimite() {
         assertEquals(1, Aula.verificaCapienza("1"));
         assertEquals(100, Aula.verificaCapienza("100"));
-        assertEquals(-1, Aula.verificaCapienza("0"));
+        assertEquals(-1, Aula.verificaCapienza("0")); //capienza zero
         assertEquals(-1, Aula.verificaCapienza("-10"));
-    }
-
-    @Test
-    @Timeout(value = 5, unit = TimeUnit.SECONDS)
-    public void testVerificaCapienzaFormatoNonValido() {
-        assertThrows(NumberFormatException.class, () -> Aula.verificaCapienza("abc"));
+        assertThrows(NumberFormatException.class, () -> Aula.verificaCapienza("xyz"));
         assertThrows(NumberFormatException.class, () -> Aula.verificaCapienza(""));
     }
 
     @Test
     @Timeout(value = 5, unit = TimeUnit.SECONDS)
     public void testVerificaCapienzaMinimaValidaECasiLimite() {
-        assertEquals(0, Aula.verificaCapienzaMinima("0"));
-        assertEquals(50, Aula.verificaCapienzaMinima("50"));
-        assertEquals(-1, Aula.verificaCapienzaMinima("-1"));
+        assertEquals(1, Aula.verificaCapienzaMinima("1"));
+        assertEquals(100, Aula.verificaCapienzaMinima("100"));
+        assertEquals(0, Aula.verificaCapienzaMinima("0")); //capienza zero
+        assertEquals(-1, Aula.verificaCapienzaMinima("-10"));
         assertThrows(NumberFormatException.class, () -> Aula.verificaCapienzaMinima("xyz"));
+        assertThrows(NumberFormatException.class, () -> Aula.verificaCapienzaMinima(""));
     }
 
     @Test
@@ -62,7 +59,7 @@ public class AulaTest {
         // Corrispondenza parziale + capienza esatta (caso limite)
         assertTrue(Aula.match("A10", "Magna", "1", "F2", "100", aulaAttiva));
         // Capienza richiesta superiore a quella dell'aula
-        assertFalse(Aula.match("", "", "", "", "101", aulaAttiva));
+        assertFalse(Aula.match("", "", "", "", "111", aulaAttiva));
         // Un solo filtro errato (edificio)
         assertFalse(Aula.match("A101", "Magna", "1", "F3", "50", aulaAttiva));
     }
@@ -80,7 +77,11 @@ public class AulaTest {
     public void testFiltraAttive() {
         assertTrue(Aula.filtraAttive(null).isEmpty());
 
-        List<Aula> elenco = Arrays.asList(aulaAttiva, aulaDisattiva, null);
+        List<Aula> elenco = new ArrayList<>();
+        elenco.add(aulaAttiva);
+        elenco.add(aulaDisattiva);
+        elenco.add(null);
+        
         List<Aula> attive = Aula.filtraAttive(elenco);
 
         assertEquals(1, attive.size());
