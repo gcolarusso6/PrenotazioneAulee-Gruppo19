@@ -119,7 +119,9 @@ public class DaRiallocareController implements Initializable {
         List<LocalTime> orari = new ArrayList<>();
         for (int h = 8; h <= 20; h++) {
             orari.add(LocalTime.of(h, 0));
-            orari.add(LocalTime.of(h, 30));
+            if (h < 20) {
+                orari.add(LocalTime.of(h, 30));
+            }
         }
         ComboInzio.getItems().setAll(orari);
         ComboFine.getItems().setAll(orari);
@@ -141,7 +143,7 @@ public class DaRiallocareController implements Initializable {
         //tvPrenotazioni.setItems(prenotazioniDaRiallocare);
     }
 
-    // [MODIFICATO] Carica separatamente prenotazioni.dat e daRiallocare.dat invece di dividerli da un solo file
+    // Carica separatamente prenotazioni.dat e daRiallocare.dat invece di dividerli da un solo file
     private void caricaArchivi() {
 
         elencoAule = storageAule.carica();

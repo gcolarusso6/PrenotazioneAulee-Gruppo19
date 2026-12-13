@@ -8,7 +8,7 @@ package model;
 import java.io.File;
 import java.io.FileWriter;
 import java.io.IOException;
-import java.util.Arrays;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.concurrent.TimeUnit;
 import org.junit.jupiter.api.AfterEach;
@@ -28,12 +28,13 @@ public class FileBinarioStorageTest {
 
     @BeforeEach
     public void setUp() {
+        new File(TEST_FILE).delete(); //se non esiste, non fa nulla
         storage = new FileBinarioStorage<>(TEST_FILE);
     }
 
     @AfterEach
     public void tearDown() {
-        File f = new File(TEST_FILE);
+        File f = new File(TEST_FILE); //se esiste già, non fa nulla
         if (f.exists()) {
             f.delete();
         }
@@ -44,10 +45,11 @@ public class FileBinarioStorageTest {
     public void testSalvaECaricaCorrettamente() {
         Aula a1 = new Aula("A1", "Aula 1", "F2", "1", 50, true);
         Aula a2 = new Aula("A2", "Aula 2", "F2", "2", 80, false);
-        List<Aula> daSalvare = Arrays.asList(a1, a2);
+        List<Aula> daSalvare = new ArrayList<>();
+        daSalvare.add(a1);
+        daSalvare.add(a2);
 
         List<Aula> salvati = storage.salva(daSalvare);
-        assertNotNull(salvati);
         assertEquals(2, salvati.size());
 
         List<Aula> caricati = storage.carica();
@@ -74,7 +76,10 @@ public class FileBinarioStorageTest {
     @Timeout(value = 5, unit = TimeUnit.SECONDS)
     public void testCaricaRimuoveElementiNull() {
         Aula a1 = new Aula("A1", "Aula 1", "F2", "1", 50, true);
-        storage.salva(Arrays.asList(a1, null));
+        List<Aula> daSalvare = new ArrayList<>();
+        daSalvare.add(a1);
+        daSalvare.add(null);
+        storage.salva(daSalvare);
 
         List<Aula> caricati = storage.carica();
         assertEquals(1, caricati.size());
@@ -89,6 +94,7 @@ public class FileBinarioStorageTest {
         }
 
         List<Aula> caricati = storage.carica();
+        //scatola presente, ma vuota
         assertNotNull(caricati);
         assertTrue(caricati.isEmpty());
     }

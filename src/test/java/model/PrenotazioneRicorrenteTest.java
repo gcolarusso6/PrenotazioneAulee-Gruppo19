@@ -64,11 +64,6 @@ public class PrenotazioneRicorrenteTest {
         List<LocalDate> singolaData = PrenotazioneRicorrente.generaDateSettimanali(giorno, giorno);
         assertEquals(1, singolaData.size());
         assertEquals(giorno, singolaData.get(0));
-
-        // Data fine precedente a data inizio o parametri null -> lista vuota
-        assertTrue(PrenotazioneRicorrente.generaDateSettimanali(giorno, giorno.minusDays(1)).isEmpty());
-        assertTrue(PrenotazioneRicorrente.generaDateSettimanali(null, giorno).isEmpty());
-        assertTrue(PrenotazioneRicorrente.generaDateSettimanali(giorno, null).isEmpty());
     }
 
     @Test

@@ -17,25 +17,25 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="900.0" stylesheets="@../immagini/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.CreazionePrenotazioneViewController">
+<BorderPane maxHeight="1.7976931348623157E308" maxWidth="1.7976931348623157E308" minHeight="-Infinity" minWidth="-Infinity" prefHeight="600.0" prefWidth="1000.0" stylesheets="@../immagini/style.css" xmlns="http://javafx.com/javafx/26" xmlns:fx="http://javafx.com/fxml/1" fx:controller="controller.CreazionePrenotazioneViewController">
    <top>
       <HBox alignment="CENTER" prefHeight="49.0" prefWidth="900.0" spacing="10.0" BorderPane.alignment="CENTER">
          <padding>
             <Insets bottom="12.0" left="15.0" right="15.0" top="12.0" />
          </padding>
          <children>
-            <Label prefHeight="19.0" prefWidth="138.0" text="Ricerca aule libere:">
+            <Label prefHeight="19.0" prefWidth="97.0" text="Ricerca aule:">
                <font>
                   <Font name="System Bold" size="13.0" />
                </font>
             </Label>
-            <DatePicker fx:id="dpFiltraData" prefWidth="145.0" promptText="Data (gg/mm/aaaa)" />
-            <TextField fx:id="txtFiltraOraInizio" prefWidth="85.0" promptText="Inizio (09:00)" />
-            <TextField fx:id="txtFiltraOraFine" prefWidth="85.0" promptText="Fine (11:00)" />
-            <TextField fx:id="txtFiltraCapienzaMinima" prefHeight="26.0" prefWidth="100.0" promptText="Capienza min." />
-            <Button mnemonicParsing="false" onAction="#handleApplicaFiltri" text="Applica filtri" />
+            <DatePicker fx:id="dpFiltraData" prefHeight="36.0" prefWidth="102.0" promptText="Data" />
+            <ComboBox fx:id="cbOraInizio" prefHeight="36.0" prefWidth="139.0" promptText="Ora Inizio" />
+            <ComboBox fx:id="cbOraFine" prefHeight="36.0" prefWidth="134.0" promptText="Ora Fine" />
+            <TextField fx:id="txtFiltraCapienzaMinima" prefHeight="36.0" prefWidth="138.0" promptText="Capienza min." />
+            <Button mnemonicParsing="false" onAction="#handleApplicaFiltri" prefHeight="35.0" prefWidth="140.0" text="Applica filtri" />
             <Button mnemonicParsing="false" onAction="#handleAzzeraFiltri" text="Azzera Filtri" />
-            <ComboBox fx:id="cbAula" maxWidth="1.7976931348623157E308" prefWidth="150.0" promptText="Seleziona Aula" />
+            <ComboBox fx:id="cbAula" maxWidth="1.7976931348623157E308" prefHeight="36.0" prefWidth="91.0" promptText="Aula" />
          </children>
       </HBox>
    </top>
