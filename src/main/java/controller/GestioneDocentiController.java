@@ -151,6 +151,7 @@ public class GestioneDocentiController {
         list.add(d);
         FXCollections.sort(list);
         resetFiltri(null);
+        table.refresh();
         cognomeText.clear();
         nomeText.clear();
         emailText.clear();

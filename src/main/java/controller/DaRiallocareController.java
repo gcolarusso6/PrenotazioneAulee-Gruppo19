@@ -213,10 +213,6 @@ public class DaRiallocareController implements Initializable {
             mostraErrore("Seleziona un'aula dal menu a tendina.");
             return;
         }
-        if (Objects.equals(nuovaAula, selezionata.getAula())) {
-            mostraErrore("Seleziona un'aula diversa da quella originaria.");
-            return;
-        }
         if (!nuovaAula.isAttiva()) {
             mostraErrore("L'aula selezionata non è attiva.");
             return;

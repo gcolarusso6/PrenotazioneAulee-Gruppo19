@@ -216,6 +216,7 @@ private void mostraErrore(String testo) {
         storagePren.salva(prenotazioni);
         storageP.salva(daRiallocare);
         reset(null);
+        table.refresh();
         codiceText.clear();
         nomeText.clear();
         pianoText.clear();
@@ -362,6 +363,15 @@ private void mostraErrore(String testo) {
         edificioClm.setCellValueFactory(new PropertyValueFactory("edificio"));
         pianoClm.setCellValueFactory(new PropertyValueFactory("piano"));
         capienzaClm.setCellValueFactory(new PropertyValueFactory("capienza"));
+        
+        //nel textField "capienza" posso inserire solo Interi
+        capienzaText.setTextFormatter(new TextFormatter<>(change ->
+            change.getControlNewText().matches("\\d*") ? change : null
+        ));
+        capienzaFiltro.setTextFormatter(new TextFormatter<>(change ->
+            change.getControlNewText().matches("\\d*") ? change : null
+        ));
+        
         //statoClm.setCellValueFactory(new PropertyValueFactory("attiva"));
         statoClm.setCellValueFactory(r -> {
         boolean att = r.getValue().isAttiva();    // controllo se la singola Aula è attiva o meno
